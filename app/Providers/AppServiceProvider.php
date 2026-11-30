@@ -77,6 +77,23 @@ class AppServiceProvider extends ServiceProvider
         View::composer('main_layots', function ($view) {
             $request = request();
 
+            // Страница ошибки (404 и др.) на общем макете: Laravel передаёт ей $exception. SEO адреса тут ни при чём —
+            // иначе адрес вида /что-угодно совпадал с маршрутом города, и страница 404 получала заголовок, описание
+            // и микроразметку главной. Заголовок берётся из самой страницы ошибки («Страница не найдена — BIMM»).
+            if (array_key_exists('exception', $view->getData())) {
+                $view
+                    ->with('canonicalUrl', $request->url())
+                    ->with('robotsMeta', 'noindex, follow')
+                    ->with('seoTitle', '')
+                    ->with('seoDescription', '')
+                    ->with('seoOgType', 'website')
+                    ->with('seoOgImage', null)
+                    ->with('structuredData', [])
+                    ->with('seoCities', collect());
+
+                return;
+            }
+
             try {
                 app(SeoPageContext::class)->useViewData($view->getData());
                 $seo = app(SeoService::class);

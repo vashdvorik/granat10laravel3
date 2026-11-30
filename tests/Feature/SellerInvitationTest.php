@@ -19,7 +19,7 @@ class SellerInvitationTest extends TestCase
     {
         $this->get(route('home'))
             ->assertOk()
-            ->assertSee('Хочешь стать продавцом?')
+            ->assertSee('Хотите стать продавцом?')
             ->assertSee('href="'.route('register').'"', false)
             ->assertSee('href="'.route('seller.help').'"', false)
             ->assertSee('Уже продаёте?')
@@ -33,7 +33,7 @@ class SellerInvitationTest extends TestCase
 
         $this->actingAs($user)->get(route('home'))
             ->assertOk()
-            ->assertSee('Хочешь стать продавцом?')
+            ->assertSee('Хотите стать продавцом?')
             ->assertSee('Открыть магазин')
             ->assertSee('href="'.route('account.store.create').'"', false)
             ->assertDontSee('Уже продаёте?');
@@ -46,7 +46,7 @@ class SellerInvitationTest extends TestCase
 
         $this->actingAs($user)->get(route('home'))
             ->assertOk()
-            ->assertDontSee('Хочешь стать продавцом?');
+            ->assertDontSee('Хотите стать продавцом?');
     }
 
     public function test_shops_page_header_is_compact_and_offers_seller_buttons(): void

@@ -370,9 +370,10 @@ class SeoService
         return $price > 0 ? $price : null;
     }
 
+    /** Как на витрине («1 299,50», «1 300»), но с обычными пробелами: это текст заголовка и описания для поисковиков. */
     private function price(float $price): string
     {
-        return rtrim(rtrim(number_format($price, 2, '.', ' '), '0'), '.');
+        return \App\Support\Money::price($price, ' ');
     }
 
     private function sellerName(?Seller $seller): string

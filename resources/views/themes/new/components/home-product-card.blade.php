@@ -1,7 +1,7 @@
 @php
     $image = $product->images->where('is_main', true)->first() ?? $product->images->first();
-    $currentPrice = $product->lowprice && $product->lowprice < $product->price ? $product->lowprice : $product->price;
-    $discount = $currentPrice < $product->price && $product->price > 0 ? round(100 - ($currentPrice / $product->price * 100)) : null;
+    $currentPrice = $product->currentPrice();
+    $discount = $product->hasDiscount() ? round(100 - ($currentPrice / $product->price * 100)) : null;
 @endphp
 <article class="bimm-product">
     <div class="bimm-product__image">
@@ -20,8 +20,8 @@
         <h3><a href="{{ $regionalUrl->route('product.show', ['alias' => $product->alias]) }}">{{ $product->name }}</a></h3>
         <div class="bimm-product__bottom">
             <div>
-                <span class="bimm-product__price">{{ number_format((float) $currentPrice, 0, '.', ' ') }} ₽</span>
-                @if($discount)<del class="bimm-product__old">{{ number_format((float) $product->price, 0, '.', ' ') }} ₽</del>@endif
+                <span class="bimm-product__price">{{ \App\Support\Money::priceLabel($currentPrice) }}</span>
+                @if($discount)<del class="bimm-product__old">{{ \App\Support\Money::priceLabel($product->price) }}</del>@endif
             </div>
         </div>
     </div>

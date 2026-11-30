@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffffff">
+    <script>document.addEventListener('touchstart', function () {}, { passive: true });</script>{{-- без обработчика касаний Safari на iPhone не показывает :active у кнопок --}}
     @php
         $cabinetOpenSite = html_entity_decode('&#1054;&#1090;&#1082;&#1088;&#1099;&#1090;&#1100; &#1089;&#1072;&#1081;&#1090;');
         $cabinetWorkspace = html_entity_decode('&#1056;&#1072;&#1073;&#1086;&#1095;&#1077;&#1077; &#1087;&#1088;&#1086;&#1089;&#1090;&#1088;&#1072;&#1085;&#1089;&#1090;&#1074;&#1086;');
@@ -66,7 +68,7 @@
                                     @if(!empty($notification->data['comment']))
                                         <span>{{ \Illuminate\Support\Str::limit($notification->data['comment'], 140) }}</span>
                                     @endif
-                                    <small>{{ $notification->created_at->diffForHumans() }}</small>
+                                    <small>{{ $notification->created_at->gt(now()->subWeek()) ? $notification->created_at->diffForHumans() : $notification->created_at->format('d.m.Y') }}</small>
                                 </a>
                             @empty
                                 <div class="cabinet-bell__empty">Уведомлений пока нет</div>

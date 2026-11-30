@@ -217,8 +217,11 @@ class StructuredDataService
             'url' => $url,
             'description' => $this->plain($product->desc) ?: (string) $product->name,
             'sku' => (string) $product->id,
-            'offers' => $offer,
         ];
+
+        if ($price > 0) {
+            $schema['offers'] = $offer;
+        }
 
         if ($product->category) {
             $schema['category'] = (string) $product->category->name;

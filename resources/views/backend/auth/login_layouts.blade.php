@@ -6,7 +6,9 @@
     <meta name="description" content="">
     <meta name="keywords" content="">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <script>document.addEventListener('touchstart', function () {}, { passive: true });</script>{{-- без обработчика касаний Safari на iPhone не показывает :active у кнопок --}}
     <link rel="icon" href="{{ asset('img/favicon.png') }}?v={{ filemtime(public_path('img/favicon.png')) }}" type="image/x-icon" sizes="16x16">
     <link rel="stylesheet" href="{{ asset('auth/assets/styles/tailwind.min.css?v=5.0') }}">
     <link rel="stylesheet" href="{{ asset('auth/assets/styles/style.min.css?v=5.0') }}">
@@ -89,6 +91,24 @@
             }
         }
 
+        /* iPhone увеличивает страницу, если у поля шрифт меньше 16px, и обратно не уменьшает (раньше это прятали
+           запретом масштабирования maximum-scale=1): на сенсорных экранах поля не меньше 16px */
+        @media (pointer: coarse) {
+            :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"]), textarea, select) {
+                font-size: 16px !important;
+            }
+
+            :is(button, .btn, [role="button"]):active:not(:disabled) {
+                scale: .97;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto !important;
+            }
+        }
+
         /* Низкие окна (ноутбуки, горизонтальный телефон): подвал не нужен */
         @media (max-height: 700px) {
             main footer {
@@ -126,10 +146,8 @@
 
     @include('components.mobile-bottom-nav')
     <script type="text/javascript" src="@assetv('auth/assets/scripts/vendors/jquery-3.6.0.min.js')"></script>
-    <script type="text/javascript" src="@assetv('auth/assets/scripts/chart-utils.min.js')"></script>
-    <script type="text/javascript" src="@assetv('auth/assets/scripts/chart.min.js')"></script>
-    <script type="text/javascript" src="https://unpkg.com/chartjs-chart-geo@3"></script>
-    <script src="{{ asset('auth/assets/scripts/app.js?v=5.0') }}"></script>
+    {{-- Графики и app.js шаблона админки здесь не нужны: на страницах входа их нечем было показать, а app.js при
+         тёмной теме телефона перекрашивал страницу входа в чёрный (у сайта тёмной темы нет) и падал с ошибкой. --}}
  
   </body>
 </html>

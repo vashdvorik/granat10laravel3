@@ -48,7 +48,7 @@
                             data-url="{{ $regionalUrl->route('catalog.loadMoreSale') }}"
                             data-current-page="{{ $products->currentPage() }}"
                             data-last-page="{{ $products->lastPage() }}">
-                        <i class="ion-load-c"></i> Загрузить еще
+                        <i class="ion-load-c"></i> Загрузить ещё
                     </button>
                 </div>
             @endif

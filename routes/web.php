@@ -164,6 +164,11 @@ Route::middleware(['guest', 'throttle:30,1'])
         Route::get('{provider}/callback', [\App\Http\Controllers\Auth\SocialAuthController::class, 'callback'])->name('callback');
     });
 
+// Продлевает сессию, пока открыта форма товара (см. SessionKeepAliveController)
+Route::get('/account/keep-alive', \App\Http\Controllers\Backend\SessionKeepAliveController::class)
+    ->middleware('auth')
+    ->name('account.keep-alive');
+
 // === ЛИЧНЫЙ КАБИНЕТ (BACKEND) ===
 // 'verified': кабинет доступен только после подтверждения почты (письмо со ссылкой отправляется при регистрации)
 Route::middleware(['auth', 'verified', 'cabinet.design'])->prefix('account')->name('account.')->group(function () {
@@ -191,6 +196,10 @@ Route::middleware(['auth', 'verified', 'cabinet.design'])->prefix('account')->na
     // Получение дочерних категорий (AJAX)
     Route::get('categories/children', [App\Http\Controllers\Backend\ProductController::class, 'getChildCategories'])
         ->name('categories.children');
+    // Поиск категории последнего уровня по названию (форма товара)
+    Route::get('categories/search', [App\Http\Controllers\Backend\ProductController::class, 'searchCategories'])
+        ->middleware('throttle:120,1')
+        ->name('categories.search');
 
     // === РАЗДЕЛ МАГАЗИНА ===
     Route::prefix('store')->name('store.')->group(function () {
@@ -210,6 +219,18 @@ Route::middleware(['auth', 'verified', 'cabinet.design'])->prefix('account')->na
             Route::get('/', [App\Http\Controllers\Backend\ProductController::class, 'index'])->name('index');
             Route::get('create', [App\Http\Controllers\Backend\ProductController::class, 'create'])->name('create');
             Route::post('/', [App\Http\Controllers\Backend\ProductController::class, 'store'])->name('store');
+            // Фото загружаются сразу при выборе, до сохранения формы; ИИ-заполнение карточки по этим фото
+            Route::post('uploads', [App\Http\Controllers\Backend\ProductUploadController::class, 'store'])
+                ->middleware('throttle:60,1')
+                ->name('uploads.store');
+            Route::get('uploads/{token}', [App\Http\Controllers\Backend\ProductUploadController::class, 'show'])
+                ->name('uploads.show');
+            Route::post('ai-fill', [App\Http\Controllers\Backend\ProductAiFillController::class, 'fill'])
+                ->middleware('throttle:10,1')
+                ->name('ai-fill');
+            Route::post('ai-fill/purchase', [App\Http\Controllers\Backend\ProductAiFillController::class, 'purchase'])
+                ->middleware('throttle:10,1')
+                ->name('ai-fill.purchase');
             Route::get('{product}/edit', [App\Http\Controllers\Backend\ProductController::class, 'edit'])->name('edit');
             Route::get('refresh-statuses', [App\Http\Controllers\Backend\ProductController::class, 'refreshStatuses'])
                 ->name('refresh-statuses');

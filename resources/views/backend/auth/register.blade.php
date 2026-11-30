@@ -18,7 +18,7 @@
         <!--    <img class="inline-block" src="{{ asset('auth/assets/images/icons/icon-landing-success-1.svg') }}" alt="landing success"> -->
         </div>
         <h3 class="font-bold text-2xl text-gray-1100 mb-[5px] dark:text-gray-dark-1100">Стать продавцом</h3>
-        <p class="text-sm text-gray-500 mb-[30px] dark:text-gray-dark-500">Вы создаете аккаунт продавца</p>
+        <p class="text-sm text-gray-500 mb-[30px] dark:text-gray-dark-500">Вы создаёте аккаунт продавца</p>
 
         @if ($errors->any())
             <div style="background-color: #FEE2E2; border: 1px solid #FCA5A5; border-radius: 8px; padding: 16px; margin-bottom: 16px; text-align: left;">
@@ -45,7 +45,7 @@
             <div class="form-control mb-[20px]">
                 <div class="input-group border rounded-lg border-[#E8EDF2] dark:border-[#313442]">
                     <input class="input flex-1 bg-transparent text-gray-900 focus:outline-none dark:text-gray-dark-300"
-                           type="text" placeholder="Имя и фамилия" name="name" id="name" value="{{ old('name') }}" required>
+                           type="text" placeholder="Имя и фамилия" name="name" id="name" value="{{ old('name') }}" autocomplete="name" required>
                     <button type="button" class="btn-square flex items-center justify-center bg-transparent" tabindex="-1">
                         <img src="{{ asset('auth/assets/images/icons/icon-input-user.svg') }}" alt="user icon">
                     </button>
@@ -58,14 +58,14 @@
             <div class="form-control mb-[20px]">
                 <div class="input-group border rounded-lg border-[#E8EDF2] dark:border-[#313442]">
                     <input class="input flex-1 bg-transparent text-gray-900 focus:outline-none dark:text-gray-dark-300"
-                           type="email" placeholder="Email" name="email" id="email" value="{{ old('email') }}" required>
+                           type="email" placeholder="Email" name="email" id="email" value="{{ old('email') }}" autocomplete="email" required>
                     <button type="button" class="btn-square flex items-center justify-center bg-transparent" tabindex="-1">
                         <img src="{{ asset('auth/assets/images/icons/icon-sms.svg') }}" alt="sms icon">
                     </button>
                 </div>
             </div>
 
-            <label for="password">
+            <label for="password-input">
                 <p class="text-left text-sm mb-2 text-gray-1100 dark:text-gray-dark-1100">Пароль</p>
             </label>
             <div class="form-control mb-[20px]">
@@ -78,7 +78,7 @@
                 </div>
             </div>
 
-            <label for="password_confirmation">
+            <label for="password-confirmation-input">
                 <p class="text-left text-sm mb-2 text-gray-1100 dark:text-gray-dark-1100">Подтвердите пароль</p>
             </label>
             <div class="form-control mb-[20px]">

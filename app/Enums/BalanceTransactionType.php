@@ -8,6 +8,7 @@ enum BalanceTransactionType: string
     case Topup = 'topup';
     case VipPurchase = 'vip_purchase';
     case VipRefund = 'vip_refund';
+    case AiFillPurchase = 'ai_fill_purchase';
     case TipSent = 'tip_sent';
     case TipReceived = 'tip_received';
     case AdminAdjustment = 'admin_adjustment';
@@ -18,6 +19,7 @@ enum BalanceTransactionType: string
             self::Topup => 'Пополнение картой',
             self::VipPurchase => 'Покупка VIP',
             self::VipRefund => 'Возврат за VIP',
+            self::AiFillPurchase => 'Пакет ИИ-заполнений',
             self::TipSent => 'Благодарность разработчику',
             self::TipReceived => 'Получена благодарность',
             self::AdminAdjustment => 'Корректировка администратором',
@@ -31,6 +33,7 @@ enum BalanceTransactionType: string
             self::Topup => 'uil-credit-card',
             self::VipPurchase => 'uil-star',
             self::VipRefund => 'uil-corner-up-left',
+            self::AiFillPurchase => 'uil-bolt',
             self::TipSent => 'uil-heart',
             self::TipReceived => 'uil-gift',
             self::AdminAdjustment => 'uil-setting',
@@ -42,7 +45,7 @@ enum BalanceTransactionType: string
     {
         return match ($this) {
             self::Topup, self::VipRefund, self::TipReceived => 'success',
-            self::VipPurchase => 'warning',
+            self::VipPurchase, self::AiFillPurchase => 'warning',
             self::TipSent => 'info',
             self::AdminAdjustment => 'gray',
         };

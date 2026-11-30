@@ -56,7 +56,7 @@
         <div class="order-show-hero">
             <div>
                 <span class="orders-hero__eyebrow">Заказ магазина</span>
-                <h4>{{ $order->number }}</h4>
+                <h4>№ {{ $order->number }}</h4>
                 <p>Этот заказ остаётся доступным в кабинете, даже если приём новых заказов выключен.</p>
             </div>
             <div class="order-show-hero__actions">
@@ -93,7 +93,7 @@
                         </div>
                         <div class="order-detail-row">
                             <span>Цена</span>
-                            <strong>{{ number_format((float) $order->unit_price, 2, ',', ' ') }} руб.</strong>
+                            <strong>{{ \App\Support\Money::price($order->unit_price) }} руб.</strong>
                         </div>
                         <div class="order-detail-row">
                             <span>Количество</span>
@@ -101,7 +101,7 @@
                         </div>
                         <div class="order-detail-row order-detail-row--total">
                             <span>Итого</span>
-                            <strong>{{ number_format((float) $order->unit_price * $order->quantity, 2, ',', ' ') }} руб.</strong>
+                            <strong>{{ \App\Support\Money::price((float) $order->unit_price * $order->quantity) }} руб.</strong>
                         </div>
                     </div>
                 </div>
@@ -120,7 +120,7 @@
                         </div>
                         <div class="order-detail-row">
                             <span>Телефон</span>
-                            <strong>@if($order->isUnreadable('customer_phone')){{ $order->customer_phone }}@else<a href="tel:{{ preg_replace('/\D+/', '', $order->customer_phone) }}">{{ $order->customer_phone }}</a>@endif</strong>
+                            <strong>@if($order->isUnreadable('customer_phone')){{ $order->customer_phone }}@else<a href="tel:{{ \App\Support\Phone::href($order->customer_phone) }}">{{ \App\Support\Phone::format($order->customer_phone) }}</a>@endif</strong>
                         </div>
                         <div class="order-detail-row">
                             <span>Способ получения</span>

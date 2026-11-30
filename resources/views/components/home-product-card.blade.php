@@ -1,13 +1,10 @@
 @php
     $mainImage = $product->images->where('is_main', true)->first() ?? $product->images->first();
-    $currentPrice = !is_null($product->lowprice) && $product->lowprice < $product->price
-        ? $product->lowprice
-        : $product->price;
-    $hasDiscount = $currentPrice < $product->price;
+    $currentPrice = $product->currentPrice();
+    $hasDiscount = $product->hasDiscount();
     $discount = $hasDiscount && $product->price > 0
         ? round(100 - ($currentPrice / $product->price * 100))
         : null;
-    $formatPrice = static fn ($price) => rtrim(rtrim(number_format((float) $price, 2, '.', ' '), '0'), '.');
     // Доставка есть, только если её разрешили и магазин, и сам товар (как при оформлении заказа)
     $hasDelivery = (bool) ($product->delivery_enabled && $product->seller?->delivery_enabled);
 @endphp
@@ -38,7 +35,7 @@
             {{ trim($product->seller->name, '" ') }}
         </span>
         <h3>
-            <a href="{{ $regionalUrl->route('product.show', ['alias' => $product->alias]) }}">
+            <a href="{{ $regionalUrl->route('product.show', ['alias' => $product->alias]) }}" title="{{ $product->name }}">
                 {{ $product->name }}
             </a>
         </h3>
@@ -46,9 +43,9 @@
             <span class="home-product__delivery"><i class="fa fa-truck" aria-hidden="true"></i> Есть доставка</span>
         @endif
         <p class="home-product__price">
-            <strong>{{ $formatPrice($currentPrice) }} руб.</strong>
+            <strong>{{ \App\Support\Money::priceLabel($currentPrice) }}</strong>
             @if($hasDiscount)
-                <del>{{ $formatPrice($product->price) }} руб.</del>
+                <del>{{ \App\Support\Money::priceLabel($product->price) }}</del>
             @endif
         </p>
     </div>

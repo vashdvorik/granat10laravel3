@@ -151,7 +151,8 @@ class ProductModerationIssuePresenter
         return match ($field) {
             'name' => 'name',
             'description' => 'desc',
-            'features' => 'features1',
+            // блоки форм товара: partials/features-fields и partials/category-picker
+            'features' => 'product-features',
             'category' => 'category-selectors',
             'images' => 'product-images-section',
             default => 'product-edit-form',

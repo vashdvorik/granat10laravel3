@@ -105,11 +105,11 @@
                    @endphp
                    <a class="image-bd effect_img2" @if($catalogBanner['link']) href="{{ $catalogBanner['link'] }}" @endif><img src="{{ $catalogBanner['url'] }}" alt="" class="img-reponsive"></a>
                 </div>
-                <div class="pd-top">
+                <div class="pd-top pd-top--category">{{-- на телефоне показывается компактно, см. marketplace-design.css --}}
                     <h1 class="title">{{ $seoHeading ?? $category->name }}</h1>
                     @unless($catalogEmpty)
                     <div class="show-element">
-                        <span>Показано {{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }} из {{ $products->total() }} товаров</span>
+                        <span>Показано {{ $products->firstItem() ?? 0 }}–{{ $products->lastItem() ?? 0 }} из {{ $products->total() }} {{ \App\Support\Plural::ru($products->total(), 'товара', 'товаров', 'товаров') }}</span>
                     </div>
                     @endunless
                 </div>
@@ -265,7 +265,7 @@
                             {{ $products->links('vendor.pagination.custom') }}
                         </div>
                         
-                        <!-- Кнопка "Загрузить еще" для мобильных -->
+                        <!-- Кнопка "Загрузить ещё" для мобильных -->
                         <div class="load-more-wrapper market-pagination hidden-md hidden-lg text-center">
                             @if($products->currentPage() < $products->lastPage())
                                 <button class="market-btn market-btn--secondary btn-load-more"
@@ -274,7 +274,7 @@
                                         data-last-page="{{ $products->lastPage() }}"
                                         data-seller="{{ request('seller') }}"
                                         data-sort="{{ request('sort') }}">
-                                    <i class="ion-ios-reload"></i> Загрузить еще
+                                    <i class="ion-ios-reload"></i> Загрузить ещё
                                 </button>
                             @endif
                         </div>

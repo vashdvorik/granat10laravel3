@@ -100,7 +100,7 @@
                <div class="overview-content w-100">
                   <div class="ap-po-details-content d-flex flex-wrap justify-content-between">
                      <div class="ap-po-details__titlebar">
-                        <h1>{{ number_format($balance, 0, '.', ' ') }} ₽</h1>
+                        <h1>{{ \App\Support\Money::rubles(\App\Support\Money::fromDecimal($balance)) }}</h1>
                         <p>Баланс счёта</p>
                      </div>
                      <div class="ap-po-details__icon-area">

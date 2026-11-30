@@ -79,7 +79,7 @@
                     {{ $products->links('vendor.pagination.custom') }}
                 </div>
 
-                {{-- Mobile: кнопка "Загрузить еще" --}}
+                {{-- Mobile: кнопка "Загрузить ещё" --}}
                 @if($products->currentPage() < $products->lastPage())
                     <div class="load-more-wrapper market-pagination hidden-md hidden-lg text-center">
                         <button class="market-btn market-btn--secondary btn-load-more"
@@ -88,7 +88,7 @@
                                 data-last-page="{{ $products->lastPage() }}"
                                 data-container="#search-products-grid"
                                 data-sort="{{ request('sort') }}">
-                            <i class="ion-load-c"></i> Загрузить еще
+                            <i class="ion-load-c"></i> Загрузить ещё
                         </button>
                     </div>
                 @endif
@@ -163,11 +163,16 @@
         width: 70px;
     }
 
-    .search-page-form.market-search button:hover,
     .search-page-form.market-search button:focus {
         color: #fff;
         box-shadow: 0 8px 22px rgba(135, 80, 180, .22);
     }
+@media (hover: hover) and (pointer: fine) {
+.search-page-form.market-search button:hover {
+        color: #fff;
+        box-shadow: 0 8px 22px rgba(135, 80, 180, .22);
+    }
+}
 
     .search-empty {
         padding: 60px 20px;

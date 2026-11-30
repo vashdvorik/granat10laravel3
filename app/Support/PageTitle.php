@@ -16,6 +16,16 @@ class PageTitle
         return (string) config('app.name');
     }
 
+    /**
+     * Текст из секции шаблона (`@section('title', …)`, `@section('og_image', …)`) как обычная строка.
+     * Laravel экранирует такую секцию сразу, а шаблон выводит её через {{ }} ещё раз — без этого во вкладке
+     * получалось «Поиск: H&amp;M» и «&quot;Nike&quot;». Возвращает неэкранированный текст: выводить через {{ }}.
+     */
+    public static function fromSection(string $yielded): string
+    {
+        return html_entity_decode(trim($yielded), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
     /** «Каталог товаров — BIMM». Без названия страницы — просто бренд. */
     public static function site(?string $page): string
     {

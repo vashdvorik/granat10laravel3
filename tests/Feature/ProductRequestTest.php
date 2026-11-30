@@ -96,7 +96,7 @@ class ProductRequestTest extends TestCase
             'price' => 100,
             'category_id' => $category->id,
             'save_action' => ProductSaveAction::Draft->value,
-            'features1' => str_repeat('a', 31),
+            'features1' => str_repeat('a', 101),
         ], $request->rules(), $request->messages());
 
         $this->assertTrue($validator->fails());
@@ -113,7 +113,7 @@ class ProductRequestTest extends TestCase
             'price' => 100,
             'category_id' => $category->id,
             'save_action' => ProductSaveAction::Draft->value,
-            'desc' => str_repeat('a', 501),
+            'desc' => str_repeat('a', 3001),
         ], $request->rules(), $request->messages());
 
         $this->assertTrue($validator->fails());

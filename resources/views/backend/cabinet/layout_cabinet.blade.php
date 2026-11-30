@@ -4,6 +4,8 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="theme-color" content="#ffffff">
+   <script>document.addEventListener('touchstart', function () {}, { passive: true });</script>{{-- без обработчика касаний Safari на iPhone не показывает :active у кнопок --}}
    <meta http-equiv="X-UA-Compatible" content="ie=edge">
    <title>{{ \App\Support\PageTitle::cabinet(trim($__env->yieldContent('title')), request()->route()?->getName()) }}</title>
 
@@ -91,7 +93,7 @@
                                        @if(!empty($notification->data['comment']))
                                           <p>{{ \Illuminate\Support\Str::limit($notification->data['comment'], 140) }}</p>
                                        @endif
-                                       <p><span class="time-posted">{{ $notification->created_at->diffForHumans() }}</span></p>
+                                       <p><span class="time-posted">{{ $notification->created_at->gt(now()->subWeek()) ? $notification->created_at->diffForHumans() : $notification->created_at->format('d.m.Y') }}</span></p>
                                     </div>
                                  </li>
                               @empty

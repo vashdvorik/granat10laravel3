@@ -53,7 +53,7 @@ body.theme-new button, body.theme-new input, body.theme-new select, body.theme-n
 .bimm-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; letter-spacing: .18em; font-weight: 800; }
 .bimm-brand__mark { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 12px; color: #fff; background: var(--bimm-ink); font-size: 13px; letter-spacing: 0; }
 .bimm-nav { display: flex; align-items: center; justify-content: center; gap: 24px; color: var(--bimm-muted); font-size: 14px; font-weight: 600; }
-.bimm-nav a:hover, .bimm-nav a:focus { color: var(--bimm-ink); }
+.bimm-nav a:focus{ color: var(--bimm-ink); }@media (hover: hover) and (pointer: fine){.bimm-nav a:hover{ color: var(--bimm-ink); }}
 .bimm-search { display: flex; align-items: center; gap: 8px; max-width: 300px; padding: 9px 12px; border: 1px solid var(--bimm-line); border-radius: 13px; background: #fff; }
 .bimm-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 13px; }
 .bimm-search button { padding: 0; border: 0; background: transparent; color: var(--bimm-muted); cursor: pointer; }
@@ -80,16 +80,16 @@ body.theme-new button, body.theme-new input, body.theme-new select, body.theme-n
 .bimm-section__link { color: var(--bimm-gold-dark) !important; font-size: 13px; font-weight: 800; white-space: nowrap; }
 .bimm-category-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .bimm-category { min-height: 132px; display: flex; flex-direction: column; justify-content: space-between; padding: 18px; border: 1px solid var(--bimm-line); border-radius: var(--bimm-radius); background: var(--bimm-card); transition: transform .2s, box-shadow .2s; }
-.bimm-category:hover { transform: translateY(-3px); box-shadow: var(--bimm-shadow); }
+@media (hover: hover) and (pointer: fine){.bimm-category:hover{ transform: translateY(-3px); box-shadow: var(--bimm-shadow); }}
 .bimm-category__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; color: var(--bimm-gold-dark); background: var(--bimm-mint); font-weight: 800; }
 .bimm-category strong { display: block; margin-top: 19px; font-size: 14px; }
 .bimm-category small { display: block; margin-top: 5px; color: var(--bimm-muted); font-size: 11px; }
 .bimm-product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .bimm-product { overflow: hidden; min-width: 0; border: 1px solid var(--bimm-line); border-radius: var(--bimm-radius); background: var(--bimm-card); transition: transform .2s, box-shadow .2s; }
-.bimm-product:hover { transform: translateY(-4px); box-shadow: var(--bimm-shadow); }
+@media (hover: hover) and (pointer: fine){.bimm-product:hover{ transform: translateY(-4px); box-shadow: var(--bimm-shadow); }}
 .bimm-product__image { position: relative; display: block; aspect-ratio: 1 / 1.05; overflow: hidden; background: #eef0ed; }
-.bimm-product__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
-.bimm-product:hover .bimm-product__image img { transform: scale(1.04); }
+.bimm-product__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .25s; }
+@media (hover: hover) and (pointer: fine){.bimm-product:hover .bimm-product__image img{ transform: scale(1.04); }}
 .bimm-product__placeholder { display: grid; place-items: center; width: 100%; height: 100%; color: #9aa095; font-size: 46px; font-weight: 800; }
 .bimm-product__badge { position: absolute; top: 12px; left: 12px; padding: 5px 8px; border-radius: 999px; color: #fff; background: var(--bimm-gold-dark); font-size: 10px; font-weight: 800; }
 .bimm-product__heart { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; color: var(--bimm-ink); background: rgba(255,255,255,.9); cursor: pointer; }
@@ -102,7 +102,7 @@ body.theme-new button, body.theme-new input, body.theme-new select, body.theme-n
 .bimm-product__open { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: #fff; background: var(--bimm-ink); font-size: 12px; }
 .bimm-seller-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .bimm-seller { display: flex; align-items: center; gap: 14px; padding: 15px; border: 1px solid var(--bimm-line); border-radius: var(--bimm-radius); background: #fff; transition: transform .2s, box-shadow .2s; }
-.bimm-seller:hover { transform: translateY(-3px); box-shadow: var(--bimm-shadow); }
+@media (hover: hover) and (pointer: fine){.bimm-seller:hover{ transform: translateY(-3px); box-shadow: var(--bimm-shadow); }}
 .bimm-seller__logo { display: grid; place-items: center; flex: 0 0 54px; width: 54px; height: 54px; overflow: hidden; border-radius: 17px; color: var(--bimm-gold-dark); background: var(--bimm-mint); font-size: 20px; font-weight: 800; }
 .bimm-seller__logo img { width: 100%; height: 100%; object-fit: cover; }
 .bimm-seller strong { display: block; font-size: 14px; }
@@ -116,13 +116,13 @@ body.theme-new button, body.theme-new input, body.theme-new select, body.theme-n
 .bimm-page-head h1 { margin: 0; font-size: clamp(30px, 5vw, 54px); letter-spacing: -.05em; }
 .bimm-page-head p { max-width: 650px; margin: 12px 0 0; color: var(--bimm-muted); line-height: 1.65; }
 .bimm-breadcrumbs { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 24px; color: var(--bimm-muted); font-size: 12px; }
-.bimm-breadcrumbs a:hover { color: var(--bimm-gold-dark); }
+@media (hover: hover) and (pointer: fine){.bimm-breadcrumbs a:hover{ color: var(--bimm-gold-dark); }}
 .bimm-breadcrumbs span:before { content: "/"; margin-right: 7px; color: #b9bdc4; }
 .bimm-catalog { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; }
 .bimm-sidebar { align-self: start; position: sticky; top: 100px; padding: 18px; border: 1px solid var(--bimm-line); border-radius: var(--bimm-radius); background: #fff; }
 .bimm-sidebar h3 { margin: 0 0 15px; font-size: 14px; }
 .bimm-sidebar a { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid #f0f1f2; color: var(--bimm-muted); font-size: 13px; }
-.bimm-sidebar a:hover { color: var(--bimm-gold-dark); }
+@media (hover: hover) and (pointer: fine){.bimm-sidebar a:hover{ color: var(--bimm-gold-dark); }}
 .bimm-catalog__toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 19px; }
 .bimm-region-picker { position: relative; padding: 9px 12px; border: 1px solid var(--bimm-line); border-radius: 11px; background: #fff; color: var(--bimm-muted); font-size: 12px; cursor: pointer; }
 .bimm-region-picker summary { list-style: none; }
@@ -185,7 +185,7 @@ body.theme-new button, body.theme-new input, body.theme-new select, body.theme-n
 .bimm-footer .bimm-brand { color: #fff; }
 .bimm-footer h3 { margin: 0 0 13px; color: #fff; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
 .bimm-footer a, .bimm-footer p { display: block; margin: 0 0 9px; color: rgba(255,255,255,.67); font-size: 13px; }
-.bimm-footer a:hover { color: #fff; }
+@media (hover: hover) and (pointer: fine){.bimm-footer a:hover{ color: #fff; }}
 .bimm-footer__bottom { margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); font-size: 11px; }
 .bimm-bottom-nav { display: none; }
 .bimm-flash { margin-bottom: 18px; padding: 13px 15px; border-radius: 13px; color: #325849; background: var(--bimm-mint); font-size: 13px; }
@@ -329,11 +329,15 @@ body.theme-new h3 {
     transition: color .2s ease;
 }
 
-.bimm-nav a:hover,
 .bimm-nav a:focus,
-.bimm-mobile-nav a:hover,
 .bimm-mobile-nav a:focus {
     color: var(--color-obsidian);
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-nav a:hover,
+.bimm-mobile-nav a:hover {
+    color: var(--color-obsidian);
+}
 }
 
 .bimm-search {
@@ -375,10 +379,12 @@ body.theme-new h3 {
     transition: border-color .2s ease, transform .2s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-icon-link:hover,
 .bimm-menu-toggle:hover {
     border-color: var(--color-ash);
     transform: translateY(-1px);
+}
 }
 
 .bimm-hero {
@@ -508,10 +514,12 @@ body.theme-new h3 {
     background: #fff;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-category:hover,
 .bimm-product:hover,
 .bimm-seller:hover {
     box-shadow: 0 2px 10px rgb(0 0 0 / .06);
+}
 }
 
 .bimm-category__icon {
@@ -651,8 +659,10 @@ body.theme-new h3 {
     color: var(--color-steel);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-breadcrumbs a:hover {
     color: var(--color-obsidian);
+}
 }
 
 .bimm-region-picker,
@@ -709,8 +719,10 @@ body.theme-new h3 {
     color: var(--color-slate);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-bottom-nav a:hover {
     color: var(--color-obsidian);
+}
 }
 
 .bimm-flash {
@@ -904,9 +916,11 @@ body.theme-new {
     font-weight: 700;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-deal-bar__inner a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
+}
 }
 
 .bimm-header {
@@ -951,11 +965,15 @@ body.theme-new {
     font-weight: 600;
 }
 
-.bimm-nav a:hover,
 .bimm-nav a:focus,
-.bimm-mobile-nav a:hover,
 .bimm-mobile-nav a:focus {
     color: var(--temu-orange);
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-nav a:hover,
+.bimm-mobile-nav a:hover {
+    color: var(--temu-orange);
+}
 }
 
 .bimm-actions {
@@ -1004,11 +1022,13 @@ body.theme-new {
     background: transparent;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-icon-link:hover,
 .bimm-menu-toggle:hover {
     color: var(--temu-orange);
     background: var(--temu-orange-soft);
     transform: none;
+}
 }
 
 .bimm-category-strip {
@@ -1030,8 +1050,10 @@ body.theme-new {
     white-space: nowrap;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-category-strip__inner a:hover {
     color: var(--temu-orange);
+}
 }
 
 .bimm-category-strip__all {
@@ -1239,12 +1261,14 @@ body.theme-new {
     padding: 14px;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-category:hover,
 .bimm-product:hover,
 .bimm-seller:hover {
     border-color: rgb(255 90 31 / .55);
     box-shadow: 0 3px 12px rgb(0 0 0 / .07);
     transform: translateY(-1px);
+}
 }
 
 .bimm-category__icon {
@@ -1435,9 +1459,13 @@ body.theme-new {
     padding: 16px;
 }
 
-.bimm-sidebar a:hover,
 .bimm-sidebar a.active {
     color: var(--temu-orange);
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-sidebar a:hover {
+    color: var(--temu-orange);
+}
 }
 
 .bimm-catalog__toolbar {
@@ -1554,8 +1582,10 @@ body.theme-new .bimm-auth__main form h3 {
     font-size: 12px;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .bimm-breadcrumbs a:hover {
     color: var(--temu-orange);
+}
 }
 
 .bimm-toolbar-count {
@@ -1674,10 +1704,15 @@ body.theme-new .bimm-auth__main form h3 {
     white-space: nowrap;
 }
 
-.bimm-button--hero-secondary:hover,
 .bimm-button--hero-secondary:focus-visible {
     border-color: #fff;
     background: rgba(255, 255, 255, .22);
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-button--hero-secondary:hover {
+    border-color: #fff;
+    background: rgba(255, 255, 255, .22);
+}
 }
 
 .bimm-hero__text-link {
@@ -1686,10 +1721,15 @@ body.theme-new .bimm-auth__main form h3 {
     font-weight: 700;
 }
 
-.bimm-hero__text-link:hover,
 .bimm-hero__text-link:focus-visible {
     color: #fff;
     text-decoration: underline;
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-hero__text-link:hover {
+    color: #fff;
+    text-decoration: underline;
+}
 }
 
 .bimm-product__image-link {
@@ -1714,11 +1754,16 @@ body.theme-new .bimm-auth__main form h3 {
     transition: color .18s ease, background .18s ease, transform .18s ease;
 }
 
-.bimm-product__heart:hover,
 .bimm-product__heart:focus-visible,
 .bimm-product__heart.is-active {
     color: var(--temu-orange);
     background: #fff;
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-product__heart:hover {
+    color: var(--temu-orange);
+    background: #fff;
+}
 }
 
 .bimm-product__heart:active {
@@ -1738,10 +1783,15 @@ body.theme-new .bimm-auth__main form h3 {
     white-space: nowrap;
 }
 
-.bimm-product__open:hover,
 .bimm-product__open:focus-visible {
     color: #fff;
     background: var(--temu-orange-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-product__open:hover {
+    color: #fff;
+    background: var(--temu-orange-dark);
+}
 }
 
 .bimm-catalog__tools {
@@ -1915,11 +1965,17 @@ body.theme-new .bimm-hero__actions .bimm-button--hero-secondary {
     background: #fff;
 }
 
-body.theme-new .bimm-hero__actions .bimm-button--hero-secondary:hover,
 body.theme-new .bimm-hero__actions .bimm-button--hero-secondary:focus-visible {
     border-color: var(--temu-orange);
     color: #fff !important;
     background: var(--temu-orange);
+}
+@media (hover: hover) and (pointer: fine) {
+body.theme-new .bimm-hero__actions .bimm-button--hero-secondary:hover {
+    border-color: var(--temu-orange);
+    color: #fff !important;
+    background: var(--temu-orange);
+}
 }
 
 body.theme-new .bimm-hero__text-link {
@@ -1965,12 +2021,19 @@ body.theme-new .bimm-hero__trust {
     transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
 }
 
-.bimm-hero-product:hover,
 .bimm-hero-product:focus-visible {
     border-color: #ffb89c;
     color: var(--temu-ink);
     box-shadow: 0 6px 18px rgb(255 90 31 / .1);
     transform: translateY(-2px);
+}
+@media (hover: hover) and (pointer: fine) {
+.bimm-hero-product:hover {
+    border-color: #ffb89c;
+    color: var(--temu-ink);
+    box-shadow: 0 6px 18px rgb(255 90 31 / .1);
+    transform: translateY(-2px);
+}
 }
 
 .bimm-hero-product__image {
@@ -2141,11 +2204,13 @@ body.theme-new .bimm-category {
     border-radius: 7px;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.theme-new .bimm-category:hover,
 body.theme-new .bimm-product:hover,
 body.theme-new .bimm-seller:hover {
     transform: none;
     box-shadow: 0 2px 9px rgb(0 0 0 / .05);
+}
 }
 
 body.theme-new .bimm-product-grid {
@@ -2293,3 +2358,29 @@ body.theme-new .bimm-hero--compact .bimm-search--hero {
 }
 
 
+
+/* Телефон (правила mobile-native): iPhone увеличивает страницу, если у поля шрифт меньше 16px, и обратно не уменьшает —
+   на сенсорных экранах поля не меньше 16px. Кнопки сжимаются под пальцем, чтобы было видно, что нажатие принято. */
+@media (pointer: coarse) {
+    :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="submit"], [type="button"], [type="reset"], [type="image"]), textarea, select, [contenteditable="true"]) {
+        font-size: 16px !important;
+    }
+}
+
+:is(button, [role="button"], .bimm-button):active:not(:disabled, .disabled) {
+    scale: .97;
+}
+
+/* Меньше движения (настройка системы «Уменьшить движение»): цвет и прозрачность по-прежнему меняются плавно,
+   а сдвиги, подъёмы карточек и выезд панелей происходят сразу, без анимации. Индикаторы загрузки не трогаем. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow !important;
+    }
+}

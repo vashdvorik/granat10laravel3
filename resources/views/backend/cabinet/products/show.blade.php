@@ -121,15 +121,15 @@
                                         <div class="mb-20">
                                             @if($product->lowprice && $product->lowprice > 0)
                                                 <span class="product-desc-price">
-                                                    {{ number_format($product->lowprice, 0) }}<sub class="text-lowercase">&nbsp;руб.</sub>
+                                                    {{ \App\Support\Money::price($product->lowprice) }}<sub class="text-lowercase">&nbsp;руб.</sub>
                                                 </span>
                                                 <div class="d-flex align-items-center mb-2">
-                                                    <span class="product-price">{{ number_format($product->price, 0) }}&nbsp;руб.</span>
+                                                    <span class="product-price">{{ \App\Support\Money::price($product->price) }}&nbsp;руб.</span>
                                                     <span class="product-discount">Скидка {{ round((($product->price - $product->lowprice) / $product->price) * 100) }}% </span>
                                                 </div>
                                             @else
                                                 <span class="product-desc-price">
-                                                    {{ number_format($product->price, 0) }}<sub class="text-lowercase">&nbsp; руб.</sub>
+                                                    {{ \App\Support\Money::price($product->price) }}<sub class="text-lowercase">&nbsp; руб.</sub>
                                                 </span>
                                             @endif
                                         </div>

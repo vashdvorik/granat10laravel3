@@ -52,10 +52,11 @@
                                                inputmode="numeric"
                                                pattern="[0-9]*"
                                                data-digits-only
-                                               placeholder="79999999999">
+                                               placeholder="77712345">
                                         @error('phone')
                                             <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
+                                        <small class="text-muted">Только цифры, например 77712345. Покупатели увидят номер как +373 777 12 345.</small>
                                     </div>
 
                                     <div class="col-md-6">

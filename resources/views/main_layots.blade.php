@@ -4,8 +4,10 @@
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-    <title>{{ $seoTitle ?: (trim($__env->yieldContent('title')) ?: \App\Support\PageTitle::brand()) }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff">
+    <script>document.addEventListener('touchstart', function () {}, { passive: true });</script>{{-- без обработчика касаний Safari на iPhone не показывает :active у кнопок --}}
+    <title>{{ $seoTitle ?: (\App\Support\PageTitle::fromSection($__env->yieldContent('title')) ?: \App\Support\PageTitle::brand()) }}</title>
     @include('partials.seo.head')
     <link rel="stylesheet" href="@assetv('css/owl.carousel.min.css')">
     <link rel="shortcut icon" href="{{ asset('img/favicon.png') }}?v={{ filemtime(public_path('img/favicon.png')) }}" type="image/png">
@@ -391,7 +393,7 @@
     background: #fff;
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0,0,0,0.08);
-    transition: all 0.2s;
+    transition: transform .16s cubic-bezier(.23, 1, .32, 1), box-shadow .16s ease;
 }
 
 .mobile-category-tile:active {
@@ -428,7 +430,7 @@
     font-size: 16px;
 }
 
-/* Стили для кнопки "Загрузить еще" на мобильных */
+/* Стили для кнопки "Загрузить ещё" на мобильных */
 .load-more-wrapper {
     padding: 20px 0;
     margin-top: 15px;
@@ -443,13 +445,15 @@
     font-weight: 600;
     border-radius: 25px;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform .2s ease, box-shadow .2s ease;
     box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .btn-load-more:hover {
     transform: translateY(-2px);
     box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
 }
 
 .btn-load-more:disabled {
@@ -509,11 +513,16 @@
         text-align: left;
     }
 
-    .regional-selector__option:hover,
     .regional-selector__option.is-active {
         background: #f5f5f5;
         color: #e53935;
     }
+@media (hover: hover) and (pointer: fine) {
+.regional-selector__option:hover {
+        background: #f5f5f5;
+        color: #e53935;
+    }
+}
 
     </style>
 
@@ -661,15 +670,15 @@
                                     </a>
                                 @endauth
                             </div>
-                            <a href="{{ $regionalUrl->route('favorites') }}"><img src="{{ asset('img/icon-heart.png') }}" alt=""></a>
+                            <a href="{{ $regionalUrl->route('favorites') }}" title="Избранное" aria-label="Избранное"><img src="{{ asset('img/icon-heart.png') }}" alt=""></a>
                             <a href="{{ route('orders.index') }}" class="header-orders-link" title="Мои заказы" aria-label="Мои заказы">
                                 <i class="fa-regular fa-clipboard" aria-hidden="true"></i>
                                 @if(($customerOrdersCount ?? 0) > 0)
                                     <span class="header-orders-link__count">{{ $customerOrdersCount }}</span>
                                 @endif
                             </a>
-                            <a href="#" class="hidden-md hidden-lg icon-pushmenu js-push-menu">
-                                <i class="fa fa-bars f-15"></i>
+                            <a href="#" class="hidden-md hidden-lg icon-pushmenu js-push-menu" aria-label="Меню">
+                                <i class="fa fa-bars f-15" aria-hidden="true"></i>
                             </a>
                         </div>
                     </div>
@@ -692,7 +701,7 @@
                             <div class="collapse navbar-collapse" id="myNavbar">
                                 <ul class="nav navbar-nav">
                                     <li class="level1"><a href="{{ $regionalUrl->route('shops') }}"><img src="{{ asset('img/icon-ship.png') }}" alt="">Магазины</a></li>
-                                    <li class="level1"><a href="{{ $regionalUrl->route('favorites') }}"><img src="{{ asset('img/icon-heart3.png') }}" alt="">Понравившиеся</a></li>
+                                    <li class="level1"><a href="{{ $regionalUrl->route('favorites') }}"><img src="{{ asset('img/icon-heart3.png') }}" alt="">Избранное</a></li>
                                     <li class="level1"><a href="{{ $regionalUrl->route('catalog.sale') }}"><img src="{{ asset('img/skidka-logo.png') }}" alt="">Распродажи сейчас<span class="h-ribbon h-pos e-red">sale</span></a></li>
                                     <li class="level1"><a href="{{ route('orders.index') }}"><img src="{{ asset('img/icon-orders.svg') }}" alt="">Мои заказы@if(($customerOrdersCount ?? 0) > 0)<span class="main-menu__count">{{ $customerOrdersCount }}</span>@endif</a></li>
                                 </ul>
@@ -719,7 +728,7 @@
                 </a>
                 <p>BIMM собирает товары продавцов из Приднестровья в одном месте. Ищите товар, смотрите, где он есть, и связывайтесь с продавцом напрямую.</p>
                 <div class="site-footer__contacts">
-                    <a href="tel:+37377993603"><i class="fa fa-phone" aria-hidden="true"></i> +(373) 779 93-603</a>
+                    <a href="tel:+37377993603"><i class="fa fa-phone" aria-hidden="true"></i> +373 779 93 603</a>
                     <span><i class="fa fa-map-marker" aria-hidden="true"></i> ПМР, Тирасполь</span>
                 </div>
             </div>
@@ -778,13 +787,16 @@
 </div>
 
     <!-- кнопка перемотки наверх страницы -->  
-    <a href="#" class="btn-gradient scroll_top"><i class="ion-ios-arrow-up"></i></a>
+    <a href="#" class="btn-gradient scroll_top" aria-label="Наверх"><i class="ion-ios-arrow-up" aria-hidden="true"></i></a>
 
     <!--скрипты --> 
-    <script src="@assetv('js/jquery.js')"></script>
-    <script src="@assetv('js/bootstrap.js')"></script>
+    {{-- Раньше здесь были jquery.js (1.12.4, без сжатия) и bootstrap.js — сборка из второго jQuery 1.11.1, TweenMax,
+         Bootstrap 3.3.4 и AngularJS на 567 КБ: TweenMax и Angular на сайте не используются. Теперь один сжатый jQuery
+         и только Bootstrap: около 800 КБ меньше на каждой странице. --}}
+    <script src="@assetv('js/jquery-1.12.4.min.js')"></script>
+    <script src="@assetv('js/bootstrap.min.js')"></script>
     <script src="@assetv('js/owl.carousel.min.js')"></script>
-    <script src="@assetv('js/slick.js')"></script>
+    <script src="@assetv('js/slick-1.8.0.min.js')"></script>
     <script src="@assetv('js/countdown.js')"></script>
     <script src="@assetv('js/bootstrap-slider.min.js')"></script>
     <script src="@assetv('js/main.js')"></script>
@@ -837,11 +849,17 @@
         localStorage.setItem('favorites', JSON.stringify(normalized));
         return normalized;
     }
+    // Сердечко: закрашено и для экранного диктора «нажато» с подписью «Убрать…», когда товар в избранном
+    function markWishlist($btn, active) {
+        $btn.find('.icon-wishlist').toggleClass('wishlist-active', active);
+        $btn.attr('aria-pressed', active ? 'true' : 'false')
+            .attr('aria-label', active ? 'Убрать товар из избранного' : 'Добавить товар в избранное');
+    }
     function initWishlists() {
         var favorites = getFavorites();
         $('.wishlist-btn').each(function() {
             var productId = parseInt($(this).data('product-id'));
-            $(this).find('.icon-wishlist').toggleClass('wishlist-active', favorites.indexOf(productId) !== -1);
+            markWishlist($(this), favorites.indexOf(productId) !== -1);
         });
     }
     $(document).ready(function() {
@@ -857,10 +875,10 @@
             var idx = favorites.indexOf(productId);
             if (idx === -1) {
                 favorites.push(productId);
-                $btn.find('.icon-wishlist').addClass('wishlist-active');
+                markWishlist($btn, true);
             } else {
                 favorites.splice(idx, 1);
-                $btn.find('.icon-wishlist').removeClass('wishlist-active');
+                markWishlist($btn, false);
             }
             favorites = saveFavorites(favorites);
             $(document).trigger('wishlist:changed', [favorites, productId, idx === -1]);
@@ -876,10 +894,10 @@
         $('#search-category-label').html(name + ' <span class="fa fa-caret-down"></span>');
     });
 
-    // 📱 AJAX: Загрузка дополнительных товаров на мобильных
+    // 📱 AJAX: «Загрузить ещё» вместо номеров страниц. Кнопка видна до 992 px (телефоны, планшеты, телефон боком),
+    // поэтому обработчик нужен на любой ширине: раньше он подключался только при ширине меньше 768 px,
+    // и на планшете кнопка не работала. На компьютере кнопки нет — там номера страниц.
     $(document).ready(function() {
-        // Проверяем, что это мобильное устройство
-        if (window.innerWidth < 768) {
             $('.btn-load-more').on('click', function() {
                 const btn = $(this);
                 const url = btn.data('url');
@@ -933,13 +951,12 @@
                         }
                     },
                     error: function() {
-                        alert('Ошибка загрузки. Попробуйте еще раз.');
+                        alert('Ошибка загрузки. Попробуйте ещё раз.');
                         btn.prop('disabled', false).removeClass('loading');
                         btn.find('i').css('animation-play-state', 'paused');
                     }
                 });
             });
-        }
     });
 </script>
 <script src="@assetv('js/home-feed.js')" defer></script>

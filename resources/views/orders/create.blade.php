@@ -3,10 +3,10 @@
 @php
     $image = $product->images->sortBy(fn ($img) => sprintf('%d-%08d', $img->is_main ? 0 : 1, $img->order ?? 0))->first();
     $imageUrl = $image ? asset('storage/'.ltrim($image->path, '/')) : asset('img/no-image.jpg');
-    $currentPrice = ! is_null($product->lowprice) && $product->lowprice < $product->price ? $product->lowprice : $product->price;
-    $hasDiscount = $currentPrice < $product->price;
+    $currentPrice = $product->currentPrice();
+    $hasDiscount = $product->hasDiscount();
     $sellerName = trim((string) $product->seller->name, '" ');
-    $money = static fn ($value): string => number_format((float) $value, 0, '.', ' ').' ₽';
+    $money = static fn ($value): string => \App\Support\Money::priceLabel($value);
     $productUrl = $regionalUrl->route('product.show', ['alias' => $product->alias]);
     $orderBoxTitle = 'Ваши данные';
     $orderBoxLead = 'Продавец позвонит, подтвердит наличие и договорится с вами о получении.';
@@ -57,8 +57,8 @@
 <style>
 /* Страница стоит в сетке сайта (container-240: те же боковые отступы, что у шапки и других страниц), а не узкой колонкой по центру */
 .checkout-page{padding-top:22px;padding-bottom:70px;color:#222}
-.checkout-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:13px;color:#888}
-.checkout-crumbs a{color:#666}.checkout-crumbs a:hover{color:#222}
+.checkout-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:13px;color:#888}.checkout-crumbs>*{min-width:0;overflow-wrap:anywhere}
+.checkout-crumbs a{color:#666}@media (hover: hover) and (pointer: fine){.checkout-crumbs a:hover{color:#222}}
 .checkout-title{margin:0 0 22px;font-size:32px;line-height:1.15;font-weight:700}
 .checkout-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start;max-width:1140px}
 .checkout-form{order:1;min-width:0}

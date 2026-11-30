@@ -27,6 +27,15 @@
         'features4' => $product->features4,
         'category_id' => $product->category_id,
     ];
+    $categoryHint = $product->category && ! $selectedCategory
+        ? 'Текущая категория «'.$product->category->name.'» больше не подходит: выберите категорию последнего уровня.'
+        : null;
+    $featureValues = [
+        1 => $product->features1,
+        2 => $product->features2,
+        3 => $product->features3,
+        4 => $product->features4,
+    ];
 @endphp
 @include('backend.cabinet.partials.flash')
 
@@ -67,6 +76,7 @@
                                       enctype="multipart/form-data"
                                       id="product-edit-form"
                                       class="product-edit-form"
+                                      data-keep-alive-url="{{ route('account.keep-alive') }}"
                                       data-recheck-mode="{{ $editMode }}"
                                       data-live-sync="data-recheck-mode"
                                       data-original="{{ json_encode($originalContent, JSON_UNESCAPED_UNICODE) }}"
@@ -141,7 +151,7 @@
                                                     <div class="d-flex justify-content-between align-items-start mt-1">
                                                         <small class="text-muted">Рекомендуемая длина — 35 символов. Более длинные названия могут обрезаться в каталоге</small>
                                                         <small class="ms-2">
-                                                            <span id="name-counter" class="fw-500">{{ strlen(old('name', $product->name)) }}</span>/70
+                                                            <span id="name-counter" class="fw-500">{{ mb_strlen((string) old('name', $product->name)) }}</span>/70
                                                         </small>
                                                     </div>
                                                     @error('name')
@@ -163,19 +173,7 @@
                                                 </div>
 
                                                 {{-- Категория --}}
-                                                <div class="form-group">
-                                                    <label>Категория <span class="text-danger">*</span></label>
-                                                    <div id="category-selectors" class="product-form-scroll-anchor">
-                                                        {{-- Будет заполнено через JS --}}
-                                                    </div>
-                                                    
-                                                    <input type="hidden" name="category_id" id="category_id" value="{{ old('category_id', $product->category_id) }}">
-                                                    
-                                                    <small class="text-muted">Выберите категорию. Если есть подкатегории, появятся дополнительные списки.</small>
-                                                    @error('category_id')
-                                                        <div class="invalid-feedback d-block">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
+                                                @include('backend.cabinet.products.partials.category-picker', ['categoryHint' => $categoryHint])
 
                                                 {{-- Цена --}}
                                                 <div class="form-group">
@@ -196,6 +194,7 @@
                                                     @error('price')
                                                         <div class="invalid-feedback d-block">{{ $message }}</div>
                                                     @enderror
+                                                    <small class="text-muted">Цену пока не знаете? Поставьте 0 — покупатели увидят «Уточняйте цену» и позвонят вам.</small>
                                                 </div>
 
                                                 {{-- Цена со скидкой --}}
@@ -243,69 +242,15 @@
                                                               id="desc" 
                                                               name="desc" 
                                                               rows="4"
-                                                              maxlength="500"
-                                                              placeholder="Подробное описание товара">{{ old('desc', $product->desc) }}</textarea>
+                                                              maxlength="3000"
+                                                              placeholder="Что это за товар, из чего сделан, чем удобен, что входит в комплект">{{ old('desc', $product->desc) }}</textarea>
                                                     @error('desc')
                                                         <div class="invalid-feedback">{{ $message }}</div>
                                                     @enderror
                                                 </div>
 
                                                 {{-- Характеристики --}}
-                                                <div class="form-group">
-                                                    <label for="features1">Характеристика 1</label>
-                                                    <textarea
-                                                           class="form-control product-form-feature-field product-form-scroll-anchor @error('features1') is-invalid @enderror"
-                                                           id="features1" 
-                                                           name="features1" 
-                                                           rows="1"
-                                                           maxlength="30"
-                                                           placeholder="Например: Цвет: Красный">{{ old('features1', $product->features1) }}</textarea>
-                                                    @error('features1')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
-
-                                                <div class="form-group">
-                                                    <label for="features2">Характеристика 2</label>
-                                                    <textarea
-                                                           class="form-control product-form-feature-field @error('features2') is-invalid @enderror"
-                                                           id="features2" 
-                                                           name="features2" 
-                                                           rows="1"
-                                                           maxlength="30"
-                                                           placeholder="Например: Размер: L">{{ old('features2', $product->features2) }}</textarea>
-                                                    @error('features2')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
-
-                                                <div class="form-group">
-                                                    <label for="features3">Характеристика 3</label>
-                                                    <textarea
-                                                           class="form-control product-form-feature-field @error('features3') is-invalid @enderror"
-                                                           id="features3" 
-                                                           name="features3" 
-                                                           rows="1"
-                                                           maxlength="30"
-                                                           placeholder="Например: Материал: Хлопок">{{ old('features3', $product->features3) }}</textarea>
-                                                    @error('features3')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
-
-                                                <div class="form-group mb-0">
-                                                    <label for="features4">Характеристика 4</label>
-                                                    <textarea
-                                                           class="form-control product-form-feature-field @error('features4') is-invalid @enderror"
-                                                           id="features4" 
-                                                           name="features4" 
-                                                           rows="1"
-                                                           maxlength="30"
-                                                           placeholder="Например: Вес: 500г">{{ old('features4', $product->features4) }}</textarea>
-                                                    @error('features4')
-                                                        <div class="invalid-feedback">{{ $message }}</div>
-                                                    @enderror
-                                                </div>
+                                                @include('backend.cabinet.products.partials.features-fields', ['featureValues' => $featureValues])
                                             </div>
                                         </div>
                                     </div>
@@ -315,8 +260,8 @@
                                          id="product-images-section">
                                         <div class="card-body p-0">
                                             <div class="card-header d-flex justify-content-between align-items-center">
-                                                <h6 class="fw-500">Изображения товара</h6>
-                                                <span class="badge badge-light">{{ $product->images->count() }}/5</span>
+                                                <h6 class="fw-500">Фото товара</h6>
+                                                <span class="badge badge-light" data-photo-count>{{ $product->images->count() }}/5</span>
                                             </div>
                                             
                                             <div class="add-product__body-img px-sm-40 px-20">
@@ -361,48 +306,13 @@
                                                     </div>
                                                 @endif
 
-                                                {{-- Загрузка новых изображений --}}
-                                                @if($product->images->count() < 5)
-                                                    <div class="new-images-upload">
-                                                        <h6 class="fw-500 mb-15">Добавить новые изображения</h6>
-                                                        <label for="upload-images" class="file-upload__label">
-                                                            <span class="upload-product-img px-10 d-block">
-                                                                <span class="file-upload">
-                                                                    <img class="svg" src="{{ asset('cabinet/img/svg/upload.svg') }}" alt="">
-                                                                    <input id="upload-images" 
-                                                                           class="file-upload__input" 
-                                                                           type="file" 
-                                                                           name="images[]" 
-                                                                           multiple 
-                                                                           accept="image/jpeg,image/png,image/jpg,image/webp">
-                                                                </span>
-                                                                <span class="pera">Перетащите изображения сюда</span>
-                                                                
-                                                                <span>или <a href="javascript:void(0)" class="color-secondary" onclick="document.getElementById('upload-images').click()">Выберите файлы</a> для загрузки</span>
-                                                                <span class="d-block mt-10 fs-13 text-muted">
-                                                                    (JPG, PNG, WebP • макс. 5 МБ каждое • ещё {{ 5 - $product->images->count() }} фото)
-                                                                </span>
-                                                            </span>
-                                                        </label>
-                                                        
-                                                        @error('images')
-                                                            <div class="alert alert-danger mt-3">{{ $message }}</div>
-                                                        @enderror
-                                                        @error('images.*')
-                                                            <div class="alert alert-danger mt-3">{{ $message }}</div>
-                                                        @enderror
-                                                        
-                                                        <!-- Preview area for new images -->
-                                                <div id="upload-preview-area" class="mt-25 product-form-preview-area">
-                                                            <!-- Previews will be inserted here -->
-                                                        </div>
-                                                    </div>
-                                                @else
-                                                    <div class="alert alert-info">
-                                                        <i class="uil uil-info-circle"></i> 
-                                                        Достигнут лимит изображений (5 шт). Удалите ненужные, чтобы загрузить новые.
-                                                    </div>
-                                                @endif
+                                                {{-- Новые фото: загружаются сразу, сохраняются вместе с товаром --}}
+                                                <div class="new-images-upload">
+                                                    @if($product->images->count() > 0)
+                                                        <h6 class="fw-500 mb-15">Добавить фото</h6>
+                                                    @endif
+                                                    @include('backend.cabinet.products.partials.photo-uploader', ['existingCount' => $product->images->count()])
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -448,6 +358,7 @@
 @endsection
 
 @push('scripts')
+<script src="@assetv('js/cabinet-product-form.js')"></script>
 <script>
 document.querySelectorAll('.product-form-autosize').forEach((field) => {
     const resizeField = () => {
@@ -458,145 +369,6 @@ document.querySelectorAll('.product-form-autosize').forEach((field) => {
     field.addEventListener('input', resizeField);
     resizeField();
 });
-
-    // === ДИНАМИЧЕСКИЙ ВЫБОР КАТЕГОРИЙ ===
-const categoryContainer = document.getElementById('category-selectors');
-const categoryHiddenInput = document.getElementById('category_id');
-const selectedPath = @json(session('selectedPath', $selectedPath ?? []));
-
-// Инициализация с предзаполнением
-initializeCategorySelectors();
-
-async function initializeCategorySelectors() {
-    // Загружаем корневые категории
-    await loadCategoryLevel(null, 0, selectedPath[0] || null);
-    
-    // Загружаем остальные уровни
-    for (let i = 0; i < selectedPath.length; i++) {
-        if (i + 1 < selectedPath.length) {
-            await loadCategoryLevel(selectedPath[i], i + 1, selectedPath[i + 1]);
-        }
-    }
-}
-
-async function loadCategoryLevel(parentId, level, selectedId = null) {
-    const url = parentId 
-        ? `{{ route('account.categories.children') }}?parent_id=${parentId}`
-        : `{{ route('account.categories.children') }}`;
-        
-    const response = await fetch(url);
-    const categories = await response.json();
-    
-    if (categories.length === 0) return;
-    
-    const select = createCategorySelect(level, categories, selectedId);
-    categoryContainer.appendChild(select);
-}
-
-function createCategorySelect(level, categories, selectedId = null) {
-    const select = document.createElement('select');
-    select.className = 'form-control mb-2 category-selector';
-    select.dataset.level = level;
-    
-    const defaultOption = document.createElement('option');
-    defaultOption.value = '';
-    defaultOption.textContent = level === 0 ? 'Выберите категорию' : 'Выберите подкатегорию';
-    select.appendChild(defaultOption);
-    
-    categories.forEach(cat => {
-        const option = document.createElement('option');
-        option.value = cat.id;
-        option.textContent = cat.name;
-        if (cat.id == selectedId) {
-            option.selected = true;
-        }
-        select.appendChild(option);
-    });
-    
-    return select;
-}
-
-// Обработчик изменения
-categoryContainer.addEventListener('change', function(e) {
-    if (!e.target.classList.contains('category-selector')) return;
-    
-    const categoryId = e.target.value;
-    const currentLevel = parseInt(e.target.dataset.level);
-    
-    // Удаляем все селекты после текущего
-    const selectors = categoryContainer.querySelectorAll('.category-selector');
-    selectors.forEach(selector => {
-        if (parseInt(selector.dataset.level) > currentLevel) {
-            selector.remove();
-        }
-    });
-    
-    if (!categoryId) {
-        categoryHiddenInput.value = '';
-        return;
-    }
-    
-    categoryHiddenInput.value = categoryId;
-    
-    // Загружаем дочерние категории
-    loadCategoryChildren(categoryId, currentLevel + 1);
-});
-
-function loadCategoryChildren(parentId, level) {
-    fetch(`{{ route('account.categories.children') }}?parent_id=${parentId}`)
-        .then(response => response.json())
-        .then(children => {
-            if (children.length === 0) return;
-            
-            const select = createCategorySelect(level, children);
-            categoryContainer.appendChild(select);
-        });
-}
-// Восстановление при ошибке валидации
-const oldCategoryId = categoryHiddenInput.value;
-const hasError = document.querySelector('#category_id').closest('.form-group').querySelector('.invalid-feedback');
-
-if (hasError && oldCategoryId) {
-    restoreCategorySelection(oldCategoryId);
-}
-
-async function restoreCategorySelection(categoryId) {
-    // Находим первый выбранный селект (уже загружен через selectedPath)
-    const firstSelect = categoryContainer.querySelector('[data-level="0"]');
-    if (!firstSelect || !firstSelect.value) return;
-    
-    const selectedValue = firstSelect.value;
-    
-    // Загружаем дочерние категории и показываем пустой красный селект
-    fetch(`{{ route('account.categories.children') }}?parent_id=${selectedValue}`)
-        .then(response => response.json())
-        .then(children => {
-            if (children.length > 0) {
-                // Создаем пустой красный селект
-                const select = document.createElement('select');
-                select.className = 'form-control mb-2 category-selector is-invalid';
-                select.dataset.level = 1;
-                select.required = true;
-                
-                const defaultOption = document.createElement('option');
-                defaultOption.value = '';
-                defaultOption.textContent = 'Выберите подкатегорию';
-                defaultOption.selected = true;
-                select.appendChild(defaultOption);
-                
-                children.forEach(child => {
-                    const option = document.createElement('option');
-                    option.value = child.id;
-                    option.textContent = child.name;
-                    select.appendChild(option);
-                });
-                
-                categoryContainer.appendChild(select);
-            }
-        });
-}
-
-// === КОНЕЦ БЛОКА КАТЕГОРИЙ ===
 
 // Подтверждение перед правкой, из-за которой опубликованный товар вернётся на проверку
 (function () {
@@ -627,8 +399,7 @@ async function restoreCategorySelection(categoryId) {
             }
         });
 
-        const fileInput = form.querySelector('input[type="file"][name="images[]"]');
-        if (fileInput && fileInput.files && fileInput.files.length) changed.push('фото');
+        if (form.querySelector('input[name="uploaded_images[]"]')) changed.push('фото');
 
         if (!changed.length) return;
 
@@ -667,11 +438,6 @@ async function restoreCategorySelection(categoryId) {
     });
 })();
 $(document).ready(function() {
-    let existingImagesCount = {{ $product->images->count() }}; // ✅ let вместо const
-    const maxFiles = 5;
-    const maxFileSize = 5 * 1024 * 1024; // 5 MB
-    let selectedFiles = [];
-    
     // Удаление существующего изображения
     $(document).on('click', '.delete-existing-image', function() {
         const button = $(this);
@@ -701,7 +467,6 @@ $(document).ready(function() {
                     success: function(response) {
                         card.fadeOut(300, function() {
                             $(this).remove();
-                            existingImagesCount--; // ✅ УМЕНЬШАЕМ СЧЕТЧИК
                             updateImageCount();
                         });
 
@@ -791,175 +556,14 @@ $(document).ready(function() {
         });
     });
     
-    // Обновление счетчика изображений
+    // Освободилось место: загрузчик новых фото пересчитает лимит и счётчик
     function updateImageCount() {
-        const count = $('.existing-images .upload-product-media[data-image-id]').length;
-        existingImagesCount = count; // ✅ СИНХРОНИЗИРУЕМ СЧЕТЧИК С DOM
-        $('.badge-light').text(count + '/5');
-        
-        if (count < 5 && $('.new-images-upload').length === 0) {
-            location.reload();
+        if (!$('.existing-images .upload-product-media[data-image-id]').length) {
+            $('.existing-images').remove();
         }
+        document.dispatchEvent(new CustomEvent('product:existing-images-changed'));
     }
-    
-    // Загрузка новых изображений (если секция существует)
-    if ($('#upload-images').length) {
-        $('#upload-images').on('change', function(e) {
-            handleFiles(e.target.files);
-        });
-        
-        // Drag and drop
-        $('.upload-product-img').on('dragover', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            $(this).addClass('dragging');
-        });
-        
-        $('.upload-product-img').on('dragleave', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            $(this).removeClass('dragging');
-        });
-        
-        $('.upload-product-img').on('drop', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            $(this).removeClass('dragging');
-            
-            const files = e.originalEvent.dataTransfer.files;
-            handleFiles(files);
-        });
-        
-        function handleFiles(files) {
-            const filesArray = Array.from(files);
-            // ✅ Перепроверяем через DOM для надежности
-            const currentExistingImages = $('.existing-images .upload-product-media[data-image-id]').length;
-            existingImagesCount = currentExistingImages; // Синхронизируем
-            const currentTotal = existingImagesCount + selectedFiles.length;
-            
-            // Check total count
-            if (currentTotal + filesArray.length > maxFiles) {
-                const available = maxFiles - currentTotal;
-                Swal.fire({
-                    icon: 'warning',
-                    title: 'Превышен лимит',
-                    text: `Можно загрузить ещё ${available} ${available === 1 ? 'изображение' : 'изображений'}`,
-                    confirmButtonText: 'Понятно',
-                    confirmButtonColor: '#5F63F2'
-                });
-                return;
-            }
-            
-            filesArray.forEach((file, arrayIndex) => {
-                // Validate file size
-                if (file.size > maxFileSize) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Файл слишком большой. Пожалуйста, выберите файл поменьше или уменьшите его.',
-                        html: `<strong>${file.name}</strong><br>Максимальный размер: 5 МБ`,
-                        confirmButtonColor: '#5F63F2'
-                    });
-                    return;
-                }
-                
-                // Validate file type
-                if (!file.type.match('image.*')) {
-                    alert(`Файл ${file.name} не является изображением`);
-                    return;
-                }
-                
-                // Вычисляем правильный индекс ДО добавления в массив
-                const correctIndex = selectedFiles.length;
-                selectedFiles.push(file);
-                
-                // Create preview
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    addPreview(file, e.target.result, correctIndex);
-                };
-                reader.readAsDataURL(file);
-            });
-            
-            updateFileInput();
-        }
-        
-        function addPreview(file, src, index) {
-            // ✅ Используем реальный счетчик из DOM
-            const currentExistingImages = $('.existing-images .upload-product-media[data-image-id]').length;
-            const isMain = currentExistingImages === 0 && index === 0;
-            const sizeKB = (file.size / 1024).toFixed(1);
-            
-            const previewHtml = `
-                <div class="upload-product-media d-flex justify-content-between align-items-center mt-15" data-file-index="${index}">
-                    <div class="upload-media-area d-flex">
-                        <img src="${src}" alt="${file.name}" class="product-form-preview-thumb">
-                        <div class="upload-media-area__title d-flex flex-wrap align-items-center ms-10">
-                            <div>
-                                <p class="mb-0">${file.name.length > 8 ? file.name.substring(0, 8) + '...' : file.name}</p>
-                                <span class="fs-13 text-muted">${sizeKB} KB</span>
-                                ${isMain ? '<span class="btn btn-light btn-default btn-squared ms-2">Главное</span>' : ''}
-                            </div>
-                        </div>
-                    </div>
-                    <div class="upload-media-area__btn">
-                        <button type="button" 
-                                class="btn-remove-image transparent rounded-circle wh-30 border-0 color-danger" 
-                                data-file-index="${index}">
-                            <i class="uil uil-trash-alt"></i>
-                        </button>
-                    </div>
-                </div>
-            `;
-            
-            $('#upload-preview-area').append(previewHtml).show();
-        }
-        
-        // Remove new image preview
-        $(document).on('click', '.btn-remove-image', function(e) {
-            e.preventDefault();
-            const card = $(this).closest('.upload-product-media[data-file-index]');
-            const visualIndex = $('#upload-preview-area .upload-product-media[data-file-index]').index(card);
-            
-            selectedFiles.splice(visualIndex, 1);
-            card.remove();
-            
-            // Update indices and main badge
-            updatePreviews();
-            
-            if (selectedFiles.length === 0) {
-                $('#upload-preview-area').hide();
-            }
-            
-            updateFileInput();
-        });
-        
-        function updatePreviews() {
-            // ✅ Проверяем реальное количество существующих изображений
-            const currentExistingImages = $('.existing-images .upload-product-media[data-image-id]').length;
-            
-            $('#upload-preview-area .upload-product-media[data-file-index]').each(function(index) {
-                $(this).attr('data-file-index', index);
-                $(this).find('.btn-remove-image').attr('data-file-index', index);
-                
-                // Remove all main badges first
-                $(this).find('.badge-primary, .btn-squared:contains("Главное")').remove();
-                
-                // Add main badge to first item only if no existing images
-                if (currentExistingImages === 0 && index === 0) {
-                    $(this).find('.upload-media-area__title > div').append(
-                        '<span class="btn btn-light btn-default btn-squared ms-2">Главное</span>'
-                    );
-                }
-            });
-        }
-        
-        function updateFileInput() {
-            const dataTransfer = new DataTransfer();
-            selectedFiles.forEach(file => dataTransfer.items.add(file));
-            document.getElementById('upload-images').files = dataTransfer.files;
-        }
-    }
-    
+
     // Счетчик символов для названия товара
     $('#name').on('input', function() {
         const length = $(this).val().length;

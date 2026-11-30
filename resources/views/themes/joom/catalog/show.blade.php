@@ -16,7 +16,7 @@
         </div>
     </aside>
     <section class="joom-catalog-content">
-        <div class="joom-toolbar"><strong>{{ $products->total() }} товаров</strong><div class="joom-toolbar__tools">@include('components.catalog-region-selector') @include('components.catalog-sort-dropdown')</div></div>
+        <div class="joom-toolbar"><strong>{{ $products->total() }} {{ \App\Support\Plural::ru($products->total(), 'товар', 'товара', 'товаров') }}</strong><div class="joom-toolbar__tools">@include('components.catalog-region-selector') @include('components.catalog-sort-dropdown')</div></div>
         @if($products->isNotEmpty())
             <div class="joom-catalog-grid">@foreach($products as $product) @include('components.home-product-card', ['product' => $product]) @endforeach</div>
             @if($products->hasPages())<div class="joom-pagination">{{ $products->links('vendor.pagination.custom') }}</div>@endif

@@ -56,18 +56,18 @@ form.auth-login .auth-social__btn { margin-bottom: 12px; }
         @endif
         <div>
             <label for="email">
-                <p class="text-left text-sm mb-2 text-gray-1100 dark:text-gray-dark-1100">Введите е-mail</p>
+                <p class="text-left text-sm mb-2 text-gray-1100 dark:text-gray-dark-1100">Почта</p>
             </label>
             <div class="form-control mb-[20px]">
                 <div class="input-group border rounded-lg border-[#E8EDF2] dark:border-[#313442]">
-                    <input class="input flex-1 bg-transparent text-gray-900 focus:outline-none dark:text-gray-dark-300" type="text" placeholder="Email" name="email">
+                    <input class="input flex-1 bg-transparent text-gray-900 focus:outline-none dark:text-gray-dark-300" type="email" placeholder="Email" name="email" id="email" value="{{ old('email') }}" autocomplete="email" required>
                     <button type="button" class="btn-square flex items-center justify-center bg-transparent">
-                        <img src="{{ asset('auth/assets/images/icons/icon-sms.svg') }}" alt="sms icon">
+                        <img src="{{ asset('auth/assets/images/icons/icon-sms.svg') }}" alt="" aria-hidden="true">
                     </button>
                 </div>
             </div>
-            <label for="password">
-                <p class="text-left text-sm mb-2 text-gray-1100 dark:text-gray-dark-1100">Введите пароль</p>
+            <label for="password-input">
+                <p class="text-left text-sm mb-2 text-gray-1100 dark:text-gray-dark-1100">Пароль</p>
             </label>
             <div class="form-control mb-[20px]">
                 <div class="input-group border rounded-lg border-[#E8EDF2] dark:border-[#313442]">
@@ -75,9 +75,10 @@ form.auth-login .auth-social__btn { margin-bottom: 12px; }
                         id="password-input"
                         class="input flex-1 bg-transparent text-gray-900 focus:outline-none dark:text-gray-dark-300"
                         type="password"
-                        placeholder="пароль"
+                        placeholder="Пароль"
                         name="password"
-                        autocomplete="on">
+                        autocomplete="current-password"
+                        required>
                     <button 
                         type="button"
                         id="toggle-password"

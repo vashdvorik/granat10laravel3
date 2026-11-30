@@ -73,9 +73,6 @@
 /** 1.1.2.	Icon Fonts **/
 @import url("../sass/components/Vendor/font-awesome/font-awesome.min.css");
 @import url("../sass/components/Vendor/simple-line-icon/css/simple-line-icons.css");
-@import url("../sass/components/Vendor/blanch/fonts.css");
-@import url("../sass/components/Vendor/Helvetica/fonts.css");
-@import url("../sass/components/Vendor/PlayfairDisplay/fonts.css");
 @import url("../sass/components/Vendor/ionicons/css/ionicons.min.css");
 /** 1.1.3. Vendor library **/
 /* EX: @import url('components/Vendor/owlcarousel/owlcarousel.css'); */
@@ -127,9 +124,12 @@ template {
 a {
   background-color: transparent; }
 
-a:active,
+a:active {
+  outline: 0; }
+@media (hover: hover) and (pointer: fine) {
 a:hover {
   outline: 0; }
+}
 
 abbr[title] {
   border-bottom: 1px dotted; }
@@ -1168,9 +1168,14 @@ textarea {
 a {
   color: #337ab7;
   text-decoration: none; }
-  a:hover, a:focus {
+  a:focus {
     color: #23527c;
     text-decoration: underline; }
+@media (hover: hover) and (pointer: fine) {
+a:hover {
+    color: #23527c;
+    text-decoration: underline; }
+}
   a:focus {
     outline: 5px auto -webkit-focus-ring-color;
     outline-offset: -2px; }
@@ -1195,8 +1200,8 @@ img {
   background-color: #fff;
   border: 1px solid #ddd;
   border-radius: 4px;
-  -webkit-transition: all 0.2s ease-in-out;
-  transition: all 0.2s ease-in-out;
+  -webkit-transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, opacity 0.2s ease-in-out, -webkit-transform 0.2s ease-in-out;
+  transition: color 0.2s ease-in-out, background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out, opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
   display: inline-block;
   max-width: 100%;
   height: auto; }
@@ -1356,37 +1361,52 @@ mark,
 .text-primary {
   color: #337ab7; }
 
-a.text-primary:hover,
 a.text-primary:focus {
   color: #286090; }
+@media (hover: hover) and (pointer: fine) {
+a.text-primary:hover {
+  color: #286090; }
+}
 
 .text-success {
   color: #3c763d; }
 
-a.text-success:hover,
 a.text-success:focus {
   color: #2b542c; }
+@media (hover: hover) and (pointer: fine) {
+a.text-success:hover {
+  color: #2b542c; }
+}
 
 .text-info {
   color: #31708f; }
 
-a.text-info:hover,
 a.text-info:focus {
   color: #245269; }
+@media (hover: hover) and (pointer: fine) {
+a.text-info:hover {
+  color: #245269; }
+}
 
 .text-warning {
   color: #8a6d3b; }
 
-a.text-warning:hover,
 a.text-warning:focus {
   color: #66512c; }
+@media (hover: hover) and (pointer: fine) {
+a.text-warning:hover {
+  color: #66512c; }
+}
 
 .text-danger {
   color: #a94442; }
 
-a.text-danger:hover,
 a.text-danger:focus {
   color: #843534; }
+@media (hover: hover) and (pointer: fine) {
+a.text-danger:hover {
+  color: #843534; }
+}
 
 .bg-primary {
   color: #fff; }
@@ -1394,37 +1414,52 @@ a.text-danger:focus {
 .bg-primary {
   background-color: #337ab7; }
 
-a.bg-primary:hover,
 a.bg-primary:focus {
   background-color: #286090; }
+@media (hover: hover) and (pointer: fine) {
+a.bg-primary:hover {
+  background-color: #286090; }
+}
 
 .bg-success {
   background-color: #dff0d8; }
 
-a.bg-success:hover,
 a.bg-success:focus {
   background-color: #c1e2b3; }
+@media (hover: hover) and (pointer: fine) {
+a.bg-success:hover {
+  background-color: #c1e2b3; }
+}
 
 .bg-info {
   background-color: #d9edf7; }
 
-a.bg-info:hover,
 a.bg-info:focus {
   background-color: #afd9ee; }
+@media (hover: hover) and (pointer: fine) {
+a.bg-info:hover {
+  background-color: #afd9ee; }
+}
 
 .bg-warning {
   background-color: #fcf8e3; }
 
-a.bg-warning:hover,
 a.bg-warning:focus {
   background-color: #f7ecb5; }
+@media (hover: hover) and (pointer: fine) {
+a.bg-warning:hover {
+  background-color: #f7ecb5; }
+}
 
 .bg-danger {
   background-color: #f2dede; }
 
-a.bg-danger:hover,
 a.bg-danger:focus {
   background-color: #e4b9b9; }
+@media (hover: hover) and (pointer: fine) {
+a.bg-danger:hover {
+  background-color: #e4b9b9; }
+}
 
 .page-header {
   padding-bottom: 9px;
@@ -2327,8 +2362,10 @@ th {
 .table-striped > tbody > tr:nth-of-type(odd) {
   background-color: #f9f9f9; }
 
+@media (hover: hover) and (pointer: fine) {
 .table-hover > tbody > tr:hover {
   background-color: #f5f5f5; }
+}
 
 table col[class*="col-"] {
   position: static;
@@ -2353,9 +2390,11 @@ table th[class*="col-"] {
 .table > tfoot > tr.active > th {
   background-color: #f5f5f5; }
 
+@media (hover: hover) and (pointer: fine) {
 .table-hover > tbody > tr > td.active:hover,
 .table-hover > tbody > tr > th.active:hover, .table-hover > tbody > tr.active:hover > td, .table-hover > tbody > tr:hover > .active, .table-hover > tbody > tr.active:hover > th {
   background-color: #e8e8e8; }
+}
 
 .table > thead > tr > td.success,
 .table > thead > tr > th.success, .table > thead > tr.success > td, .table > thead > tr.success > th,
@@ -2369,9 +2408,11 @@ table th[class*="col-"] {
 .table > tfoot > tr.success > th {
   background-color: #dff0d8; }
 
+@media (hover: hover) and (pointer: fine) {
 .table-hover > tbody > tr > td.success:hover,
 .table-hover > tbody > tr > th.success:hover, .table-hover > tbody > tr.success:hover > td, .table-hover > tbody > tr:hover > .success, .table-hover > tbody > tr.success:hover > th {
   background-color: #d0e9c6; }
+}
 
 .table > thead > tr > td.info,
 .table > thead > tr > th.info, .table > thead > tr.info > td, .table > thead > tr.info > th,
@@ -2385,9 +2426,11 @@ table th[class*="col-"] {
 .table > tfoot > tr.info > th {
   background-color: #d9edf7; }
 
+@media (hover: hover) and (pointer: fine) {
 .table-hover > tbody > tr > td.info:hover,
 .table-hover > tbody > tr > th.info:hover, .table-hover > tbody > tr.info:hover > td, .table-hover > tbody > tr:hover > .info, .table-hover > tbody > tr.info:hover > th {
   background-color: #c4e3f3; }
+}
 
 .table > thead > tr > td.warning,
 .table > thead > tr > th.warning, .table > thead > tr.warning > td, .table > thead > tr.warning > th,
@@ -2401,9 +2444,11 @@ table th[class*="col-"] {
 .table > tfoot > tr.warning > th {
   background-color: #fcf8e3; }
 
+@media (hover: hover) and (pointer: fine) {
 .table-hover > tbody > tr > td.warning:hover,
 .table-hover > tbody > tr > th.warning:hover, .table-hover > tbody > tr.warning:hover > td, .table-hover > tbody > tr:hover > .warning, .table-hover > tbody > tr.warning:hover > th {
   background-color: #faf2cc; }
+}
 
 .table > thead > tr > td.danger,
 .table > thead > tr > th.danger, .table > thead > tr.danger > td, .table > thead > tr.danger > th,
@@ -2417,9 +2462,11 @@ table th[class*="col-"] {
 .table > tfoot > tr.danger > th {
   background-color: #f2dede; }
 
+@media (hover: hover) and (pointer: fine) {
 .table-hover > tbody > tr > td.danger:hover,
 .table-hover > tbody > tr > th.danger:hover, .table-hover > tbody > tr.danger:hover > td, .table-hover > tbody > tr:hover > .danger, .table-hover > tbody > tr.danger:hover > th {
   background-color: #ebcccc; }
+}
 
 .table-responsive {
   overflow-x: auto;
@@ -2967,9 +3014,14 @@ select[multiple].input-lg,
   .btn:focus, .btn.focus, .btn:active:focus, .btn:active.focus, .btn.active:focus, .btn.active.focus {
     outline: 5px auto -webkit-focus-ring-color;
     outline-offset: -2px; }
-  .btn:hover, .btn:focus, .btn.focus {
+  .btn:focus, .btn.focus {
     color: #333;
     text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+.btn:hover {
+    color: #333;
+    text-decoration: none; }
+}
   .btn:active, .btn.active {
     outline: 0;
     background-image: none;
@@ -2993,23 +3045,36 @@ a.btn.disabled, fieldset[disabled] a.btn {
     color: #333;
     background-color: #e6e6e6;
     border-color: #8c8c8c; }
-  .btn-default:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-default:hover {
     color: #333;
     background-color: #e6e6e6;
     border-color: #adadad; }
+}
   .btn-default:active, .btn-default.active, .open > .btn-default.dropdown-toggle {
     color: #333;
     background-color: #e6e6e6;
     border-color: #adadad; }
-    .btn-default:active:hover, .btn-default:active:focus, .btn-default:active.focus, .btn-default.active:hover, .btn-default.active:focus, .btn-default.active.focus, .open > .btn-default.dropdown-toggle:hover, .open > .btn-default.dropdown-toggle:focus, .open > .btn-default.dropdown-toggle.focus {
+    .btn-default:active:focus, .btn-default:active.focus, .btn-default.active:focus, .btn-default.active.focus, .open > .btn-default.dropdown-toggle:focus, .open > .btn-default.dropdown-toggle.focus {
       color: #333;
       background-color: #d4d4d4;
       border-color: #8c8c8c; }
+@media (hover: hover) and (pointer: fine) {
+.btn-default:active:hover, .btn-default.active:hover, .open > .btn-default.dropdown-toggle:hover {
+      color: #333;
+      background-color: #d4d4d4;
+      border-color: #8c8c8c; }
+}
   .btn-default:active, .btn-default.active, .open > .btn-default.dropdown-toggle {
     background-image: none; }
-  .btn-default.disabled:hover, .btn-default.disabled:focus, .btn-default.disabled.focus, .btn-default[disabled]:hover, .btn-default[disabled]:focus, .btn-default[disabled].focus, fieldset[disabled] .btn-default:hover, fieldset[disabled] .btn-default:focus, fieldset[disabled] .btn-default.focus {
+  .btn-default.disabled:focus, .btn-default.disabled.focus, .btn-default[disabled]:focus, .btn-default[disabled].focus, fieldset[disabled] .btn-default:focus, fieldset[disabled] .btn-default.focus {
     background-color: #fff;
     border-color: #ccc; }
+@media (hover: hover) and (pointer: fine) {
+.btn-default.disabled:hover, .btn-default[disabled]:hover, fieldset[disabled] .btn-default:hover {
+    background-color: #fff;
+    border-color: #ccc; }
+}
   .btn-default .badge {
     color: #fff;
     background-color: #333; }
@@ -3022,23 +3087,36 @@ a.btn.disabled, fieldset[disabled] a.btn {
     color: #fff;
     background-color: #286090;
     border-color: #122b40; }
-  .btn-primary:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-primary:hover {
     color: #fff;
     background-color: #286090;
     border-color: #204d74; }
+}
   .btn-primary:active, .btn-primary.active, .open > .btn-primary.dropdown-toggle {
     color: #fff;
     background-color: #286090;
     border-color: #204d74; }
-    .btn-primary:active:hover, .btn-primary:active:focus, .btn-primary:active.focus, .btn-primary.active:hover, .btn-primary.active:focus, .btn-primary.active.focus, .open > .btn-primary.dropdown-toggle:hover, .open > .btn-primary.dropdown-toggle:focus, .open > .btn-primary.dropdown-toggle.focus {
+    .btn-primary:active:focus, .btn-primary:active.focus, .btn-primary.active:focus, .btn-primary.active.focus, .open > .btn-primary.dropdown-toggle:focus, .open > .btn-primary.dropdown-toggle.focus {
       color: #fff;
       background-color: #204d74;
       border-color: #122b40; }
+@media (hover: hover) and (pointer: fine) {
+.btn-primary:active:hover, .btn-primary.active:hover, .open > .btn-primary.dropdown-toggle:hover {
+      color: #fff;
+      background-color: #204d74;
+      border-color: #122b40; }
+}
   .btn-primary:active, .btn-primary.active, .open > .btn-primary.dropdown-toggle {
     background-image: none; }
-  .btn-primary.disabled:hover, .btn-primary.disabled:focus, .btn-primary.disabled.focus, .btn-primary[disabled]:hover, .btn-primary[disabled]:focus, .btn-primary[disabled].focus, fieldset[disabled] .btn-primary:hover, fieldset[disabled] .btn-primary:focus, fieldset[disabled] .btn-primary.focus {
+  .btn-primary.disabled:focus, .btn-primary.disabled.focus, .btn-primary[disabled]:focus, .btn-primary[disabled].focus, fieldset[disabled] .btn-primary:focus, fieldset[disabled] .btn-primary.focus {
     background-color: #337ab7;
     border-color: #2e6da4; }
+@media (hover: hover) and (pointer: fine) {
+.btn-primary.disabled:hover, .btn-primary[disabled]:hover, fieldset[disabled] .btn-primary:hover {
+    background-color: #337ab7;
+    border-color: #2e6da4; }
+}
   .btn-primary .badge {
     color: #337ab7;
     background-color: #fff; }
@@ -3051,23 +3129,36 @@ a.btn.disabled, fieldset[disabled] a.btn {
     color: #fff;
     background-color: #449d44;
     border-color: #255625; }
-  .btn-success:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-success:hover {
     color: #fff;
     background-color: #449d44;
     border-color: #398439; }
+}
   .btn-success:active, .btn-success.active, .open > .btn-success.dropdown-toggle {
     color: #fff;
     background-color: #449d44;
     border-color: #398439; }
-    .btn-success:active:hover, .btn-success:active:focus, .btn-success:active.focus, .btn-success.active:hover, .btn-success.active:focus, .btn-success.active.focus, .open > .btn-success.dropdown-toggle:hover, .open > .btn-success.dropdown-toggle:focus, .open > .btn-success.dropdown-toggle.focus {
+    .btn-success:active:focus, .btn-success:active.focus, .btn-success.active:focus, .btn-success.active.focus, .open > .btn-success.dropdown-toggle:focus, .open > .btn-success.dropdown-toggle.focus {
       color: #fff;
       background-color: #398439;
       border-color: #255625; }
+@media (hover: hover) and (pointer: fine) {
+.btn-success:active:hover, .btn-success.active:hover, .open > .btn-success.dropdown-toggle:hover {
+      color: #fff;
+      background-color: #398439;
+      border-color: #255625; }
+}
   .btn-success:active, .btn-success.active, .open > .btn-success.dropdown-toggle {
     background-image: none; }
-  .btn-success.disabled:hover, .btn-success.disabled:focus, .btn-success.disabled.focus, .btn-success[disabled]:hover, .btn-success[disabled]:focus, .btn-success[disabled].focus, fieldset[disabled] .btn-success:hover, fieldset[disabled] .btn-success:focus, fieldset[disabled] .btn-success.focus {
+  .btn-success.disabled:focus, .btn-success.disabled.focus, .btn-success[disabled]:focus, .btn-success[disabled].focus, fieldset[disabled] .btn-success:focus, fieldset[disabled] .btn-success.focus {
     background-color: #5cb85c;
     border-color: #4cae4c; }
+@media (hover: hover) and (pointer: fine) {
+.btn-success.disabled:hover, .btn-success[disabled]:hover, fieldset[disabled] .btn-success:hover {
+    background-color: #5cb85c;
+    border-color: #4cae4c; }
+}
   .btn-success .badge {
     color: #5cb85c;
     background-color: #fff; }
@@ -3080,23 +3171,36 @@ a.btn.disabled, fieldset[disabled] a.btn {
     color: #fff;
     background-color: #31b0d5;
     border-color: #1b6d85; }
-  .btn-info:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-info:hover {
     color: #fff;
     background-color: #31b0d5;
     border-color: #269abc; }
+}
   .btn-info:active, .btn-info.active, .open > .btn-info.dropdown-toggle {
     color: #fff;
     background-color: #31b0d5;
     border-color: #269abc; }
-    .btn-info:active:hover, .btn-info:active:focus, .btn-info:active.focus, .btn-info.active:hover, .btn-info.active:focus, .btn-info.active.focus, .open > .btn-info.dropdown-toggle:hover, .open > .btn-info.dropdown-toggle:focus, .open > .btn-info.dropdown-toggle.focus {
+    .btn-info:active:focus, .btn-info:active.focus, .btn-info.active:focus, .btn-info.active.focus, .open > .btn-info.dropdown-toggle:focus, .open > .btn-info.dropdown-toggle.focus {
       color: #fff;
       background-color: #269abc;
       border-color: #1b6d85; }
+@media (hover: hover) and (pointer: fine) {
+.btn-info:active:hover, .btn-info.active:hover, .open > .btn-info.dropdown-toggle:hover {
+      color: #fff;
+      background-color: #269abc;
+      border-color: #1b6d85; }
+}
   .btn-info:active, .btn-info.active, .open > .btn-info.dropdown-toggle {
     background-image: none; }
-  .btn-info.disabled:hover, .btn-info.disabled:focus, .btn-info.disabled.focus, .btn-info[disabled]:hover, .btn-info[disabled]:focus, .btn-info[disabled].focus, fieldset[disabled] .btn-info:hover, fieldset[disabled] .btn-info:focus, fieldset[disabled] .btn-info.focus {
+  .btn-info.disabled:focus, .btn-info.disabled.focus, .btn-info[disabled]:focus, .btn-info[disabled].focus, fieldset[disabled] .btn-info:focus, fieldset[disabled] .btn-info.focus {
     background-color: #5bc0de;
     border-color: #46b8da; }
+@media (hover: hover) and (pointer: fine) {
+.btn-info.disabled:hover, .btn-info[disabled]:hover, fieldset[disabled] .btn-info:hover {
+    background-color: #5bc0de;
+    border-color: #46b8da; }
+}
   .btn-info .badge {
     color: #5bc0de;
     background-color: #fff; }
@@ -3109,23 +3213,36 @@ a.btn.disabled, fieldset[disabled] a.btn {
     color: #fff;
     background-color: #ec971f;
     border-color: #985f0d; }
-  .btn-warning:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-warning:hover {
     color: #fff;
     background-color: #ec971f;
     border-color: #d58512; }
+}
   .btn-warning:active, .btn-warning.active, .open > .btn-warning.dropdown-toggle {
     color: #fff;
     background-color: #ec971f;
     border-color: #d58512; }
-    .btn-warning:active:hover, .btn-warning:active:focus, .btn-warning:active.focus, .btn-warning.active:hover, .btn-warning.active:focus, .btn-warning.active.focus, .open > .btn-warning.dropdown-toggle:hover, .open > .btn-warning.dropdown-toggle:focus, .open > .btn-warning.dropdown-toggle.focus {
+    .btn-warning:active:focus, .btn-warning:active.focus, .btn-warning.active:focus, .btn-warning.active.focus, .open > .btn-warning.dropdown-toggle:focus, .open > .btn-warning.dropdown-toggle.focus {
       color: #fff;
       background-color: #d58512;
       border-color: #985f0d; }
+@media (hover: hover) and (pointer: fine) {
+.btn-warning:active:hover, .btn-warning.active:hover, .open > .btn-warning.dropdown-toggle:hover {
+      color: #fff;
+      background-color: #d58512;
+      border-color: #985f0d; }
+}
   .btn-warning:active, .btn-warning.active, .open > .btn-warning.dropdown-toggle {
     background-image: none; }
-  .btn-warning.disabled:hover, .btn-warning.disabled:focus, .btn-warning.disabled.focus, .btn-warning[disabled]:hover, .btn-warning[disabled]:focus, .btn-warning[disabled].focus, fieldset[disabled] .btn-warning:hover, fieldset[disabled] .btn-warning:focus, fieldset[disabled] .btn-warning.focus {
+  .btn-warning.disabled:focus, .btn-warning.disabled.focus, .btn-warning[disabled]:focus, .btn-warning[disabled].focus, fieldset[disabled] .btn-warning:focus, fieldset[disabled] .btn-warning.focus {
     background-color: #f0ad4e;
     border-color: #eea236; }
+@media (hover: hover) and (pointer: fine) {
+.btn-warning.disabled:hover, .btn-warning[disabled]:hover, fieldset[disabled] .btn-warning:hover {
+    background-color: #f0ad4e;
+    border-color: #eea236; }
+}
   .btn-warning .badge {
     color: #f0ad4e;
     background-color: #fff; }
@@ -3138,23 +3255,36 @@ a.btn.disabled, fieldset[disabled] a.btn {
     color: #fff;
     background-color: #c9302c;
     border-color: #761c19; }
-  .btn-danger:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-danger:hover {
     color: #fff;
     background-color: #c9302c;
     border-color: #ac2925; }
+}
   .btn-danger:active, .btn-danger.active, .open > .btn-danger.dropdown-toggle {
     color: #fff;
     background-color: #c9302c;
     border-color: #ac2925; }
-    .btn-danger:active:hover, .btn-danger:active:focus, .btn-danger:active.focus, .btn-danger.active:hover, .btn-danger.active:focus, .btn-danger.active.focus, .open > .btn-danger.dropdown-toggle:hover, .open > .btn-danger.dropdown-toggle:focus, .open > .btn-danger.dropdown-toggle.focus {
+    .btn-danger:active:focus, .btn-danger:active.focus, .btn-danger.active:focus, .btn-danger.active.focus, .open > .btn-danger.dropdown-toggle:focus, .open > .btn-danger.dropdown-toggle.focus {
       color: #fff;
       background-color: #ac2925;
       border-color: #761c19; }
+@media (hover: hover) and (pointer: fine) {
+.btn-danger:active:hover, .btn-danger.active:hover, .open > .btn-danger.dropdown-toggle:hover {
+      color: #fff;
+      background-color: #ac2925;
+      border-color: #761c19; }
+}
   .btn-danger:active, .btn-danger.active, .open > .btn-danger.dropdown-toggle {
     background-image: none; }
-  .btn-danger.disabled:hover, .btn-danger.disabled:focus, .btn-danger.disabled.focus, .btn-danger[disabled]:hover, .btn-danger[disabled]:focus, .btn-danger[disabled].focus, fieldset[disabled] .btn-danger:hover, fieldset[disabled] .btn-danger:focus, fieldset[disabled] .btn-danger.focus {
+  .btn-danger.disabled:focus, .btn-danger.disabled.focus, .btn-danger[disabled]:focus, .btn-danger[disabled].focus, fieldset[disabled] .btn-danger:focus, fieldset[disabled] .btn-danger.focus {
     background-color: #d9534f;
     border-color: #d43f3a; }
+@media (hover: hover) and (pointer: fine) {
+.btn-danger.disabled:hover, .btn-danger[disabled]:hover, fieldset[disabled] .btn-danger:hover {
+    background-color: #d9534f;
+    border-color: #d43f3a; }
+}
   .btn-danger .badge {
     color: #d9534f;
     background-color: #fff; }
@@ -3167,15 +3297,30 @@ a.btn.disabled, fieldset[disabled] a.btn {
     background-color: transparent;
     -webkit-box-shadow: none;
     box-shadow: none; }
-  .btn-link, .btn-link:hover, .btn-link:focus, .btn-link:active {
+  .btn-link, .btn-link:focus, .btn-link:active {
     border-color: transparent; }
-  .btn-link:hover, .btn-link:focus {
+@media (hover: hover) and (pointer: fine) {
+.btn-link:hover {
+    border-color: transparent; }
+}
+  .btn-link:focus {
     color: #23527c;
     text-decoration: underline;
     background-color: transparent; }
-  .btn-link[disabled]:hover, .btn-link[disabled]:focus, fieldset[disabled] .btn-link:hover, fieldset[disabled] .btn-link:focus {
+@media (hover: hover) and (pointer: fine) {
+.btn-link:hover {
+    color: #23527c;
+    text-decoration: underline;
+    background-color: transparent; }
+}
+  .btn-link[disabled]:focus, fieldset[disabled] .btn-link:focus {
     color: #777777;
     text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+.btn-link[disabled]:hover, fieldset[disabled] .btn-link:hover {
+    color: #777777;
+    text-decoration: none; }
+}
 
 .btn-lg, .btn-group-lg > .btn {
   padding: 10px 16px;
@@ -3291,25 +3436,50 @@ tbody.collapse.in {
     color: #333333;
     white-space: nowrap; }
 
-.dropdown-menu > li > a:hover, .dropdown-menu > li > a:focus {
+.dropdown-menu > li > a:focus {
   text-decoration: none;
   color: #262626;
   background-color: #f5f5f5; }
+@media (hover: hover) and (pointer: fine) {
+.dropdown-menu > li > a:hover {
+  text-decoration: none;
+  color: #262626;
+  background-color: #f5f5f5; }
+}
 
-.dropdown-menu > .active > a, .dropdown-menu > .active > a:hover, .dropdown-menu > .active > a:focus {
+.dropdown-menu > .active > a, .dropdown-menu > .active > a:focus {
   color: #fff;
   text-decoration: none;
   outline: 0;
   background-color: #337ab7; }
+@media (hover: hover) and (pointer: fine) {
+.dropdown-menu > .active > a:hover {
+  color: #fff;
+  text-decoration: none;
+  outline: 0;
+  background-color: #337ab7; }
+}
 
-.dropdown-menu > .disabled > a, .dropdown-menu > .disabled > a:hover, .dropdown-menu > .disabled > a:focus {
+.dropdown-menu > .disabled > a, .dropdown-menu > .disabled > a:focus {
   color: #777777; }
-.dropdown-menu > .disabled > a:hover, .dropdown-menu > .disabled > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.dropdown-menu > .disabled > a:hover {
+  color: #777777; }
+}
+.dropdown-menu > .disabled > a:focus {
   text-decoration: none;
   background-color: transparent;
   background-image: none;
   filter: progid:DXImageTransform.Microsoft.gradient(enabled = false);
   cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+.dropdown-menu > .disabled > a:hover {
+  text-decoration: none;
+  background-color: transparent;
+  background-image: none;
+  filter: progid:DXImageTransform.Microsoft.gradient(enabled = false);
+  cursor: not-allowed; }
+}
 
 .open > .dropdown-menu {
   display: block; }
@@ -3372,12 +3542,16 @@ tbody.collapse.in {
   .btn-group-vertical > .btn {
     position: relative;
     float: left; }
-    .btn-group > .btn:hover, .btn-group > .btn:focus, .btn-group > .btn:active, .btn-group > .btn.active,
-    .btn-group-vertical > .btn:hover,
+    .btn-group > .btn:focus, .btn-group > .btn:active, .btn-group > .btn.active,
     .btn-group-vertical > .btn:focus,
     .btn-group-vertical > .btn:active,
     .btn-group-vertical > .btn.active {
       z-index: 2; }
+@media (hover: hover) and (pointer: fine) {
+.btn-group > .btn:hover,
+    .btn-group-vertical > .btn:hover {
+      z-index: 2; }
+}
 
 .btn-group .btn + .btn,
 .btn-group .btn + .btn-group,
@@ -3620,8 +3794,12 @@ tbody.collapse.in {
     position: relative; }
     .input-group-btn > .btn + .btn {
       margin-left: -1px; }
-    .input-group-btn > .btn:hover, .input-group-btn > .btn:focus, .input-group-btn > .btn:active {
+    .input-group-btn > .btn:focus, .input-group-btn > .btn:active {
       z-index: 2; }
+@media (hover: hover) and (pointer: fine) {
+.input-group-btn > .btn:hover {
+      z-index: 2; }
+}
   .input-group-btn:first-child > .btn,
   .input-group-btn:first-child > .btn-group {
     margin-right: -1px; }
@@ -3646,18 +3824,34 @@ tbody.collapse.in {
       position: relative;
       display: block;
       padding: 10px 15px; }
-      .nav > li > a:hover, .nav > li > a:focus {
+      .nav > li > a:focus {
         text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+.nav > li > a:hover {
+        text-decoration: none; }
+}
     .nav > li.disabled > a {
       color: #777777; }
-      .nav > li.disabled > a:hover, .nav > li.disabled > a:focus {
+      .nav > li.disabled > a:focus {
         color: #777777;
         text-decoration: none;
         background-color: transparent;
         cursor: not-allowed; }
-  .nav .open > a, .nav .open > a:hover, .nav .open > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.nav > li.disabled > a:hover {
+        color: #777777;
+        text-decoration: none;
+        background-color: transparent;
+        cursor: not-allowed; }
+}
+  .nav .open > a, .nav .open > a:focus {
     background-color: #eeeeee;
     border-color: #337ab7; }
+@media (hover: hover) and (pointer: fine) {
+.nav .open > a:hover {
+    background-color: #eeeeee;
+    border-color: #337ab7; }
+}
   .nav .nav-divider {
     height: 1px;
     margin: 9px 0;
@@ -3676,14 +3870,24 @@ tbody.collapse.in {
       line-height: 1.42857;
       border: 1px solid transparent;
       border-radius: 4px 4px 0 0; }
-      .nav-tabs > li > a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.nav-tabs > li > a:hover {
         border-color: #eeeeee #eeeeee #ddd; }
-    .nav-tabs > li.active > a, .nav-tabs > li.active > a:hover, .nav-tabs > li.active > a:focus {
+}
+    .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus {
       color: #555555;
       background-color: #cfcfcf;
       border: 0;
       border-bottom-color: transparent;
       cursor: default; }
+@media (hover: hover) and (pointer: fine) {
+.nav-tabs > li.active > a:hover {
+      color: #555555;
+      background-color: #cfcfcf;
+      border: 0;
+      border-bottom-color: transparent;
+      cursor: default; }
+}
 
 .nav-pills > li {
   float: left; }
@@ -3691,9 +3895,14 @@ tbody.collapse.in {
     border-radius: 4px; }
   .nav-pills > li + li {
     margin-left: 2px; }
-  .nav-pills > li.active > a, .nav-pills > li.active > a:hover, .nav-pills > li.active > a:focus {
+  .nav-pills > li.active > a, .nav-pills > li.active > a:focus {
     color: #fff;
     background-color: #337ab7; }
+@media (hover: hover) and (pointer: fine) {
+.nav-pills > li.active > a:hover {
+    color: #fff;
+    background-color: #337ab7; }
+}
 
 .nav-stacked > li {
   float: none; }
@@ -3723,12 +3932,16 @@ tbody.collapse.in {
   .nav-tabs-justified > li > a, .nav-tabs.nav-justified > li > a {
     margin-right: 0; }
   .nav-tabs-justified > .active > a, .nav-tabs.nav-justified > .active > a,
-  .nav-tabs-justified > .active > a:hover,
-  .nav-tabs.nav-justified > .active > a:hover,
   .nav-tabs-justified > .active > a:focus,
   .nav-tabs.nav-justified > .active > a:focus {
     border-bottom: 2px solid #eb5050;
     border-left: 0; }
+@media (hover: hover) and (pointer: fine) {
+.nav-tabs-justified > .active > a:hover,
+  .nav-tabs.nav-justified > .active > a:hover {
+    border-bottom: 2px solid #eb5050;
+    border-left: 0; }
+}
 
 .tab-content > .tab-pane {
   display: none; }
@@ -3850,8 +4063,12 @@ tbody.collapse.in {
   font-size: 18px;
   line-height: 20px;
   height: 50px; }
-  .navbar-brand:hover, .navbar-brand:focus {
+  .navbar-brand:focus {
     text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-brand:hover {
+    text-decoration: none; }
+}
   .navbar-brand > img {
     display: block; }
   @media (min-width: 1025px) {
@@ -3903,8 +4120,12 @@ tbody.collapse.in {
         padding: 5px 15px 5px 25px; }
       .navbar-nav .open .dropdown-menu > li > a {
         line-height: 20px; }
-        .navbar-nav .open .dropdown-menu > li > a:hover, .navbar-nav .open .dropdown-menu > li > a:focus {
-          background-image: none; } }
+        .navbar-nav .open .dropdown-menu > li > a:focus {
+          background-image: none; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-nav .open .dropdown-menu > li > a:hover {
+          background-image: none; }
+} }
   @media (min-width: 1025px) {
     .navbar-nav {
       float: left;
@@ -4022,90 +4243,173 @@ tbody.collapse.in {
   border-color: #e7e7e7; }
   .navbar-default .navbar-brand {
     color: #777; }
-    .navbar-default .navbar-brand:hover, .navbar-default .navbar-brand:focus {
+    .navbar-default .navbar-brand:focus {
       color: #5e5e5e;
       background-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-brand:hover {
+      color: #5e5e5e;
+      background-color: transparent; }
+}
   .navbar-default .navbar-text {
     color: #777; }
   .navbar-default .navbar-nav > li > a {
     color: #777; }
-    .navbar-default .navbar-nav > li > a:hover, .navbar-default .navbar-nav > li > a:focus {
+    .navbar-default .navbar-nav > li > a:focus {
       color: #333;
       background-color: transparent; }
-  .navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:hover, .navbar-default .navbar-nav > .active > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-nav > li > a:hover {
+      color: #333;
+      background-color: transparent; }
+}
+  .navbar-default .navbar-nav > .active > a, .navbar-default .navbar-nav > .active > a:focus {
     color: #555;
     background-color: #e7e7e7; }
-  .navbar-default .navbar-nav > .disabled > a, .navbar-default .navbar-nav > .disabled > a:hover, .navbar-default .navbar-nav > .disabled > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-nav > .active > a:hover {
+    color: #555;
+    background-color: #e7e7e7; }
+}
+  .navbar-default .navbar-nav > .disabled > a, .navbar-default .navbar-nav > .disabled > a:focus {
     color: #ccc;
     background-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-nav > .disabled > a:hover {
+    color: #ccc;
+    background-color: transparent; }
+}
   .navbar-default .navbar-toggle {
     border-color: #ddd; }
-    .navbar-default .navbar-toggle:hover, .navbar-default .navbar-toggle:focus {
+    .navbar-default .navbar-toggle:focus {
       background-color: #ddd; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-toggle:hover {
+      background-color: #ddd; }
+}
     .navbar-default .navbar-toggle .icon-bar {
       background-color: #888; }
   .navbar-default .navbar-collapse,
   .navbar-default .navbar-form {
     border-color: #e7e7e7; }
-  .navbar-default .navbar-nav > .open > a, .navbar-default .navbar-nav > .open > a:hover, .navbar-default .navbar-nav > .open > a:focus {
+  .navbar-default .navbar-nav > .open > a, .navbar-default .navbar-nav > .open > a:focus {
     background-color: #e7e7e7;
     color: #555; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-nav > .open > a:hover {
+    background-color: #e7e7e7;
+    color: #555; }
+}
   @media (max-width: 1024px) {
     .navbar-default .navbar-nav .open .dropdown-menu > li > a {
       color: #777; }
-      .navbar-default .navbar-nav .open .dropdown-menu > li > a:hover, .navbar-default .navbar-nav .open .dropdown-menu > li > a:focus {
+      .navbar-default .navbar-nav .open .dropdown-menu > li > a:focus {
         color: #333;
         background-color: transparent; }
-    .navbar-default .navbar-nav .open .dropdown-menu > .active > a, .navbar-default .navbar-nav .open .dropdown-menu > .active > a:hover, .navbar-default .navbar-nav .open .dropdown-menu > .active > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-nav .open .dropdown-menu > li > a:hover {
+        color: #333;
+        background-color: transparent; }
+}
+    .navbar-default .navbar-nav .open .dropdown-menu > .active > a, .navbar-default .navbar-nav .open .dropdown-menu > .active > a:focus {
       color: #555;
       background-color: #e7e7e7; }
-    .navbar-default .navbar-nav .open .dropdown-menu > .disabled > a, .navbar-default .navbar-nav .open .dropdown-menu > .disabled > a:hover, .navbar-default .navbar-nav .open .dropdown-menu > .disabled > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-nav .open .dropdown-menu > .active > a:hover {
+      color: #555;
+      background-color: #e7e7e7; }
+}
+    .navbar-default .navbar-nav .open .dropdown-menu > .disabled > a, .navbar-default .navbar-nav .open .dropdown-menu > .disabled > a:focus {
       color: #ccc;
-      background-color: transparent; } }
+      background-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-nav .open .dropdown-menu > .disabled > a:hover {
+      color: #ccc;
+      background-color: transparent; }
+} }
   .navbar-default .navbar-link {
     color: #777; }
-    .navbar-default .navbar-link:hover {
+    @media (hover: hover) and (pointer: fine) {
+.navbar-default .navbar-link:hover {
       color: #333; }
+}
   .navbar-default .btn-link {
     color: #777; }
-    .navbar-default .btn-link:hover, .navbar-default .btn-link:focus {
+    .navbar-default .btn-link:focus {
       color: #333; }
-    .navbar-default .btn-link[disabled]:hover, .navbar-default .btn-link[disabled]:focus, fieldset[disabled] .navbar-default .btn-link:hover, fieldset[disabled] .navbar-default .btn-link:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .btn-link:hover {
+      color: #333; }
+}
+    .navbar-default .btn-link[disabled]:focus, fieldset[disabled] .navbar-default .btn-link:focus {
       color: #ccc; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-default .btn-link[disabled]:hover, fieldset[disabled] .navbar-default .btn-link:hover {
+      color: #ccc; }
+}
 
 .navbar-inverse {
   background-color: #222;
   border-color: #090909; }
   .navbar-inverse .navbar-brand {
     color: #9d9d9d; }
-    .navbar-inverse .navbar-brand:hover, .navbar-inverse .navbar-brand:focus {
+    .navbar-inverse .navbar-brand:focus {
       color: #fff;
       background-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-brand:hover {
+      color: #fff;
+      background-color: transparent; }
+}
   .navbar-inverse .navbar-text {
     color: #9d9d9d; }
   .navbar-inverse .navbar-nav > li > a {
     color: #9d9d9d; }
-    .navbar-inverse .navbar-nav > li > a:hover, .navbar-inverse .navbar-nav > li > a:focus {
+    .navbar-inverse .navbar-nav > li > a:focus {
       color: #fff;
       background-color: transparent; }
-  .navbar-inverse .navbar-nav > .active > a, .navbar-inverse .navbar-nav > .active > a:hover, .navbar-inverse .navbar-nav > .active > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-nav > li > a:hover {
+      color: #fff;
+      background-color: transparent; }
+}
+  .navbar-inverse .navbar-nav > .active > a, .navbar-inverse .navbar-nav > .active > a:focus {
     color: #fff;
     background-color: #090909; }
-  .navbar-inverse .navbar-nav > .disabled > a, .navbar-inverse .navbar-nav > .disabled > a:hover, .navbar-inverse .navbar-nav > .disabled > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-nav > .active > a:hover {
+    color: #fff;
+    background-color: #090909; }
+}
+  .navbar-inverse .navbar-nav > .disabled > a, .navbar-inverse .navbar-nav > .disabled > a:focus {
     color: #444;
     background-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-nav > .disabled > a:hover {
+    color: #444;
+    background-color: transparent; }
+}
   .navbar-inverse .navbar-toggle {
     border-color: #333; }
-    .navbar-inverse .navbar-toggle:hover, .navbar-inverse .navbar-toggle:focus {
+    .navbar-inverse .navbar-toggle:focus {
       background-color: #333; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-toggle:hover {
+      background-color: #333; }
+}
     .navbar-inverse .navbar-toggle .icon-bar {
       background-color: #fff; }
   .navbar-inverse .navbar-collapse,
   .navbar-inverse .navbar-form {
     border-color: #101010; }
-  .navbar-inverse .navbar-nav > .open > a, .navbar-inverse .navbar-nav > .open > a:hover, .navbar-inverse .navbar-nav > .open > a:focus {
+  .navbar-inverse .navbar-nav > .open > a, .navbar-inverse .navbar-nav > .open > a:focus {
     background-color: #090909;
     color: #fff; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-nav > .open > a:hover {
+    background-color: #090909;
+    color: #fff; }
+}
   @media (max-width: 1024px) {
     .navbar-inverse .navbar-nav .open .dropdown-menu > .dropdown-header {
       border-color: #090909; }
@@ -4113,25 +4417,50 @@ tbody.collapse.in {
       background-color: #090909; }
     .navbar-inverse .navbar-nav .open .dropdown-menu > li > a {
       color: #9d9d9d; }
-      .navbar-inverse .navbar-nav .open .dropdown-menu > li > a:hover, .navbar-inverse .navbar-nav .open .dropdown-menu > li > a:focus {
+      .navbar-inverse .navbar-nav .open .dropdown-menu > li > a:focus {
         color: #fff;
         background-color: transparent; }
-    .navbar-inverse .navbar-nav .open .dropdown-menu > .active > a, .navbar-inverse .navbar-nav .open .dropdown-menu > .active > a:hover, .navbar-inverse .navbar-nav .open .dropdown-menu > .active > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-nav .open .dropdown-menu > li > a:hover {
+        color: #fff;
+        background-color: transparent; }
+}
+    .navbar-inverse .navbar-nav .open .dropdown-menu > .active > a, .navbar-inverse .navbar-nav .open .dropdown-menu > .active > a:focus {
       color: #fff;
       background-color: #090909; }
-    .navbar-inverse .navbar-nav .open .dropdown-menu > .disabled > a, .navbar-inverse .navbar-nav .open .dropdown-menu > .disabled > a:hover, .navbar-inverse .navbar-nav .open .dropdown-menu > .disabled > a:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-nav .open .dropdown-menu > .active > a:hover {
+      color: #fff;
+      background-color: #090909; }
+}
+    .navbar-inverse .navbar-nav .open .dropdown-menu > .disabled > a, .navbar-inverse .navbar-nav .open .dropdown-menu > .disabled > a:focus {
       color: #444;
-      background-color: transparent; } }
+      background-color: transparent; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-nav .open .dropdown-menu > .disabled > a:hover {
+      color: #444;
+      background-color: transparent; }
+} }
   .navbar-inverse .navbar-link {
     color: #9d9d9d; }
-    .navbar-inverse .navbar-link:hover {
+    @media (hover: hover) and (pointer: fine) {
+.navbar-inverse .navbar-link:hover {
       color: #fff; }
+}
   .navbar-inverse .btn-link {
     color: #9d9d9d; }
-    .navbar-inverse .btn-link:hover, .navbar-inverse .btn-link:focus {
+    .navbar-inverse .btn-link:focus {
       color: #fff; }
-    .navbar-inverse .btn-link[disabled]:hover, .navbar-inverse .btn-link[disabled]:focus, fieldset[disabled] .navbar-inverse .btn-link:hover, fieldset[disabled] .navbar-inverse .btn-link:focus {
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .btn-link:hover {
+      color: #fff; }
+}
+    .navbar-inverse .btn-link[disabled]:focus, fieldset[disabled] .navbar-inverse .btn-link:focus {
       color: #444; }
+@media (hover: hover) and (pointer: fine) {
+.navbar-inverse .btn-link[disabled]:hover, fieldset[disabled] .navbar-inverse .btn-link:hover {
+      color: #444; }
+}
 
 .breadcrumb {
   list-style: none;
@@ -4189,15 +4518,21 @@ tbody.collapse.in {
   .pagination > .active > span {
     color: #333333; }
   .pagination > .disabled > span,
-  .pagination > .disabled > span:hover,
   .pagination > .disabled > span:focus,
   .pagination > .disabled > a,
-  .pagination > .disabled > a:hover,
   .pagination > .disabled > a:focus {
     color: #777777;
     background-color: #fff;
     border-color: #ddd;
     cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+.pagination > .disabled > span:hover,
+  .pagination > .disabled > a:hover {
+    color: #777777;
+    background-color: #fff;
+    border-color: #ddd;
+    cursor: not-allowed; }
+}
 
 .pagination-lg > li > a,
 .pagination-lg > li > span {
@@ -4246,10 +4581,14 @@ tbody.collapse.in {
       background-color: #fff;
       border: 1px solid #ddd;
       border-radius: 15px; }
-    .pager li > a:hover,
     .pager li > a:focus {
       text-decoration: none;
       background-color: #eeeeee; }
+@media (hover: hover) and (pointer: fine) {
+.pager li > a:hover {
+      text-decoration: none;
+      background-color: #eeeeee; }
+}
   .pager .next > a,
   .pager .next > span {
     float: right; }
@@ -4257,12 +4596,17 @@ tbody.collapse.in {
   .pager .previous > span {
     float: left; }
   .pager .disabled > a,
-  .pager .disabled > a:hover,
   .pager .disabled > a:focus,
   .pager .disabled > span {
     color: #777777;
     background-color: #fff;
     cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+.pager .disabled > a:hover {
+    color: #777777;
+    background-color: #fff;
+    cursor: not-allowed; }
+}
 
 .label {
   display: inline;
@@ -4281,40 +4625,70 @@ tbody.collapse.in {
     position: relative;
     top: -1px; }
 
-a.label:hover, a.label:focus {
+a.label:focus {
   color: #fff;
   text-decoration: none;
   cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+a.label:hover {
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer; }
+}
 
 .label-default {
   background-color: #777777; }
-  .label-default[href]:hover, .label-default[href]:focus {
+  .label-default[href]:focus {
     background-color: #5e5e5e; }
+@media (hover: hover) and (pointer: fine) {
+.label-default[href]:hover {
+    background-color: #5e5e5e; }
+}
 
 .label-primary {
   background-color: #337ab7; }
-  .label-primary[href]:hover, .label-primary[href]:focus {
+  .label-primary[href]:focus {
     background-color: #286090; }
+@media (hover: hover) and (pointer: fine) {
+.label-primary[href]:hover {
+    background-color: #286090; }
+}
 
 .label-success {
   background-color: #5cb85c; }
-  .label-success[href]:hover, .label-success[href]:focus {
+  .label-success[href]:focus {
     background-color: #449d44; }
+@media (hover: hover) and (pointer: fine) {
+.label-success[href]:hover {
+    background-color: #449d44; }
+}
 
 .label-info {
   background-color: #5bc0de; }
-  .label-info[href]:hover, .label-info[href]:focus {
+  .label-info[href]:focus {
     background-color: #31b0d5; }
+@media (hover: hover) and (pointer: fine) {
+.label-info[href]:hover {
+    background-color: #31b0d5; }
+}
 
 .label-warning {
   background-color: #f0ad4e; }
-  .label-warning[href]:hover, .label-warning[href]:focus {
+  .label-warning[href]:focus {
     background-color: #ec971f; }
+@media (hover: hover) and (pointer: fine) {
+.label-warning[href]:hover {
+    background-color: #ec971f; }
+}
 
 .label-danger {
   background-color: #d9534f; }
-  .label-danger[href]:hover, .label-danger[href]:focus {
+  .label-danger[href]:focus {
     background-color: #c9302c; }
+@media (hover: hover) and (pointer: fine) {
+.label-danger[href]:hover {
+    background-color: #c9302c; }
+}
 
 .badge {
   display: inline-block;
@@ -4347,10 +4721,16 @@ a.label:hover, a.label:focus {
   .nav-pills > li > a > .badge {
     margin-left: 3px; }
 
-a.badge:hover, a.badge:focus {
+a.badge:focus {
   color: #fff;
   text-decoration: none;
   cursor: pointer; }
+@media (hover: hover) and (pointer: fine) {
+a.badge:hover {
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer; }
+}
 
 .jumbotron {
   padding-top: 30px;
@@ -4405,10 +4785,13 @@ a.badge:hover, a.badge:focus {
     padding: 9px;
     color: #333333; }
 
-a.thumbnail:hover,
 a.thumbnail:focus,
 a.thumbnail.active {
   border-color: #337ab7; }
+@media (hover: hover) and (pointer: fine) {
+a.thumbnail:hover {
+  border-color: #337ab7; }
+}
 
 .alert {
   padding: 15px;
@@ -4606,40 +4989,75 @@ button.list-group-item {
   a.list-group-item .list-group-item-heading,
   button.list-group-item .list-group-item-heading {
     color: #333; }
-  a.list-group-item:hover, a.list-group-item:focus,
-  button.list-group-item:hover,
+  a.list-group-item:focus,
   button.list-group-item:focus {
     text-decoration: none;
     color: #555;
     background-color: #f5f5f5; }
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item:hover,
+  button.list-group-item:hover {
+    text-decoration: none;
+    color: #555;
+    background-color: #f5f5f5; }
+}
 
 button.list-group-item {
   width: 100%;
   text-align: left; }
 
-.list-group-item.disabled, .list-group-item.disabled:hover, .list-group-item.disabled:focus {
+.list-group-item.disabled, .list-group-item.disabled:focus {
   background-color: #eeeeee;
   color: #777777;
   cursor: not-allowed; }
-  .list-group-item.disabled .list-group-item-heading, .list-group-item.disabled:hover .list-group-item-heading, .list-group-item.disabled:focus .list-group-item-heading {
+@media (hover: hover) and (pointer: fine) {
+.list-group-item.disabled:hover {
+  background-color: #eeeeee;
+  color: #777777;
+  cursor: not-allowed; }
+}
+  .list-group-item.disabled .list-group-item-heading, .list-group-item.disabled:focus .list-group-item-heading {
     color: inherit; }
-  .list-group-item.disabled .list-group-item-text, .list-group-item.disabled:hover .list-group-item-text, .list-group-item.disabled:focus .list-group-item-text {
+@media (hover: hover) and (pointer: fine) {
+.list-group-item.disabled:hover .list-group-item-heading {
+    color: inherit; }
+}
+  .list-group-item.disabled .list-group-item-text, .list-group-item.disabled:focus .list-group-item-text {
     color: #777777; }
-.list-group-item.active, .list-group-item.active:hover, .list-group-item.active:focus {
+@media (hover: hover) and (pointer: fine) {
+.list-group-item.disabled:hover .list-group-item-text {
+    color: #777777; }
+}
+.list-group-item.active, .list-group-item.active:focus {
   z-index: 2;
   color: #fff;
   background-color: #337ab7;
   border-color: #337ab7; }
+@media (hover: hover) and (pointer: fine) {
+.list-group-item.active:hover {
+  z-index: 2;
+  color: #fff;
+  background-color: #337ab7;
+  border-color: #337ab7; }
+}
   .list-group-item.active .list-group-item-heading,
   .list-group-item.active .list-group-item-heading > small,
-  .list-group-item.active .list-group-item-heading > .small, .list-group-item.active:hover .list-group-item-heading,
-  .list-group-item.active:hover .list-group-item-heading > small,
-  .list-group-item.active:hover .list-group-item-heading > .small, .list-group-item.active:focus .list-group-item-heading,
+  .list-group-item.active .list-group-item-heading > .small, .list-group-item.active:focus .list-group-item-heading,
   .list-group-item.active:focus .list-group-item-heading > small,
   .list-group-item.active:focus .list-group-item-heading > .small {
     color: inherit; }
-  .list-group-item.active .list-group-item-text, .list-group-item.active:hover .list-group-item-text, .list-group-item.active:focus .list-group-item-text {
+@media (hover: hover) and (pointer: fine) {
+.list-group-item.active:hover .list-group-item-heading,
+  .list-group-item.active:hover .list-group-item-heading > small,
+  .list-group-item.active:hover .list-group-item-heading > .small {
+    color: inherit; }
+}
+  .list-group-item.active .list-group-item-text, .list-group-item.active:focus .list-group-item-text {
     color: #c7ddef; }
+@media (hover: hover) and (pointer: fine) {
+.list-group-item.active:hover .list-group-item-text {
+    color: #c7ddef; }
+}
 
 .list-group-item-success {
   color: #3c763d;
@@ -4651,18 +5069,29 @@ button.list-group-item-success {
   a.list-group-item-success .list-group-item-heading,
   button.list-group-item-success .list-group-item-heading {
     color: inherit; }
-  a.list-group-item-success:hover, a.list-group-item-success:focus,
-  button.list-group-item-success:hover,
+  a.list-group-item-success:focus,
   button.list-group-item-success:focus {
     color: #3c763d;
     background-color: #d0e9c6; }
-  a.list-group-item-success.active, a.list-group-item-success.active:hover, a.list-group-item-success.active:focus,
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-success:hover,
+  button.list-group-item-success:hover {
+    color: #3c763d;
+    background-color: #d0e9c6; }
+}
+  a.list-group-item-success.active, a.list-group-item-success.active:focus,
   button.list-group-item-success.active,
-  button.list-group-item-success.active:hover,
   button.list-group-item-success.active:focus {
     color: #fff;
     background-color: #3c763d;
     border-color: #3c763d; }
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-success.active:hover,
+  button.list-group-item-success.active:hover {
+    color: #fff;
+    background-color: #3c763d;
+    border-color: #3c763d; }
+}
 
 .list-group-item-info {
   color: #31708f;
@@ -4674,18 +5103,29 @@ button.list-group-item-info {
   a.list-group-item-info .list-group-item-heading,
   button.list-group-item-info .list-group-item-heading {
     color: inherit; }
-  a.list-group-item-info:hover, a.list-group-item-info:focus,
-  button.list-group-item-info:hover,
+  a.list-group-item-info:focus,
   button.list-group-item-info:focus {
     color: #31708f;
     background-color: #c4e3f3; }
-  a.list-group-item-info.active, a.list-group-item-info.active:hover, a.list-group-item-info.active:focus,
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-info:hover,
+  button.list-group-item-info:hover {
+    color: #31708f;
+    background-color: #c4e3f3; }
+}
+  a.list-group-item-info.active, a.list-group-item-info.active:focus,
   button.list-group-item-info.active,
-  button.list-group-item-info.active:hover,
   button.list-group-item-info.active:focus {
     color: #fff;
     background-color: #31708f;
     border-color: #31708f; }
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-info.active:hover,
+  button.list-group-item-info.active:hover {
+    color: #fff;
+    background-color: #31708f;
+    border-color: #31708f; }
+}
 
 .list-group-item-warning {
   color: #8a6d3b;
@@ -4697,18 +5137,29 @@ button.list-group-item-warning {
   a.list-group-item-warning .list-group-item-heading,
   button.list-group-item-warning .list-group-item-heading {
     color: inherit; }
-  a.list-group-item-warning:hover, a.list-group-item-warning:focus,
-  button.list-group-item-warning:hover,
+  a.list-group-item-warning:focus,
   button.list-group-item-warning:focus {
     color: #8a6d3b;
     background-color: #faf2cc; }
-  a.list-group-item-warning.active, a.list-group-item-warning.active:hover, a.list-group-item-warning.active:focus,
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-warning:hover,
+  button.list-group-item-warning:hover {
+    color: #8a6d3b;
+    background-color: #faf2cc; }
+}
+  a.list-group-item-warning.active, a.list-group-item-warning.active:focus,
   button.list-group-item-warning.active,
-  button.list-group-item-warning.active:hover,
   button.list-group-item-warning.active:focus {
     color: #fff;
     background-color: #8a6d3b;
     border-color: #8a6d3b; }
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-warning.active:hover,
+  button.list-group-item-warning.active:hover {
+    color: #fff;
+    background-color: #8a6d3b;
+    border-color: #8a6d3b; }
+}
 
 .list-group-item-danger {
   color: #a94442;
@@ -4720,18 +5171,29 @@ button.list-group-item-danger {
   a.list-group-item-danger .list-group-item-heading,
   button.list-group-item-danger .list-group-item-heading {
     color: inherit; }
-  a.list-group-item-danger:hover, a.list-group-item-danger:focus,
-  button.list-group-item-danger:hover,
+  a.list-group-item-danger:focus,
   button.list-group-item-danger:focus {
     color: #a94442;
     background-color: #ebcccc; }
-  a.list-group-item-danger.active, a.list-group-item-danger.active:hover, a.list-group-item-danger.active:focus,
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-danger:hover,
+  button.list-group-item-danger:hover {
+    color: #a94442;
+    background-color: #ebcccc; }
+}
+  a.list-group-item-danger.active, a.list-group-item-danger.active:focus,
   button.list-group-item-danger.active,
-  button.list-group-item-danger.active:hover,
   button.list-group-item-danger.active:focus {
     color: #fff;
     background-color: #a94442;
     border-color: #a94442; }
+@media (hover: hover) and (pointer: fine) {
+a.list-group-item-danger.active:hover,
+  button.list-group-item-danger.active:hover {
+    color: #fff;
+    background-color: #a94442;
+    border-color: #a94442; }
+}
 
 .list-group-item-heading {
   margin-top: 0;
@@ -5091,12 +5553,20 @@ button.list-group-item-danger {
   text-shadow: 0 1px 0 #fff;
   opacity: 0.2;
   filter: alpha(opacity=20); }
-  .close:hover, .close:focus {
+  .close:focus {
     color: #000;
     text-decoration: none;
     cursor: pointer;
     opacity: 0.5;
     filter: alpha(opacity=50); }
+@media (hover: hover) and (pointer: fine) {
+.close:hover {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+    opacity: 0.5;
+    filter: alpha(opacity=50); }
+}
 
 button.close {
   padding: 0;
@@ -5532,12 +6002,20 @@ button.close {
     background-image: linear-gradient(to right, rgba(0, 0, 0, 0.0001) 0%, rgba(0, 0, 0, 0.5) 100%);
     background-repeat: repeat-x;
     filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#00000000', endColorstr='#80000000', GradientType=1); }
-  .carousel-control:hover, .carousel-control:focus {
+  .carousel-control:focus {
     outline: 0;
     color: #fff;
     text-decoration: none;
     opacity: 0.9;
     filter: alpha(opacity=90); }
+@media (hover: hover) and (pointer: fine) {
+.carousel-control:hover {
+    outline: 0;
+    color: #fff;
+    text-decoration: none;
+    opacity: 0.9;
+    filter: alpha(opacity=90); }
+}
   .carousel-control .icon-prev,
   .carousel-control .icon-next,
   .carousel-control .glyphicon-chevron-left,
@@ -5896,9 +6374,11 @@ button.close {
   border: 2px solid #f0f0f0;
   border-radius: 10px;
   padding: 25px 25px 32px 25px; }
-  .item-pd:hover {
+  @media (hover: hover) and (pointer: fine) {
+.item-pd:hover {
     -webkit-box-shadow: 0px 3px 24px 0px rgba(0, 0, 0, 0.1);
     box-shadow: 0px 3px 24px 0px rgba(0, 0, 0, 0.1); }
+}
 
 .image-bd {
   border-radius: 10px;
@@ -6068,17 +6548,21 @@ button.close {
     display: inline-block;
     vertical-align: bottom; }
     .hover-images img {
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
-    .hover-images:hover img {
+      -webkit-transition: -webkit-transform 0.3s ease 0s;
+      transition: transform 0.3s ease 0s;
+      -o-transition: transform 0.3s ease 0s; }
+    @media (hover: hover) and (pointer: fine) {
+.hover-images:hover img {
       -webkit-transform: scale(1.05);
-      transform: scale(1.05); } }
+      transform: scale(1.05); }
+} }
+@media (hover: hover) and (pointer: fine) {
 .effect_img:hover {
   background-color: #000;
   overflow: hidden;
   position: relative;
   margin: 0 auto; }
+}
 
 .effect_img {
   position: relative;
@@ -6091,11 +6575,11 @@ button.close {
     top: 0;
     left: 0;
     z-index: 1;
-    -webkit-transition: all 0.6s ease-in-out;
-    transition: all 0.6s ease-in-out;
-    -moz-transition: all 0.6s ease-in-out;
-    -ms-transition: all 0.6s ease-in-out;
-    -o-transition: all 0.6s ease-in-out; }
+    -webkit-transition: right .25s ease-in-out, left .25s ease-in-out, width .25s ease-in-out, background .25s ease-in-out;
+    transition: right .25s ease-in-out, left .25s ease-in-out, width .25s ease-in-out, background .25s ease-in-out;
+    -moz-transition: right .25s ease-in-out, left .25s ease-in-out, width .25s ease-in-out, background .25s ease-in-out;
+    -ms-transition: right .25s ease-in-out, left .25s ease-in-out, width .25s ease-in-out, background .25s ease-in-out;
+    -o-transition: right .25s ease-in-out, left .25s ease-in-out, width .25s ease-in-out, background .25s ease-in-out; }
   .effect_img:after {
     position: absolute;
     content: '';
@@ -6103,22 +6587,26 @@ button.close {
     height: 100%;
     top: 0;
     left: 0;
-    -webkit-transition: all 0.6s ease-in-out;
-    transition: all 0.6s ease-in-out;
-    -moz-transition: all 0.6s ease-in-out;
-    -ms-transition: all 0.6s ease-in-out;
-    -o-transition: all 0.6s ease-in-out; }
+    -webkit-transition: height .25s ease-in-out, top .25s ease-in-out, bottom .25s ease-in-out, background .25s ease-in-out;
+    transition: height .25s ease-in-out, top .25s ease-in-out, bottom .25s ease-in-out, background .25s ease-in-out;
+    -moz-transition: height .25s ease-in-out, top .25s ease-in-out, bottom .25s ease-in-out, background .25s ease-in-out;
+    -ms-transition: height .25s ease-in-out, top .25s ease-in-out, bottom .25s ease-in-out, background .25s ease-in-out;
+    -o-transition: height .25s ease-in-out, top .25s ease-in-out, bottom .25s ease-in-out, background .25s ease-in-out; }
   @media (min-width: 1025px) {
-    .effect_img:hover:before {
+    @media (hover: hover) and (pointer: fine) {
+.effect_img:hover:before {
       right: 50%;
       left: 50%;
       width: 0;
       background: rgba(255, 255, 255, 0.5); }
-    .effect_img:hover:after {
+}
+    @media (hover: hover) and (pointer: fine) {
+.effect_img:hover:after {
       height: 0;
       top: 50%;
       bottom: 50%;
-      background: rgba(255, 255, 255, 0.5); } }
+      background: rgba(255, 255, 255, 0.5); }
+} }
 
 .effect_img2 {
   position: relative;
@@ -6140,23 +6628,25 @@ button.close {
     -webkit-transform: rotate(45deg) scaleY(0);
     -moz-transform: rotate(45deg) scaleY(0);
     -ms-transform: rotate(45deg) scaleY(0);
-    -webkit-transition: opacity .35s ease 0s, transform .35s ease 0s;
-    -webkit-transition: opacity .35s ease 0s, -webkit-transform .35s ease 0s;
-    transition: opacity .35s ease 0s, -webkit-transform .35s ease 0s;
-    transition: opacity .35s ease 0s, transform .35s ease 0s;
-    transition: opacity .35s ease 0s, transform .35s ease 0s, -webkit-transform .35s ease 0s;
+    -webkit-transition: opacity .25s ease 0s, transform .25s ease 0s;
+    -webkit-transition: opacity .25s ease 0s, -webkit-transform .25s ease 0s;
+    transition: opacity .25s ease 0s, -webkit-transform .25s ease 0s;
+    transition: opacity .25s ease 0s, transform .25s ease 0s;
+    transition: opacity .25s ease 0s, transform .25s ease 0s, -webkit-transform .25s ease 0s;
     -webkit-transform-origin: 50% 50% 0;
             transform-origin: 50% 50% 0;
     width: 100%; }
   @media (min-width: 1025px) {
-    .effect_img2:hover:before {
+    @media (hover: hover) and (pointer: fine) {
+.effect_img2:hover:before {
       opacity: 1;
       filter: alpha(opacity=100);
       transform: rotate(45deg) scaleY(4);
       -o-transform: rotate(45deg) scaleY(4);
       -webkit-transform: rotate(45deg) scaleY(4);
       -moz-transform: rotate(45deg) scaleY(4);
-      -ms-transform: rotate(45deg) scaleY(4); } }
+      -ms-transform: rotate(45deg) scaleY(4); }
+} }
 
 .effect-img3 {
   display: inline-block;
@@ -6165,14 +6655,18 @@ button.close {
   position: relative;
   overflow: hidden; }
 
+@media (hover: hover) and (pointer: fine) {
 .plus-zoom:hover:before {
   right: 50%;
   left: 50%;
   background-color: rgba(255, 255, 255, 0.5); }
+}
+@media (hover: hover) and (pointer: fine) {
 .plus-zoom:hover:after {
   top: 50%;
   bottom: 50%;
   background-color: rgba(255, 255, 255, 0.5); }
+}
 .plus-zoom::before, .plus-zoom::after {
   content: '';
   position: absolute;
@@ -6180,8 +6674,8 @@ button.close {
   bottom: 0;
   right: 0;
   left: 0;
-  -webkit-transition: all .4s ease;
-  transition: all .4s ease;
+  -webkit-transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, -webkit-transform .25s ease;
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, transform .25s ease;
   z-index: 1; }
 
 @media (min-width: 1600px) {
@@ -6317,54 +6811,79 @@ button.close {
   .col-lg-4:nth-child(3n+1),
   .col-lg-6:nth-child(2n+1) {
     clear: left; } }
-.e-gradient, .blog-post-social a:hover, .blog-comment-item .cmt-content .btn-author:hover, .social a:hover {
+.e-gradient {
   background: #54f0ff;
   background-image: linear-gradient(122deg, #c26af5, #54f0ff); }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a:hover, .blog-comment-item .cmt-content .btn-author:hover, .social a:hover {
+  background: #54f0ff;
+  background-image: linear-gradient(122deg, #c26af5, #54f0ff); }
+}
 
 .e-pink-gradient {
   background: #ec1dff;
   background-image: linear-gradient(122deg, #ec1dff, #f79bdc); }
-  .e-pink-gradient:hover {
+  @media (hover: hover) and (pointer: fine) {
+.e-pink-gradient:hover {
     color: #fff;
     -webkit-box-shadow: 0px 2px 20px 2px rgba(236, 29, 255, 0.68);
             box-shadow: 0px 2px 20px 2px rgba(236, 29, 255, 0.68); }
+}
 
 .e-yl-gradient {
   background: #ca9171;
   background-image: linear-gradient(122deg, #ca9171, #f8ccb3); }
-  .e-yl-gradient:hover {
+  @media (hover: hover) and (pointer: fine) {
+.e-yl-gradient:hover {
     color: #fff;
     -webkit-box-shadow: 0px 2px 20px 2px rgba(202, 145, 112, 0.68);
             box-shadow: 0px 2px 20px 2px rgba(202, 145, 112, 0.68); }
+}
 
 .e-red-gradient {
   background: #ff4065;
   background-image: linear-gradient(122deg, #ff4065, #ffdce9); }
-  .e-red-gradient:hover {
+  @media (hover: hover) and (pointer: fine) {
+.e-red-gradient:hover {
     color: #fff;
     -webkit-box-shadow: 0px 2px 20px 2px rgba(255, 64, 100, 0.68);
             box-shadow: 0px 2px 20px 2px rgba(255, 64, 100, 0.68); }
+}
 
 .e-orange-gradient {
   background: #fa4168;
   background-image: linear-gradient(122deg, #fa4168, #f7cfba); }
-  .e-orange-gradient:hover {
+  @media (hover: hover) and (pointer: fine) {
+.e-orange-gradient:hover {
     color: #fff;
     -webkit-box-shadow: 0px 2px 20px 2px rgba(255, 64, 100, 0.68);
             box-shadow: 0px 2px 20px 2px rgba(255, 64, 100, 0.68); }
+}
 
-.btn-gradient, .product-tab-sw li a:hover, .product-tab-sw li.active a, .product-tab-sw2 li a:hover, .product-tab-sw2 li.active a {
+.btn-gradient, .product-tab-sw li.active a, .product-tab-sw2 li.active a {
   color: #fff;
   font-weight: 500;
   background: #54f0ff;
   background-image: linear-gradient(122deg, #c26af5, #54f0ff);
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
-  .btn-gradient:hover, .product-tab-sw li a:hover, .product-tab-sw2 li a:hover {
+  -webkit-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+  transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s; }
+@media (hover: hover) and (pointer: fine) {
+.product-tab-sw li a:hover, .product-tab-sw2 li a:hover {
+  color: #fff;
+  font-weight: 500;
+  background: #54f0ff;
+  background-image: linear-gradient(122deg, #c26af5, #54f0ff);
+  -webkit-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+  transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s; }
+}
+  @media (hover: hover) and (pointer: fine) {
+.btn-gradient:hover, .product-tab-sw li a:hover, .product-tab-sw2 li a:hover {
     color: #fff;
     -webkit-box-shadow: 0px 2px 20px 2px rgba(194, 106, 245, 0.68);
             box-shadow: 0px 2px 20px 2px rgba(194, 106, 245, 0.68); }
+}
 
 .h-ribbon {
   width: 40px;
@@ -6455,9 +6974,9 @@ button.close {
   height: 2px;
   margin-bottom: 5px;
   background: #d7d7d7;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
   .e-icon-menu .navbar-toggler-bar:last-child {
     margin-bottom: 0; }
 
@@ -6539,17 +7058,25 @@ ol {
   padding: 0; }
 
 body {
-  font-family: "Helvetica Neue LT Std", sans-serif;
+  /* Был «Helvetica Neue LT Std»: в нём нет кириллицы, и русский текст всё равно рисовался системным шрифтом,
+     а латиница и цифры — Helvetica (два шрифта в одной строке). Теперь всё одним системным шрифтом. */
+  font-family: sans-serif;
   color: #333333;
   font-size: 14px; }
 
 a {
   color: #000000; }
 
-a:hover, a:focus {
+a:focus {
   color: #777;
   text-decoration: none;
   outline: none; }
+@media (hover: hover) and (pointer: fine) {
+a:hover {
+  color: #777;
+  text-decoration: none;
+  outline: none; }
+}
 
 ul, li {
   list-style: none; }
@@ -6600,10 +7127,13 @@ body {
   right: 417px; }
 
 /*Transition*/
+/* Шторка выезжает за счёт transform («кривая шторки»); у body переходов нет — раньше «transition: all» висел на всей странице */
 .pushmenu, body {
-  -webkit-transition: all 0.3s ease;
-  transition: all 0.3s ease;
   z-index: 5; }
+
+.pushmenu {
+  -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
 
 .pushmenu-push-toright .wrappage {
   position: relative; }
@@ -6888,8 +7418,10 @@ body {
     border-top: 1px solid #f0f0f0; }
     .blog-post-item.v2 .blog-post-author.v2 > a {
       color: #666666; }
-      .blog-post-item.v2 .blog-post-author.v2 > a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.blog-post-item.v2 .blog-post-author.v2 > a:hover {
         color: #000; }
+}
     @media (max-width: 480px) {
       .blog-post-item.v2 .blog-post-author.v2 {
         -moz-flex-direction: column;
@@ -6921,15 +7453,17 @@ body {
   font-size: 16px;
   display: inline-block;
   border-radius: 100%;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s;
+  -webkit-transition: background 0.3s ease 0s, background-image 0.3s ease 0s, color 0.3s ease 0s;
+  transition: background 0.3s ease 0s, background-image 0.3s ease 0s, color 0.3s ease 0s;
+  -o-transition: background 0.3s ease 0s, background-image 0.3s ease 0s, color 0.3s ease 0s;
   color: #999999;
   margin-left: 8px; }
   .blog-post-social a i {
     line-height: 41px; }
-  .blog-post-social a:hover {
+  @media (hover: hover) and (pointer: fine) {
+.blog-post-social a:hover {
     color: #fff; }
+}
 
 .cmt-title.abs {
   position: relative;
@@ -7031,11 +7565,13 @@ body {
       .blog-comment-item .wrp-name .wrp-element > a {
         font-size: 16px;
         color: #999999;
-        -webkit-transition: all 0.3s ease 0s;
-        transition: all 0.3s ease 0s;
-        -o-transition: all 0.3s ease 0s; }
-        .blog-comment-item .wrp-name .wrp-element > a:hover {
+        -webkit-transition: color 0.3s ease 0s;
+        transition: color 0.3s ease 0s;
+        -o-transition: color 0.3s ease 0s; }
+        @media (hover: hover) and (pointer: fine) {
+.blog-comment-item .wrp-name .wrp-element > a:hover {
           color: #777; }
+}
   .blog-comment-item .cmt-content p {
     color: #666666;
     line-height: 26px; }
@@ -7050,9 +7586,9 @@ body {
     text-align: center;
     border-radius: 999px;
     margin-top: 23px;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: background 0.3s ease 0s, background-image 0.3s ease 0s;
+    transition: background 0.3s ease 0s, background-image 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, background-image 0.3s ease 0s; }
     .blog-comment-item .cmt-content .btn-author i {
       margin-left: 8px; }
 
@@ -7144,9 +7680,9 @@ body {
     margin-left: 23px;
     position: relative;
     display: block;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: color 0.3s ease 0s;
+    transition: color 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s; }
     .wiget-content li a:before {
       content: "\f363";
       font-family: "ionicons";
@@ -7154,13 +7690,17 @@ body {
       top: 0;
       left: 0px;
       color: #bfbfbf;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
-    .wiget-content li a:hover {
+      -webkit-transition: color 0.3s ease 0s;
+      transition: color 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s; }
+    @media (hover: hover) and (pointer: fine) {
+.wiget-content li a:hover {
       color: #000; }
-      .wiget-content li a:hover:before {
+}
+      @media (hover: hover) and (pointer: fine) {
+.wiget-content li a:hover:before {
         color: #000; }
+}
 .wiget-content.v2 li.active a:before {
   content: "\f3d1";
   font-family: "ionicons";
@@ -7204,9 +7744,9 @@ body {
     top: 0;
     left: 0px;
     color: #bfbfbf;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
 
 .blog-widget-social .social {
   margin-left: 23px;
@@ -7407,9 +7947,9 @@ body {
 span.star {
   color: #ffb933;
   margin: 0 2px;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
   span.star:first-child {
     margin-left: 0; }
   span.star:last-child {
@@ -7699,13 +8239,15 @@ span.star:before {
   font-size: 16px;
   font-weight: 500;
   display: inline-block; }
-  .homeclean-slider .slider-content .btn-shop:hover {
+  @media (hover: hover) and (pointer: fine) {
+.homeclean-slider .slider-content .btn-shop:hover {
     background: #000;
     color: #fff;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+    transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
     border-color: #eb5050; }
+}
   @media (max-width: 480px) {
     .homeclean-slider .slider-content .btn-shop {
       width: 130px;
@@ -7770,7 +8312,7 @@ span.star:before {
   .slider-homesimple .slick-prev:before,
   .slider-homesimple .slick-next:before {
     color: #000;
-    font-family: "Helvetica Neue LT Std", sans-serif;
+    font-family: sans-serif;
     font-size: 14px;
     font-weight: 500; }
   .slider-homesimple .slick-next {
@@ -7806,13 +8348,15 @@ span.star:before {
     @media (max-width: 480px) {
       .btn-shop.v2 {
         width: 130px; } }
-  .btn-shop:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-shop:hover {
     background: #000;
     color: #fff;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+    transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
     border-color: #eb5050; }
+}
   @media (max-width: 480px) {
     .btn-shop {
       width: 130px;
@@ -8027,12 +8571,14 @@ span.star:before {
     background: #fff;
     color: #000;
     border: 0; }
-    .cosre-bg-parallax .cosre-title-wrap .btn-shop.ver2:hover {
+    @media (hover: hover) and (pointer: fine) {
+.cosre-bg-parallax .cosre-title-wrap .btn-shop.ver2:hover {
       background: #000;
       color: #fff;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
+      -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s;
+      transition: background 0.3s ease 0s, color 0.3s ease 0s;
+      -o-transition: background 0.3s ease 0s, color 0.3s ease 0s; }
+}
     .cosre-bg-parallax .cosre-title-wrap .btn-shop.ver2.c-black {
       color: black; }
 
@@ -8065,8 +8611,10 @@ span.star:before {
 @media (min-width: 1025px) {
   .header-parallax a {
     color: #fff; }
-    .header-parallax a:hover {
-      color: #777; } }
+    @media (hover: hover) and (pointer: fine) {
+.header-parallax a:hover {
+      color: #777; }
+} }
 @media (min-width: 1025px) {
   .header-parallax .sticky-header .text {
     color: #fff; } }
@@ -8149,16 +8697,20 @@ span.star:before {
     margin: 0 0 26px 30px;
     width: unset;
     height: unset; }
-    .fullw-slider .slick-dots li:hover {
+    @media (hover: hover) and (pointer: fine) {
+.fullw-slider .slick-dots li:hover {
       margin-left: 0;
-      -webkit-transition: all 0.5s ease 0s;
-      transition: all 0.5s ease 0s;
-      -o-transition: all 0.5s ease 0s; }
-      .fullw-slider .slick-dots li:hover a:after {
+      -webkit-transition: margin-left .25s ease 0s;
+      transition: margin-left .25s ease 0s;
+      -o-transition: margin-left .25s ease 0s; }
+}
+      @media (hover: hover) and (pointer: fine) {
+.fullw-slider .slick-dots li:hover a:after {
         width: 68px;
-        -webkit-transition: all 0.5s ease 0s;
-        transition: all 0.5s ease 0s;
-        -o-transition: all 0.5s ease 0s; }
+        -webkit-transition: width .25s ease 0s;
+        transition: width .25s ease 0s;
+        -o-transition: width .25s ease 0s; }
+}
     .fullw-slider .slick-dots li a {
       position: relative;
       font-size: 16px;
@@ -8169,9 +8721,9 @@ span.star:before {
         content: "";
         position: absolute;
         top: 45%;
-        -webkit-transition: all 0.5s ease 0s;
-        transition: all 0.5s ease 0s;
-        -o-transition: all 0.5s ease 0s;
+        -webkit-transition: width .25s ease 0s;
+        transition: width .25s ease 0s;
+        -o-transition: width .25s ease 0s;
         width: 37px;
         margin-left: 8px; }
     .fullw-slider .slick-dots li.slick-active {
@@ -8292,9 +8844,9 @@ span.star:before {
     height: 30px;
     line-height: 30px;
     text-align: center;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
     @media (min-width: 480px) {
       .slide-content .slide-btn {
         font-size: 16px;
@@ -8351,15 +8903,17 @@ span.star:before {
     text-align: center;
     cursor: pointer;
     background: #fff;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: background 0.3s ease 0s;
+    transition: background 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s; }
     @media (min-width: 480px) {
       .slide-fullw .slick-arrow {
         width: 53px;
         height: 53px; } }
-    .slide-fullw .slick-arrow:hover {
+    @media (hover: hover) and (pointer: fine) {
+.slide-fullw .slick-arrow:hover {
       background: rgba(255, 255, 255, 0.75); }
+}
     .slide-fullw .slick-arrow i {
       line-height: 30px; }
       @media (min-width: 480px) {
@@ -8432,10 +8986,12 @@ span.star:before {
   width: auto;
   height: auto;
   color: #333; }
-  .button_search:hover {
+  @media (hover: hover) and (pointer: fine) {
+.button_search:hover {
     background: none;
     outline: none;
     color: #777; }
+}
   .button_search:focus {
     outline: none;
     background: none; }
@@ -8870,8 +9426,8 @@ span.star:before {
       .about-img.spc2, .spc2.banner-img2, .spc2.team-img {
         margin-bottom: 78px;  } }
   .about-img img, .banner-img2 img, .team-img img {
-    -webkit-transition: all 1s linear;
-    transition: all 1s linear; }
+    -webkit-transition: -webkit-transform .25s linear;
+    transition: transform .25s linear; }
     .about-img img:hover, .banner-img2 img:hover, .team-img img:hover {
       display: block;
       z-index: 100;
@@ -8910,9 +9466,9 @@ span.star:before {
   -webkit-transform: translateY(-50%);
   transform: translateY(-50%);
   opacity: 0;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
   @media (max-width: 1024px) {
     .team .owl-nav > div {
       opacity: 1; } }
@@ -9153,8 +9709,10 @@ span.star:before {
   color: #a4a4a4;
   line-height: 24px;
   display: block; }
-  .shop-content.ver2 a:hover {
+  @media (hover: hover) and (pointer: fine) {
+.shop-content.ver2 a:hover {
     color: #eb5050; }
+}
 @media (min-width: 1024px) {
   .shop-content.ver2 {
     width: 195px;
@@ -9347,11 +9905,13 @@ span.star:before {
 .icon-bg {
   display: inline-block;
   opacity: 0.5;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
-  .icon-bg:hover {
+  -webkit-transition: opacity 0.3s ease 0s;
+  transition: opacity 0.3s ease 0s;
+  -o-transition: opacity 0.3s ease 0s; }
+  @media (hover: hover) and (pointer: fine) {
+.icon-bg:hover {
     opacity: 1; }
+}
 
 .icon-view {
   background-image: url("../img/icon-eye.png");
@@ -9562,19 +10122,19 @@ span.star:before {
     cursor: pointer; }
     .view-mode.view-group a img {
       opacity: 0.5;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
+      -webkit-transition: opacity 0.3s ease 0s;
+      transition: opacity 0.3s ease 0s;
+      -o-transition: opacity 0.3s ease 0s; }
     .view-mode.view-group a:hover img {
       opacity: 1;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
+      -webkit-transition: opacity 0.3s ease 0s;
+      transition: opacity 0.3s ease 0s;
+      -o-transition: opacity 0.3s ease 0s; }
     .view-mode.view-group a.active img {
       opacity: 1;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
+      -webkit-transition: opacity 0.3s ease 0s;
+      transition: opacity 0.3s ease 0s;
+      -o-transition: opacity 0.3s ease 0s; }
 
 .product-bottom, .product-button-group {
   display: -webkit-box;
@@ -9623,8 +10183,8 @@ span.star:before {
       bottom: -8%;
       -webkit-box-shadow: 0px 3px 24px 0px rgba(0, 0, 0, 0.1);
       box-shadow: 0px 3px 24px 0px rgba(0, 0, 0, 0.1);
-      -webkit-transition: all 0.35s ease 0s;
-      transition: all 0.35s ease 0s;
+      -webkit-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, -webkit-transform .25s ease 0s;
+      transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s;
       -webkit-transform: rotateX(45deg);
       transform: rotateX(45deg);
       moz-transform-origin: bottom;
@@ -9660,8 +10220,8 @@ span.star:before {
 .product-button-group {
   border-top: 1px solid #f0f0f0;
   padding-top: 15px;
-  -webkit-transition: all 300ms ease;
-  transition: all 300ms ease;
+  -webkit-transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, opacity 300ms ease, -webkit-transform 300ms ease;
+  transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease, opacity 300ms ease, transform 300ms ease;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transition-duration: 0.3s;
@@ -9693,17 +10253,19 @@ span.star:before {
     width: 80px; }
 
 .product-item {
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
   @media (max-width: 1024px) {
     .product-item .pd-bd {
       -webkit-box-shadow: 0px 3px 24px 0px rgba(0, 0, 0, 0.1);
       box-shadow: 0px 3px 24px 0px rgba(0, 0, 0, 0.1); } }
   @media (min-width: 1025px) {
-    .product-item:hover .pd-bd {
+    @media (hover: hover) and (pointer: fine) {
+.product-item:hover .pd-bd {
       border: 0;
       box-shawdow: unset; }
+}
       .product-item:hover .pd-bd:after {
         -webkit-transform: rotateX(0);
         transform: rotateX(0);
@@ -9753,9 +10315,9 @@ span.star:before {
   /* NEW, Spec - Opera 12.1, Firefox 20+ */
   padding: 20px 0;
   border-bottom: 1px solid #f2f2f2;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
   .e-category .cate-item:last-child {
     border-bottom: 0; }
   .e-category .cate-item .product-img {
@@ -9765,15 +10327,17 @@ span.star:before {
     .e-category .cate-item .product-img img {
       border: 1px solid #f0f0f0;
       border-radius: 5px; }
-  .e-category .cate-item:hover .product-img img {
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+  @media (hover: hover) and (pointer: fine) {
+.e-category .cate-item:hover .product-img img {
+    -webkit-transition: border 0.3s ease 0s, border-image 0.3s ease 0s, border-image-slice 0.3s ease 0s;
+    transition: border 0.3s ease 0s, border-image 0.3s ease 0s, border-image-slice 0.3s ease 0s;
+    -o-transition: border 0.3s ease 0s, border-image 0.3s ease 0s, border-image-slice 0.3s ease 0s;
     border: 1px solid transparent;
     -o-border-image: linear-gradient(to right, #c26af5, #57eeff);
        border-image: -webkit-gradient(linear, left top, right top, from(#c26af5), to(#57eeff));
        border-image: linear-gradient(to right, #c26af5, #57eeff);
     border-image-slice: 1; }
+}
 
 .desc-list {
   margin-bottom: 14px; }
@@ -10010,8 +10574,8 @@ span.star:before {
     width: 300px;
     text-align: left;
     overflow-x: scroll;
-    -webkit-transition: all 0.5s cubic-bezier(0.7, 0, 0.3, 1) 0s;
-    transition: all 0.5s cubic-bezier(0.7, 0, 0.3, 1) 0s; } }
+    -webkit-transition: color .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, background-color .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, border-color .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, box-shadow .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, opacity .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, -webkit-transform .25s cubic-bezier(0.7, 0, 0.3, 1) 0s;
+    transition: color .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, background-color .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, border-color .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, box-shadow .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, opacity .25s cubic-bezier(0.7, 0, 0.3, 1) 0s, transform .25s cubic-bezier(0.7, 0, 0.3, 1) 0s; } }
 
 .shop-collection .breadcrumb {
   margin: 24px 0; }
@@ -10126,9 +10690,9 @@ span.star:before {
     text-align: center;
     border: 1px solid #eaeaea;
     font-weight: 500;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
     border-radius: 999px; }
     @media (max-width: 480px) {
       .e-heading .btn-show {
@@ -10137,13 +10701,15 @@ span.star:before {
         height: 40px; } }
     .e-heading .btn-show i {
       margin-left: 15px; }
-    .e-heading .btn-show:hover {
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+    @media (hover: hover) and (pointer: fine) {
+.e-heading .btn-show:hover {
+      -webkit-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+      transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
       color: #fff;
       background: #000;
       border-color: #000; }
+}
   @media (min-width: 1025px) {
     .e-heading.spc1 {
       margin-bottom: 43px; } }
@@ -10318,8 +10884,10 @@ span.star:before {
     color: #cacaca; }
     .brand.v2 .owl-theme .owl-nav [class*=owl-].active {
       color: #333; }
-    .brand.v2 .owl-theme .owl-nav [class*=owl-]:hover {
+    @media (hover: hover) and (pointer: fine) {
+.brand.v2 .owl-theme .owl-nav [class*=owl-]:hover {
       color: #333; }
+}
   .brand.v2 .owl-nav > div {
     font-size: 28px;
     top: 50%; }
@@ -10384,9 +10952,9 @@ span.star:before {
 .item,
 .product-item {
   position: relative;
-  -webkit-transition: all 0.5s ease 0s;
-  transition: all 0.5s ease 0s;
-  -o-transition: all 0.5s ease 0s; }
+  -webkit-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, -webkit-transform .25s ease 0s;
+  transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s;
+  -o-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s; }
   .product .product-images,
   .item .product-images,
   .product-item .product-images {
@@ -10409,9 +10977,9 @@ span.star:before {
       text-align: center;
       right: 10px;
       top: 10px;
-      -webkit-transition: all 0.5s ease 0s;
-      transition: all 0.5s ease 0s;
-      -o-transition: all 0.5s ease 0s; }
+      -webkit-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, -webkit-transform .25s ease 0s;
+      transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s;
+      -o-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s; }
       @media (min-width: 1025px) {
         .product .product-images .btn-add-wishlist,
         .item .product-images .btn-add-wishlist,
@@ -10437,9 +11005,9 @@ span.star:before {
       opacity: 0;
       background: #fff;
       text-align: center;
-      -webkit-transition: all 0.5s ease 0s;
-      transition: all 0.5s ease 0s;
-      -o-transition: all 0.5s ease 0s;
+      -webkit-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, -webkit-transform .25s ease 0s;
+      transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s;
+      -o-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s;
       color: #eb5050;
       font-size: 10px; }
       .product .product-images .btn-quickview:before,
@@ -10478,9 +11046,9 @@ span.star:before {
         line-height: 60px;
         float: left;
         overflow: hidden;
-        -webkit-transition: all 0.3s ease 0s;
-        transition: all 0.3s ease 0s;
-        -o-transition: all 0.3s ease 0s; }
+        -webkit-transition: line-height 0.3s ease 0s;
+        transition: line-height 0.3s ease 0s;
+        -o-transition: line-height 0.3s ease 0s; }
         .product .product-images .button-group .button:before,
         .item .product-images .button-group .button:before,
         .product-item .product-images .button-group .button:before {
@@ -10505,15 +11073,19 @@ span.star:before {
         .item .product-images .button-group .button.add-view,
         .product-item .product-images .button-group .button.add-view {
           background-color: rgba(103, 103, 103, 0.95); }
-        .product .product-images .button-group .button:hover,
+        @media (hover: hover) and (pointer: fine) {
+.product .product-images .button-group .button:hover,
         .item .product-images .button-group .button:hover,
         .product-item .product-images .button-group .button:hover {
           line-height: 10px; }
-          .product .product-images .button-group .button:hover:before,
+}
+          @media (hover: hover) and (pointer: fine) {
+.product .product-images .button-group .button:hover:before,
           .item .product-images .button-group .button:hover:before,
           .product-item .product-images .button-group .button:hover:before {
             margin-top: 15px;
             color: #eb5050; }
+}
     .product .product-images img,
     .item .product-images img,
     .product-item .product-images img {
@@ -10553,9 +11125,9 @@ span.star:before {
       opacity: 0;
       height: 33px;
       overflow: hidden;
-      -webkit-transition: all 0.5s ease 0s;
-      transition: all 0.5s ease 0s;
-      -o-transition: all 0.5s ease 0s; }
+      -webkit-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, -webkit-transform .25s ease 0s;
+      transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s;
+      -o-transition: color .25s ease 0s, background-color .25s ease 0s, border-color .25s ease 0s, box-shadow .25s ease 0s, opacity .25s ease 0s, transform .25s ease 0s; }
       @media (max-width: 1024px) {
         .product .product-after-switch .product-after-button,
         .item .product-after-switch .product-after-button,
@@ -10583,10 +11155,12 @@ span.star:before {
   .product-item .button-group {
     display: none; }
   @media (min-width: 1025px) {
-    .product:hover img.primary_image,
+    @media (hover: hover) and (pointer: fine) {
+.product:hover img.primary_image,
     .item:hover img.primary_image,
     .product-item:hover img.primary_image {
       opacity: 0; }
+}
     .product:hover img.secondary_image,
     .item:hover img.secondary_image,
     .product-item:hover img.secondary_image {
@@ -10608,11 +11182,13 @@ span.star:before {
       .item:hover .product-after-switch .product-price.product-price-default,
       .product-item:hover .product-after-switch .product-price.product-price-default {
         opacity: 1; }
-    .product:hover .product-after-switch,
+    @media (hover: hover) and (pointer: fine) {
+.product:hover .product-after-switch,
     .item:hover .product-after-switch,
     .product-item:hover .product-after-switch {
       -webkit-transform: translateY(-2);
       transform: translateY(-2); }
+}
     .product:hover .product-after-button,
     .item:hover .product-after-button,
     .product-item:hover .product-after-button {
@@ -10724,8 +11300,8 @@ span.star:before {
       position: absolute;
       z-index: 2;
       width: 186px;
-      -webkit-transition: all 0.4s cubic-bezier(0.44, 0.13, 0.48, 0.87);
-      transition: all 0.4s cubic-bezier(0.44, 0.13, 0.48, 0.87); } }
+      -webkit-transition: color .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), background-color .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), border-color .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), box-shadow .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), opacity .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), -webkit-transform .25s cubic-bezier(0.44, 0.13, 0.48, 0.87);
+      transition: color .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), background-color .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), border-color .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), box-shadow .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), opacity .25s cubic-bezier(0.44, 0.13, 0.48, 0.87), transform .25s cubic-bezier(0.44, 0.13, 0.48, 0.87); } }
   .lookbitem_content.centerl {
     margin-right: 20px;
     right: 28px;
@@ -10784,8 +11360,8 @@ span.star:before {
   overflow: hidden;
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
-  -webkit-transition: all 0.35s ease;
-  transition: all 0.35s ease;
+  -webkit-transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, -webkit-transform .25s ease;
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, transform .25s ease;
   cursor: pointer;
   -webkit-box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3);
           box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3);
@@ -10810,8 +11386,8 @@ span.star:before {
   overflow: hidden;
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
-  -webkit-transition: all 0.35s ease;
-  transition: all 0.35s ease;
+  -webkit-transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, -webkit-transform .25s ease;
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, transform .25s ease;
   cursor: pointer;
   -webkit-box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3);
           box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3);
@@ -10835,8 +11411,8 @@ span.star:before {
   overflow: hidden;
   -webkit-transform: translate(-50%, -50%);
   transform: translate(-50%, -50%);
-  -webkit-transition: all 0.35s ease;
-  transition: all 0.35s ease; }
+  -webkit-transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, -webkit-transform .25s ease;
+  transition: color .25s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease, opacity .25s ease, transform .25s ease; }
 
 .lookbitem_btn.green:before {
   background-color: #2cb96e; }
@@ -10902,9 +11478,9 @@ span.star:before {
 .overlay-img {
   background-color: rgba(0, 0, 0, 0.48);
   opacity: 0;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
   .overlay-img.ver2 {
     /* FF3.6-15 */
     /* Chrome10-25,Safari5.1-6 */
@@ -11123,7 +11699,7 @@ span.star:before {
   font-size: 14px;
   color: #000000;
   font-weight: 500;
-  font-family: "Helvetica Neue LT Std", sans-serif;
+  font-family: sans-serif;
   display: inline-block;
   padding: 26px 0;
   width: 100%; }
@@ -11135,14 +11711,16 @@ span.star:before {
     opacity: 0;
     position: absolute;
     right: 0;
-    transition: all 0.5s linear 0s;
-    -o-transition: all 0.5s linear 0s;
-    -webkit-transition: all 0.5s linear 0s; }
+    transition: opacity .25s linear 0s;
+    -o-transition: opacity .25s linear 0s;
+    -webkit-transition: opacity .25s linear 0s; }
   @media (min-width: 768px) {
     .nav-filter a {
       font-size: 20px; } }
-  .nav-filter a:hover:after {
+  @media (hover: hover) and (pointer: fine) {
+.nav-filter a:hover:after {
     opacity: 1; }
+}
 .nav-filter li {
   border-right: 1px solid #d5d5d5;
   border-top: 1px solid #d5d5d5; }
@@ -11154,18 +11732,21 @@ span.star:before {
   @media (max-width: 767px) {
     .nav-filter.white li {
       background: #000; } }
-  .nav-filter.white li:hover {
+  @media (hover: hover) and (pointer: fine) {
+.nav-filter.white li:hover {
     background: #8a8c8d;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: background 0.3s ease 0s;
+    transition: background 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s; }
+}
 .nav-filter.white .owl-theme .owl-nav [class*=owl-] {
   color: #fff; }
 .nav-filter.boder-w-tlr-opc1 li {
   border-left: 1px solid rgba(255, 255, 255, 0.09);
   border-right: 1px solid rgba(255, 255, 255, 0.09);
   border-top: 1px solid rgba(255, 255, 255, 0.09); }
-  .nav-filter.boder-w-tlr-opc1 li:hover {
+  @media (hover: hover) and (pointer: fine) {
+.nav-filter.boder-w-tlr-opc1 li:hover {
     /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#ffffff+0,ffffff+100&0.08+0,0.08+100 */
     /* FF3.6-15 */
     /* Chrome10-25,Safari5.1-6 */
@@ -11174,9 +11755,10 @@ span.star:before {
     /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
     filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#14ffffff', endColorstr='#14ffffff', GradientType=0);
     /* IE6-9 */
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: background 0.3s ease 0s;
+    transition: background 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s; }
+}
 
 .wrap-filter .wrap-filter-box {
   width: 25%;
@@ -11505,12 +12087,14 @@ span.star:before {
   font-weight: 500;
   background: #000;
   display: inline-block; }
-  .btn-loadmore:hover {
+  @media (hover: hover) and (pointer: fine) {
+.btn-loadmore:hover {
     background: #000;
     color: #fff;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s;
+    transition: background 0.3s ease 0s, color 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, color 0.3s ease 0s; }
+}
   .btn-loadmore i {
     margin-right: 10px; }
 
@@ -11796,14 +12380,16 @@ span.star:before {
                 justify-content: center;
         -ms-flex-pack: center;
         margin-right: 8px;
-        -webkit-transition: all 0.3s ease 0s;
-        transition: all 0.3s ease 0s;
-        -o-transition: all 0.3s ease 0s; }
-        .product-grid.product-list .product-item .product-info .product-bottom-group .btn-icon:hover {
-          -webkit-transition: all 0.3s ease 0s;
-          transition: all 0.3s ease 0s;
-          -o-transition: all 0.3s ease 0s;
+        -webkit-transition: border-color 0.3s ease 0s;
+        transition: border-color 0.3s ease 0s;
+        -o-transition: border-color 0.3s ease 0s; }
+        @media (hover: hover) and (pointer: fine) {
+.product-grid.product-list .product-item .product-info .product-bottom-group .btn-icon:hover {
+          -webkit-transition: border-color 0.3s ease 0s;
+          transition: border-color 0.3s ease 0s;
+          -o-transition: border-color 0.3s ease 0s;
           border-color: #000; }
+}
         .product-grid.product-list .product-item .product-info .product-bottom-group .btn-icon .icon-bg {
           background-size: cover; }
         .product-grid.product-list .product-item .product-info .product-bottom-group .btn-icon .icon-cart {
@@ -11862,20 +12448,24 @@ span.star:before {
     .filter-product .filter-content > li {
       position: relative; }
       .filter-product .filter-content > li > a {
-        font: 500 14px/35px "Helvetica Neue LT Std", sans-serif;
+        font: 500 14px/35px sans-serif;
         color: #a4a4a4;
         display: block;
         position: relative; }
-        .filter-product .filter-content > li > a:hover {
+        @media (hover: hover) and (pointer: fine) {
+.filter-product .filter-content > li > a:hover {
           color: #777; }
+}
       .filter-product .filter-content > li .filter-menu {
         margin-left: 10px;
         display: none; }
         .filter-product .filter-content > li .filter-menu > li > a {
           font-size: 12px;
           color: #a4a4a4; }
-          .filter-product .filter-content > li .filter-menu > li > a:hover {
+          @media (hover: hover) and (pointer: fine) {
+.filter-product .filter-content > li .filter-menu > li > a:hover {
             color: #777; }
+}
     .filter-product .filter-content .plus,
     .filter-product .filter-content .minus {
       position: absolute;
@@ -11893,9 +12483,9 @@ span.star:before {
       top: 5px;
       color: #333;
       cursor: pointer;
-      -moz-transition: all 0.1s ease 0s;
-      -webkit-transition: all 0.1s ease 0s;
-      -o-transition: all 0.1s ease 0s; }
+      -moz-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s;
+      -webkit-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, -webkit-transform 0.1s ease 0s;
+      -o-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s; }
     .filter-product .filter-content .minus:after {
       content: "\f462";
       display: block;
@@ -11906,9 +12496,9 @@ span.star:before {
       top: 5px;
       color: #333;
       cursor: pointer;
-      -moz-transition: all 0.1s ease 0s;
-      -webkit-transition: all 0.1s ease 0s;
-      -o-transition: all 0.1s ease 0s; }
+      -moz-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s;
+      -webkit-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, -webkit-transform 0.1s ease 0s;
+      -o-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s; }
   .filter-product .filter-color .filter-content > li > a {
     font-weight: 600; }
   .filter-product .filter-size .filter-content .btn {
@@ -12008,18 +12598,20 @@ span.star:before {
       -webkit-box-pack: center;
               justify-content: center;
       -ms-flex-pack: center;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
+      -webkit-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+      transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s; }
       @media (min-width: 480px) {
         .product-tab-sw li a {
           height: 54px;
           line-height: 54px;
           font-size: 20px; } }
-      .product-tab-sw li a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.product-tab-sw li a:hover {
         font-weight: bold;
         -webkit-box-shadow: none;
                 box-shadow: none; }
+}
     .product-tab-sw li.active a {
       font-weight: bold;
       -webkit-box-shadow: none;
@@ -12084,13 +12676,15 @@ span.star:before {
       border: 1px solid #e6e6e6;
       padding: 12px 15px;
       border-radius: 999px;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
-      .product-tab-sw2 li a:hover {
+      -webkit-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+      transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s, font-weight 0.3s ease 0s, background 0.3s ease 0s, background-image 0.3s ease 0s, box-shadow 0.3s ease 0s, border 0.3s ease 0s; }
+      @media (hover: hover) and (pointer: fine) {
+.product-tab-sw2 li a:hover {
         font-weight: normal;
         -webkit-box-shadow: none;
                 box-shadow: none; }
+}
     .product-tab-sw2 li:first-child a {
       margin-left: 0; }
     .product-tab-sw2 li:last-child a {
@@ -12196,9 +12790,11 @@ span.star:before {
     font-weight: 500;
     display: inline-block;
     border: 1px solid #fff; }
-    .product-filter-button .btn-submit:hover {
+    @media (hover: hover) and (pointer: fine) {
+.product-filter-button .btn-submit:hover {
       background: #fff;
       color: #000; }
+}
 
 .product-filter .form-group {
   position: relative; }
@@ -12243,7 +12839,7 @@ span.star:before {
   .product-filter .filter-content .min-max {
     color: #a4a4a4;
     font-size: 14px;
-    font-family: "Helvetica Neue LT Std", sans-serif; }
+    font-family: sans-serif; }
 
 @media (max-width: 767px) {
   .tab-filter {
@@ -12319,9 +12915,9 @@ span.star:before {
     text-align: center;
     border: 1px solid #eaeaea;
     font-weight: 500;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
     background: #fff;
     position: relative;
     z-index: 1;
@@ -12333,13 +12929,15 @@ span.star:before {
         height: 40px; } }
     .ecome-heading .btn-show i {
       margin-left: 15px; }
-    .ecome-heading .btn-show:hover {
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+    @media (hover: hover) and (pointer: fine) {
+.ecome-heading .btn-show:hover {
+      -webkit-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+      transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s, background 0.3s ease 0s, border-color 0.3s ease 0s;
       color: #fff;
       background: #000;
       border-color: #000; }
+}
   @media (min-width: 480px) {
     .ecome-heading.style2:before {
       content: '';
@@ -12781,9 +13379,9 @@ span.star:before {
         margin-top: 0;
         right: 0; } }
     .e-qa .form_newsletter .button_mini.btn {
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+      -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+      transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
       font-size: 16px;
       font-weight: normal;
       height: 63px;
@@ -12920,12 +13518,14 @@ span.star:before {
   font-size: 16px;
   font-weight: 500;
   margin-right: 13px; }
-  .add-cart:hover, .tab-desc .product-info-ver2 .btn-download:hover {
+  @media (hover: hover) and (pointer: fine) {
+.add-cart:hover, .tab-desc .product-info-ver2 .btn-download:hover {
     background: #000;
     color: #fff;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s;
+    transition: background 0.3s ease 0s, color 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, color 0.3s ease 0s; }
+}
 
 @media (min-width: 1025px) {
   .product-bundle .breadcrumb {
@@ -13009,8 +13609,10 @@ span.star:before {
     vertical-align: middle; }
 .single-product-detail .single-product-info .product-tags a {
   color: #999999; }
-  .single-product-detail .single-product-info .product-tags a:hover {
+  @media (hover: hover) and (pointer: fine) {
+.single-product-detail .single-product-info .product-tags a:hover {
     color: #333333; }
+}
 .single-product-detail .single-product-info .single-product-button-group {
   display: -webkit-box;
   /* OLD - iOS 6-, Safari 3.1-6 */
@@ -13119,9 +13721,9 @@ span.star:before {
   -webkit-box-pack: center;
           justify-content: center;
   -ms-flex-pack: center;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
 .single-product-detail .single-product-info .e-quantity {
   width: 65px;
   height: 39px;
@@ -13245,8 +13847,10 @@ span.star:before {
       @media (max-width: 480px) {
         .single-product-tab .nav-tabs > li > a {
           padding: 0; } }
-      .single-product-tab .nav-tabs > li > a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.single-product-tab .nav-tabs > li > a:hover {
         border: 0; }
+}
       .single-product-tab .nav-tabs > li > a:before {
         border-right: 1px solid #dadada;
         content: "";
@@ -13272,8 +13876,10 @@ span.star:before {
     background-color: transparent;
     border: 0;
     color: #333; }
-  .single-product-tab .nav-tabs li.active:hover {
+  @media (hover: hover) and (pointer: fine) {
+.single-product-tab .nav-tabs li.active:hover {
     border: 0; }
+}
   .single-product-tab .nav-tabs.nav-space {
     margin-bottom: 67px; }
 .single-product-tab .tab-content p {
@@ -13473,8 +14079,10 @@ span.star:before {
       color: #fff; }
     .information ul > li a {
       color: #a5a5a5; }
-      .information ul > li a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.information ul > li a:hover {
         color: #777; }
+}
   @media (min-width: 1025px) {
     .information ul .info-left {
       text-align: right; } }
@@ -13514,9 +14122,9 @@ span.star:before {
   -webkit-transform: translateY(-50%);
   transform: translateY(-50%);
   opacity: 0;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: opacity 0.3s ease 0s;
+  transition: opacity 0.3s ease 0s;
+  -o-transition: opacity 0.3s ease 0s; }
   @media (max-width: 1024px) {
     .product-related .owl-nav > div {
       opacity: 1; } }
@@ -13633,8 +14241,8 @@ span.star:before {
         border-radius: 10px;
         border: 1px solid #eaeaea;
         opacity: .5;
-        -webkit-transition: all .3s;
-        transition: all .3s; }
+        -webkit-transition: color .3s, background-color .3s, border-color .3s, box-shadow .3s, opacity .3s, -webkit-transform .3s;
+        transition: color .3s, background-color .3s, border-color .3s, box-shadow .3s, opacity .3s, transform .3s; }
       .multiple-img-list-ver2 .slick-slide img {
         display: inline-block; }
       .multiple-img-list-ver2 .product-col .img {
@@ -13652,8 +14260,8 @@ span.star:before {
           border: 1px solid #eaeaea;
           border-radius: 10px;
           opacity: .5;
-          -webkit-transition: all .3s;
-          transition: all .3s; } }
+          -webkit-transition: color .3s, background-color .3s, border-color .3s, box-shadow .3s, opacity .3s, -webkit-transform .3s;
+          transition: color .3s, background-color .3s, border-color .3s, box-shadow .3s, opacity .3s, transform .3s; } }
     .multiple-img-list-ver2 .product-col.slick-current img {
       opacity: 1; }
 
@@ -14300,12 +14908,14 @@ span.star:before {
       text-align: center;
       color: #fff;
       background: #000; }
-    .newsletter-content .btn-newsletter:hover {
+    @media (hover: hover) and (pointer: fine) {
+.newsletter-content .btn-newsletter:hover {
       background: #eb5050;
       color: #fff;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
+      -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s;
+      transition: background 0.3s ease 0s, color 0.3s ease 0s;
+      -o-transition: background 0.3s ease 0s, color 0.3s ease 0s; }
+}
 
 /*
     5.1. Cart Page
@@ -14478,12 +15088,14 @@ span.star:before {
     background: #efefef;
     border-radius: 999px;
     padding: 0;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
-    .shopping-cart .table-cart-bottom .btn-update:hover {
+    -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s;
+    transition: background 0.3s ease 0s, color 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, color 0.3s ease 0s; }
+    @media (hover: hover) and (pointer: fine) {
+.shopping-cart .table-cart-bottom .btn-update:hover {
       background: #333;
       color: #fff; }
+}
   .shopping-cart .table-cart-bottom .form_coupon {
     position: relative; }
     @media (min-width: 480px) {
@@ -14526,9 +15138,9 @@ span.star:before {
         margin-top: 0;
         right: 0; } }
     .shopping-cart .table-cart-bottom .button_mini.btn {
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+      -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s;
+      transition: background 0.3s ease 0s, color 0.3s ease 0s;
+      -o-transition: background 0.3s ease 0s, color 0.3s ease 0s;
       height: 54px;
       border: 0;
       border-left: 1px solid #e1e1e1;
@@ -14539,9 +15151,11 @@ span.star:before {
       @media (min-width: 480px) {
         .shopping-cart .table-cart-bottom .button_mini.btn {
           border-radius: 0 999px 999px 0; } }
-      .shopping-cart .table-cart-bottom .button_mini.btn:hover {
+      @media (hover: hover) and (pointer: fine) {
+.shopping-cart .table-cart-bottom .button_mini.btn:hover {
         background: #efefef;
         color: #333; }
+}
 
 .cart-total {
   background: #f8f8f8; }
@@ -14831,21 +15445,23 @@ span.star:before {
   border-radius: 32px;
   display: inline-block;
   text-align: center;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s;
+  -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+  transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+  -o-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
   font-weight: 500; }
   .cart-btn.btn-viewcart {
     color: #666;
     background: #fff;
     border: 2px solid #eeeeee; }
-  .cart-btn:hover {
+  @media (hover: hover) and (pointer: fine) {
+.cart-btn:hover {
     background: #000;
     color: #fff;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+    transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, color 0.3s ease 0s, border-color 0.3s ease 0s;
     border-color: #000; }
+}
 
 .payment {
   padding-left: 40px;
@@ -15012,9 +15628,9 @@ span.star:before {
     color: #fff;
     background: #333333; }
   .form_coupon .button_mini.btn {
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
     height: 54px;
     border: 0;
     border-left: 1px solid #e1e1e1;
@@ -15260,9 +15876,11 @@ span.star:before {
   .element span {
     font-size: 12px;
     color: #777777; }
-    .element a:hover,
+    @media (hover: hover) and (pointer: fine) {
+.element a:hover,
     .element span:hover {
       color: #ff5050; }
+}
   .element img {
     vertical-align: middle;
     margin-top: -2px; }
@@ -15422,9 +16040,9 @@ span.star:before {
         line-height: 30px;
         padding-left: 34px;
         position: relative;
-        -webkit-transition: all 0.3s ease 0s;
-        transition: all 0.3s ease 0s;
-        -o-transition: all 0.3s ease 0s; }
+        -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s;
+        transition: color 0.3s ease 0s, background-color 0.3s ease 0s;
+        -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s; }
         .header-search .search-panel .dropdown-category li a:before {
           content: "\f363";
           font-family: "ionicons";
@@ -15432,14 +16050,18 @@ span.star:before {
           top: 5px;
           left: 20px;
           color: #bfbfbf;
-          -webkit-transition: all 0.3s ease 0s;
-          transition: all 0.3s ease 0s;
-          -o-transition: all 0.3s ease 0s; }
-        .header-search .search-panel .dropdown-category li a:hover {
+          -webkit-transition: color 0.3s ease 0s;
+          transition: color 0.3s ease 0s;
+          -o-transition: color 0.3s ease 0s; }
+        @media (hover: hover) and (pointer: fine) {
+.header-search .search-panel .dropdown-category li a:hover {
           color: #333333;
           background-color: transparent; }
-          .header-search .search-panel .dropdown-category li a:hover:before {
+}
+          @media (hover: hover) and (pointer: fine) {
+.header-search .search-panel .dropdown-category li a:hover:before {
             color: #333; }
+}
       .header-search .search-panel .dropdown-category:after {
         content: '';
         display: block;
@@ -15466,12 +16088,14 @@ span.star:before {
       font-size: 20px;
       border-radius: 100%;
       background: #333333;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
-      .header-search .input-group-btn .button_search:hover {
+      -webkit-transition: box-shadow 0.3s ease 0s;
+      transition: box-shadow 0.3s ease 0s;
+      -o-transition: box-shadow 0.3s ease 0s; }
+      @media (hover: hover) and (pointer: fine) {
+.header-search .input-group-btn .button_search:hover {
         -webkit-box-shadow: 0px 2px 20px 2px rgba(194, 106, 245, 0.68);
                 box-shadow: 0px 2px 20px 2px rgba(194, 106, 245, 0.68); }
+}
 
 .header-sub {
   margin-left: 0; }
@@ -15541,8 +16165,10 @@ span.star:before {
       border-right: 0; }
     .tags a:first-child {
       padding-left: 0; }
-    .tags a:hover {
+    @media (hover: hover) and (pointer: fine) {
+.tags a:hover {
       color: #ff5050; }
+}
 
 .header-bottom-right {
   color: #999999; }
@@ -15693,9 +16319,9 @@ span.star:before {
     top: 12px;
     color: #333;
     cursor: pointer;
-    -moz-transition: all 0.1s ease 0s;
-    -webkit-transition: all 0.1s ease 0s;
-    -o-transition: all 0.1s ease 0s; }
+    -moz-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s;
+    -webkit-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, -webkit-transform 0.1s ease 0s;
+    -o-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s; }
 
   .minus:after {
     content: "\f068";
@@ -15707,9 +16333,9 @@ span.star:before {
     top: 12px;
     color: #333;
     cursor: pointer;
-    -moz-transition: all 0.1s ease 0s;
-    -webkit-transition: all 0.1s ease 0s;
-    -o-transition: all 0.1s ease 0s; } }
+    -moz-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s;
+    -webkit-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, -webkit-transform 0.1s ease 0s;
+    -o-transition: color 0.1s ease 0s, background-color 0.1s ease 0s, border-color 0.1s ease 0s, box-shadow 0.1s ease 0s, opacity 0.1s ease 0s, transform 0.1s ease 0s; } }
 @media (min-width: 1025px) {
   .header-v1 .navbar-collapse,
   .header-v4 .navbar-collapse {
@@ -15795,13 +16421,17 @@ span.star:before {
     background: #1d1d1f; }
     .menu-social > li a i {
       color: #a4a4a4; }
-      .menu-social > li a i:hover {
+      @media (hover: hover) and (pointer: fine) {
+.menu-social > li a i:hover {
         color: #fff; }
-    .menu-social > li:hover {
+}
+    @media (hover: hover) and (pointer: fine) {
+.menu-social > li:hover {
       background: #101011;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s; }
+      -webkit-transition: background 0.3s ease 0s;
+      transition: background 0.3s ease 0s;
+      -o-transition: background 0.3s ease 0s; }
+}
 
 .nav-home5 > li {
   position: relative;
@@ -15809,7 +16439,7 @@ span.star:before {
   .nav-home5 > li > a {
     font-size: 14px;
     font-weight: 500;
-    font-family: "Helvetica Neue LT Std", sans-serif;
+    font-family: sans-serif;
     text-transform: uppercase;
     color: #141414;
     position: relative;
@@ -15820,9 +16450,11 @@ span.star:before {
     padding-right: 0;
     display: block;
     border-bottom: 1px solid rgba(92, 92, 92, 0.23); }
-    .nav-home5 > li > a:hover {
+    @media (hover: hover) and (pointer: fine) {
+.nav-home5 > li > a:hover {
       color: #a4a4a4;
       background: none; }
+}
     .nav-home5 > li > a.active {
       color: #fff; }
 .nav-home5 .menu-level1 {
@@ -15830,7 +16462,7 @@ span.star:before {
   .nav-home5 .menu-level1 .level2 {
     padding-left: 48px; }
     .nav-home5 .menu-level1 .level2 > a {
-      font: 14px/33px "Helvetica Neue LT Std", sans-serif;
+      font: 14px/33px sans-serif;
       text-transform: none;
       color: #a4a4a4;
       position: relative; }
@@ -15855,7 +16487,7 @@ span.star:before {
   .nav-home5 .menu-level-2 .level3 {
     padding-left: 15px; }
     .nav-home5 .menu-level-2 .level3 > a {
-      font: 400 14px/33px "Helvetica Neue LT Std", sans-serif;
+      font: 400 14px/33px sans-serif;
       text-transform: none;
       color: #545454;
       position: relative; }
@@ -15920,8 +16552,10 @@ span.star:before {
     font-weight: 500;
     position: relative;
     color: #666666; }
-    .navbar-nav > li > a:hover {
+    @media (hover: hover) and (pointer: fine) {
+.navbar-nav > li > a:hover {
       color: #333; }
+}
     @media (min-width: 1199px) {
       .navbar-nav > li > a {
         line-height: 18px;
@@ -15985,16 +16619,18 @@ span.star:before {
     line-height: 30px;
     background: none; }
     .menu-level-1 > li > a {
-      font: 14px/16px "Helvetica Neue LT Std", sans-serif;
+      font: 14px/16px sans-serif;
       padding: 7px 25px;
       color: #878787;
       font-weight: 400;
       position: relative;
       -webkit-transition: none;
       transition: none; }
-      .menu-level-1 > li > a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.menu-level-1 > li > a:hover {
         color: #ff5050;
         background: none; }
+}
       .menu-level-1 > li > a:focus {
         background: none; }
       @media (max-width: 480px) {
@@ -16056,12 +16692,14 @@ span.star:before {
       color: #666666;
       font-size: 14px;
       white-space: nowrap;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+      -webkit-transition: color 0.3s ease 0s;
+      transition: color 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s;
       position: relative; }
-      .menu-level-1 > .level1 > .level2 .menu-level-2 > .level3 > a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.menu-level-1 > .level1 > .level2 .menu-level-2 > .level3 > a:hover {
         color: #ff5050; }
+}
       @media (max-width: 480px) {
         .menu-level-1 > .level1 > .level2 .menu-level-2 > .level3 > a {
           font-size: 12px; } }
@@ -16343,15 +16981,21 @@ span.star:before {
     line-height: 47px;
     border: 1px solid #000;
     text-align: center; }
-    .cart-bottom .edit-cart:hover, .cart-bottom .checkout:hover {
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+    @media (hover: hover) and (pointer: fine) {
+.cart-bottom .edit-cart:hover, .cart-bottom .checkout:hover {
+      -webkit-transition: background 0.3s ease 0s, color 0.3s ease 0s, width 0.3s ease 0s, height 0.3s ease 0s, line-height 0.3s ease 0s, border 0.3s ease 0s;
+      transition: background 0.3s ease 0s, color 0.3s ease 0s, width 0.3s ease 0s, height 0.3s ease 0s, line-height 0.3s ease 0s, border 0.3s ease 0s;
+      -o-transition: background 0.3s ease 0s, color 0.3s ease 0s, width 0.3s ease 0s, height 0.3s ease 0s, line-height 0.3s ease 0s, border 0.3s ease 0s;
       background: #000;
       color: #fff; }
+}
     @media (max-width: 480px) {
-      .cart-bottom .edit-cart, .cart-bottom .checkout:hover {
-        width: 130px; } }
+      .cart-bottom .edit-cart {
+        width: 130px; }
+@media (hover: hover) and (pointer: fine) {
+.cart-bottom .checkout:hover {
+        width: 130px; }
+} }
   .cart-bottom .checkout {
     display: inline-block;
     width: 164px;
@@ -16365,12 +17009,14 @@ span.star:before {
         width: 130px; } }
   .cart-bottom .text {
     color: #9f9e9e;
-    font: 500 12px/18px "Helvetica Neue LT Std", sans-serif;
+    font: 500 12px/18px sans-serif;
     text-decoration: underline;
     text-align: center;
     display: block; }
-    .cart-bottom .text:hover {
+    @media (hover: hover) and (pointer: fine) {
+.cart-bottom .text:hover {
       color: #777; }
+}
   .cart-bottom .cart-button {
     margin-bottom: 45px; }
     @media (max-width: 767px) {
@@ -16484,9 +17130,9 @@ span.star:before {
   position: relative;
   height: 57px;
   width: 100%;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s;
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
   background: #54f0ff;
   background-image: linear-gradient(122deg, #c26af5, #54f0ff);
   padding-right: 26px;
@@ -16530,9 +17176,9 @@ span.star:before {
       display: block;
       padding: 16px 0 15px 0;
       position: relative;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+      -webkit-transition: color 0.3s ease 0s;
+      transition: color 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s;
       position: relative;
       line-height: 100%; }
     .widget-verticalmenu .vertical-group .vertical-item.vertical-drop > a {
@@ -16552,10 +17198,14 @@ span.star:before {
     .widget-verticalmenu .vertical-group .vertical-item.mega-parent > a {
       color: #333333;
       font-weight: bold; }
-    .widget-verticalmenu .vertical-group .vertical-item:hover > a {
+    @media (hover: hover) and (pointer: fine) {
+.widget-verticalmenu .vertical-group .vertical-item:hover > a {
       color: #ff5050; }
-      .widget-verticalmenu .vertical-group .vertical-item:hover > a:before {
+}
+      @media (hover: hover) and (pointer: fine) {
+.widget-verticalmenu .vertical-group .vertical-item:hover > a:before {
         color: #ff5050; }
+}
     .widget-verticalmenu .vertical-group .vertical-item:hover::before {
       content: '';
       width: 15px;
@@ -16582,9 +17232,9 @@ span.star:before {
     -webkit-transform: translateX(15px);
     transform: translateX(15px); } }
 .vertical-menu {
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s;
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
   display: unset;
   left: calc(100% + 11px);
   opacity: 0;
@@ -16627,8 +17277,10 @@ span.star:before {
   .vertical-menu .vertical-menu1 li > a {
     color: #666;
     line-height: 35px; }
-    .vertical-menu .vertical-menu1 li > a:hover {
+    @media (hover: hover) and (pointer: fine) {
+.vertical-menu .vertical-menu1 li > a:hover {
       color: #ff5050; }
+}
   .vertical-menu .cate-item {
     margin-bottom: 40px; }
 
@@ -16741,9 +17393,11 @@ span.star:before {
       font-weight: 500;
       color: #fff;
       @incluce transiton2; }
-      .header-cate ul li a:hover {
+      @media (hover: hover) and (pointer: fine) {
+.header-cate ul li a:hover {
         @incluce transiton2;
         color: #333333; }
+}
       .header-cate ul li a img {
         width: auto;
         height: auto;
@@ -16827,8 +17481,10 @@ span.star:before {
     left: 0; }
   .box-header-menu .navbar-nav > li > a {
     color: #fff; }
-    .box-header-menu .navbar-nav > li > a:hover {
+    @media (hover: hover) and (pointer: fine) {
+.box-header-menu .navbar-nav > li > a:hover {
       color: #333333; }
+}
   .box-header-menu .navbar-nav > li > a:before {
     opacity: 0.3; }
 
@@ -16848,8 +17504,8 @@ span.star:before {
   padding-top: 1px;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.5s ease-out 0s;
-  -webkit-transition: all 0.5s ease-out 0s;
+  transition: left .25s ease-out 0s, top .25s ease-out 0s, margin-top .25s ease-out 0s, opacity .25s ease-out 0s, visibility .25s ease-out 0s;
+  -webkit-transition: left .25s ease-out 0s, top .25s ease-out 0s, margin-top .25s ease-out 0s, opacity .25s ease-out 0s, visibility .25s ease-out 0s;
   margin-top: 32px;
   position: absolute; }
   .list-product-search.active {
@@ -16894,8 +17550,10 @@ span.star:before {
     -o-text-overflow: ellipsis;
     text-align: left;
     padding-left: 18px; }
-    .list-product-search .product-title:hover {
+    @media (hover: hover) and (pointer: fine) {
+.list-product-search .product-title:hover {
       color: #ff5050; }
+}
 
 /*
 
@@ -16930,19 +17588,21 @@ span.star:before {
   background: #000;
   line-height: 45px;
   border-radius: 100%;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s;
+  -webkit-transition: background 0.3s ease 0s, background-image 0.3s ease 0s;
+  transition: background 0.3s ease 0s, background-image 0.3s ease 0s;
+  -o-transition: background 0.3s ease 0s, background-image 0.3s ease 0s;
   text-align: center;
   color: #fff;
   margin-right: 15px;
   font-size: 16px; }
   .social a:last-child {
     margin-right: 0; }
-  .social a:hover {
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+  @media (hover: hover) and (pointer: fine) {
+.social a:hover {
+    -webkit-transition: background 0.3s ease 0s, background-image 0.3s ease 0s;
+    transition: background 0.3s ease 0s, background-image 0.3s ease 0s;
+    -o-transition: background 0.3s ease 0s, background-image 0.3s ease 0s; }
+}
 
 .footer-block-title {
   font-weight: 500;
@@ -16958,8 +17618,10 @@ span.star:before {
   @media (min-width: 480px) {
     .footer-block-content li a {
       line-height: 35px; } }
-  .footer-block-content li a:hover {
+  @media (hover: hover) and (pointer: fine) {
+.footer-block-content li a:hover {
     color: #ff5050; }
+}
 
 .footer-block-phone {
   margin-bottom: 15px; }
@@ -17016,9 +17678,9 @@ span.star:before {
   margin-top: 0;
   right: 0; }
   .footer-block-newsletter .button_mini.btn {
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
     height: 50px;
     border-radius: 0 5px 5px 0;
     border: 0;
@@ -17340,9 +18002,9 @@ footer .f-top {
       -ms-flex-align: center;
           align-items: center;
   color: #666666;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
   .btn-morepd span {
     width: 38px;
     height: 38px;
@@ -17370,9 +18032,11 @@ footer .f-top {
   .btn-morepd i {
     color: #fff;
     font-size: 18px; }
-  .btn-morepd:hover span {
+  @media (hover: hover) and (pointer: fine) {
+.btn-morepd:hover span {
     -webkit-box-shadow: 0px 2px 20px 2px rgba(194, 106, 245, 0.68);
     box-shadow: 0px 2px 20px 2px rgba(194, 106, 245, 0.68); }
+}
 
 .releases {
   padding-top: 50px; }
@@ -17439,9 +18103,9 @@ footer .f-top {
   border: 1px solid;
   -webkit-transform: translateY(-50%);
   transform: translateY(-50%);
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
 
 .flash-deals {
   padding-top: 50px;
@@ -17727,7 +18391,7 @@ footer .f-top {
     .title-icon.t-inline h1 {
       background: #fff;
       padding-left: 20px; }
-  .title-icon.e-gradient, .blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
+  .title-icon.e-gradient {
     font-size: 16px;
     width: 250px;
     height: 50px;
@@ -17735,33 +18399,79 @@ footer .f-top {
     color: #fff;
     font-weight: 500;
     border-radius: 999px; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
+    font-size: 16px;
+    width: 250px;
+    height: 50px;
+    line-height: 50px;
+    color: #fff;
+    font-weight: 500;
+    border-radius: 999px; }
+}
     @media (min-width: 1025px) {
-      .title-icon.e-gradient, .blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
+      .title-icon.e-gradient {
         font-size: 18px;
         width: 319px;
         height: 63px;
-        line-height: 63px; } }
+        line-height: 63px; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
+        font-size: 18px;
+        width: 319px;
+        height: 63px;
+        line-height: 63px; }
+} }
     @media (min-width: 480px) {
-      .title-icon.e-gradient, .blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
-        padding-left: 39px; } }
+      .title-icon.e-gradient {
+        padding-left: 39px; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
+        padding-left: 39px; }
+} }
     @media (max-width: 480px) {
-      .title-icon.e-gradient, .blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
+      .title-icon.e-gradient {
         text-align: center;
-        margin-bottom: 20px; } }
-    .title-icon.e-gradient.v2, .blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
+        margin-bottom: 20px; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon:hover, .blog-comment-item .cmt-content .title-icon.btn-author:hover, .social a.title-icon:hover {
+        text-align: center;
+        margin-bottom: 20px; }
+} }
+    .title-icon.e-gradient.v2 {
       padding-left: 0; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
+      padding-left: 0; }
+}
       @media (max-width: 1024px) {
-        .title-icon.e-gradient.v2, .blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
-          text-align: center; } }
+        .title-icon.e-gradient.v2 {
+          text-align: center; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
+          text-align: center; }
+} }
       @media (max-width: 812px) {
-        .title-icon.e-gradient.v2, .blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
-          margin-bottom: 15px; } }
+        .title-icon.e-gradient.v2 {
+          margin-bottom: 15px; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
+          margin-bottom: 15px; }
+} }
       @media (max-widht: 480px) {
-        .title-icon.e-gradient.v2, .blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
-          margin-bottom: 0; } }
+        .title-icon.e-gradient.v2 {
+          margin-bottom: 0; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
+          margin-bottom: 0; }
+} }
       @media (min-width: 1025px) {
-        .title-icon.e-gradient.v2, .blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
-          padding-left: 39px; } }
+        .title-icon.e-gradient.v2 {
+          padding-left: 39px; }
+@media (hover: hover) and (pointer: fine) {
+.blog-post-social a.title-icon.v2:hover, .blog-comment-item .cmt-content .title-icon.v2.btn-author:hover, .social a.title-icon.v2:hover {
+          padding-left: 39px; }
+} }
   .title-icon.t-column {
     display: -webkit-box;
     /* OLD - iOS 6-, Safari 3.1-6 */
@@ -17944,21 +18654,23 @@ footer .f-top {
 .category-item .cate-img {
   overflow: hidden; }
   .category-item .cate-img a {
-    -webkit-transition: all 0.2s;
-    transition: all 0.2s; }
+    -webkit-transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, -webkit-transform 0.2s;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s, transform 0.2s; }
     .category-item .cate-img a img {
-      -webkit-transition: all 0.5s;
-      transition: all 0.5s; }
+      -webkit-transition: color .25s, background-color .25s, border-color .25s, box-shadow .25s, opacity .25s, -webkit-transform .25s;
+      transition: color .25s, background-color .25s, border-color .25s, box-shadow .25s, opacity .25s, transform .25s; }
+@media (hover: hover) and (pointer: fine) {
 .category-item:hover img {
   -webkit-transform: scale(1.2) rotate(5deg);
   transform: scale(1.2) rotate(5deg); }
+}
 
 .cate-bg {
   background: #f8f8f8;
   border-radius: 0 0 10px 10px;
-  -webkit-transition: all 0.3s ease 0s;
-  transition: all 0.3s ease 0s;
-  -o-transition: all 0.3s ease 0s; }
+  -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+  transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+  -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
 
 .cate-content {
   position: relative; }
@@ -17999,12 +18711,14 @@ footer .f-top {
   margin-left: 13px; }
   .cate-list li a {
     color: #666;
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
-    .cate-list li a:hover {
+    -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background-color 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s; }
+    @media (hover: hover) and (pointer: fine) {
+.cate-list li a:hover {
       color: #ff5050;
       background-color: transparent; }
+}
   .cate-list li:before {
     content: "\f363";
     font-family: "ionicons";
@@ -18012,8 +18726,10 @@ footer .f-top {
     top: 0;
     left: -13px;
     color: #bfbfbf; }
-  .cate-list li:hover::before {
+  @media (hover: hover) and (pointer: fine) {
+.cate-list li:hover::before {
     color: #ff5050; }
+}
 
 .top-product-tab {
   padding-bottom: 33px; }
@@ -18098,14 +18814,16 @@ footer .f-top {
     border: 1px solid #ededed;
     -webkit-transform: translateY(-50%);
     transform: translateY(-50%);
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: opacity 0.3s ease 0s, color 0.3s ease 0s, border 0.3s ease 0s;
+    transition: opacity 0.3s ease 0s, color 0.3s ease 0s, border 0.3s ease 0s;
+    -o-transition: opacity 0.3s ease 0s, color 0.3s ease 0s, border 0.3s ease 0s; }
     @media (min-width: 1025px) {
       .top-product-tab .product-tab .owl-nav > div {
         top: 45%; } }
-    .top-product-tab .product-tab .owl-nav > div:hover {
+    @media (hover: hover) and (pointer: fine) {
+.top-product-tab .product-tab .owl-nav > div:hover {
       opacity: 1; }
+}
     .top-product-tab .product-tab .owl-nav > div.active {
       color: #000000;
       border: 1px solid #000; }
@@ -18325,9 +19043,9 @@ footer .f-top {
     .tab-link li a {
       display: table;
       width: 100%;
-      -webkit-transition: all 0.3s ease 0s;
-      transition: all 0.3s ease 0s;
-      -o-transition: all 0.3s ease 0s;
+      -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+      transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+      -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
       padding: 25px 20px 25px 20px; }
       @media (min-width: 1681px) {
         .tab-link li a {
@@ -18421,14 +19139,16 @@ footer .f-top {
     border: 1px solid #ededed;
     -webkit-transform: translateY(-50%);
     transform: translateY(-50%);
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+    -webkit-transition: opacity 0.3s ease 0s, color 0.3s ease 0s, border 0.3s ease 0s;
+    transition: opacity 0.3s ease 0s, color 0.3s ease 0s, border 0.3s ease 0s;
+    -o-transition: opacity 0.3s ease 0s, color 0.3s ease 0s, border 0.3s ease 0s; }
     @media (min-width: 1025px) {
       .our-blog .owl-nav > div {
         top: 27%; } }
-    .our-blog .owl-nav > div:hover {
+    @media (hover: hover) and (pointer: fine) {
+.our-blog .owl-nav > div:hover {
       opacity: 1; }
+}
     .our-blog .owl-nav > div.active {
       color: #000000;
       border: 1px solid #000; }
@@ -18708,9 +19428,9 @@ footer .f-top {
   margin-top: 0;
   right: 0; }
   .commingsoon .button_mini.btn {
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s;
+    -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
     height: 50px;
     border-radius: 0 4px 4px 0;
     border: 0;
@@ -18753,10 +19473,12 @@ footer .f-top {
   @media (min-width: 480px) {
     .c-social a {
       margin-right: 50px; } }
-  .c-social a:hover {
-    -webkit-transition: all 0.3s ease 0s;
-    transition: all 0.3s ease 0s;
-    -o-transition: all 0.3s ease 0s; }
+  @media (hover: hover) and (pointer: fine) {
+.c-social a:hover {
+    -webkit-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, -webkit-transform 0.3s ease 0s;
+    transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s;
+    -o-transition: color 0.3s ease 0s, background-color 0.3s ease 0s, border-color 0.3s ease 0s, box-shadow 0.3s ease 0s, opacity 0.3s ease 0s, transform 0.3s ease 0s; }
+}
 @media (min-width: 480px) {
   .c-social {
     margin-bottom: 55px; } }
@@ -19006,8 +19728,10 @@ footer .f-top {
   .banner-content p {
     font-size: 12px; }
 
-  .product-item:hover .btn-quickview {
+  @media (hover: hover) and (pointer: fine) {
+.product-item:hover .btn-quickview {
     opacity: 0; }
+}
 
   .content-info {
     text-align: center; }

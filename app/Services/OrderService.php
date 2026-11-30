@@ -71,7 +71,7 @@ class OrderService
             }
 
             $seller = $lockedProduct->seller;
-            $unitPrice = $lockedProduct->lowprice ?? $lockedProduct->price;
+            $unitPrice = $lockedProduct->currentPrice(); // как на странице товара: цена со скидкой 0 — это «скидки нет»
             $now = now();
 
             $order = new Order;
@@ -107,6 +107,10 @@ class OrderService
                 'status_changed_at' => $now,
             ])->save();
 
+            // Короткий номер, который удобно продиктовать по телефону: 1000 + id («1042»). Временный ORD-… выше нужен
+            // только потому, что номер обязателен и уникален ещё до того, как известен id. Старые заказы сохраняют ORD-….
+            $order->forceFill(['number' => self::shortNumber($order->id)])->save();
+
             $order->statusHistory()->create([
                 'from_status' => null,
                 'to_status' => OrderStatus::New,
@@ -118,5 +122,11 @@ class OrderService
 
             return new CreatedOrder($order->fresh(), $accessToken, false);
         }, 3);
+    }
+
+    /** Номер заказа для людей: «1042». Начинается с 1001, чтобы первые заказы не выглядели как «№ 1». */
+    public static function shortNumber(int $orderId): string
+    {
+        return (string) (1000 + $orderId);
     }
 }

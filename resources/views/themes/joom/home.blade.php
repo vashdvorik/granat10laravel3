@@ -24,7 +24,7 @@
             @foreach($heroProducts as $heroProduct)
                 @php
                     $heroImage = $heroProduct->images->where('is_main', true)->first() ?? $heroProduct->images->first();
-                    $heroPrice = $heroProduct->lowprice && $heroProduct->lowprice < $heroProduct->price ? $heroProduct->lowprice : $heroProduct->price;
+                    $heroPrice = $heroProduct->currentPrice();
                 @endphp
                 <a class="joom-mini-product" href="{{ $regionalUrl->route('product.show', ['alias' => $heroProduct->alias]) }}">
                     <span class="joom-mini-product__image">
@@ -34,7 +34,7 @@
                             <span class="joom-image-placeholder"><i class="fa-regular fa-image" aria-hidden="true"></i></span>
                         @endif
                     </span>
-                    <span class="joom-mini-product__price">{{ number_format((float) $heroPrice, 0, '.', ' ') }} ₽</span>
+                    <span class="joom-mini-product__price">{{ \App\Support\Money::priceLabel($heroPrice) }}</span>
                 </a>
             @endforeach
         </div>
@@ -90,7 +90,7 @@
                 <a class="joom-category" href="{{ $regionalUrl->route('catalog.show', ['alias' => $category->alias]) }}">
                     <span class="joom-category__icon">{{ mb_strtoupper(mb_substr($category->name, 0, 1)) }}</span>
                     <strong>{{ $category->name }}</strong>
-                    <small>{{ $category->visible_products_count }} товаров</small>
+                    <small>{{ $category->visible_products_count }} {{ \App\Support\Plural::ru((int) $category->visible_products_count, 'товар', 'товара', 'товаров') }}</small>
                 </a>
             @endforeach
         </div>
@@ -105,7 +105,7 @@
                 <a class="joom-seller" href="{{ $regionalUrl->route('seller', ['alias' => $seller->alias]) }}">
                     <span class="joom-seller__logo">@if($seller->photo)<img src="{{ asset('storage/'.ltrim($seller->photo, '/')) }}" alt="{{ $seller->name }}">@else{{ mb_strtoupper(mb_substr(trim($seller->name, '" '), 0, 1)) }}@endif</span>
                     <strong>{{ trim($seller->name, '" ') }}</strong>
-                    <small>{{ $seller->town }} · {{ $seller->visible_products_count }} товаров</small>
+                    <small>{{ $seller->town }} · {{ $seller->visible_products_count }} {{ \App\Support\Plural::ru((int) $seller->visible_products_count, 'товар', 'товара', 'товаров') }}</small>
                 </a>
             @endforeach
         </div>

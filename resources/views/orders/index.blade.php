@@ -21,7 +21,8 @@
         </div>
 
         @if($orders->isNotEmpty())
-            <form method="POST" action="{{ route('orders.clear') }}">
+            <form method="POST" action="{{ route('orders.clear') }}"
+                  onsubmit="return confirm('Убрать все заказы из списка на этом устройстве? Заказы у продавцов останутся, но открыть их отсюда будет нельзя.')">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="market-btn market-btn--secondary">Очистить список</button>
@@ -48,7 +49,7 @@
                 <article class="customer-order-card">
                     <div class="customer-order-card__main">
                         <div class="customer-order-card__top">
-                            <strong>{{ $order->number }}</strong>
+                            <strong>№ {{ $order->number }}</strong>
                             <span>{{ $order->status->label() }}</span>
                         </div>
 
@@ -65,7 +66,7 @@
                             </div>
                             <div>
                                 <dt>Сумма</dt>
-                                <dd>{{ number_format((float) $order->unit_price * $order->quantity, 2, ',', ' ') }} руб.</dd>
+                                <dd>{{ \App\Support\Money::priceLabel((float) $order->unit_price * $order->quantity) }}</dd>
                             </div>
                             <div>
                                 <dt>Продавец</dt>
@@ -76,7 +77,8 @@
 
                     <div class="customer-order-card__actions">
                         <a href="{{ route('orders.show', $order->public_id) }}" class="market-btn market-btn--primary">Открыть заказ</a>
-                        <form method="POST" action="{{ route('orders.destroy', $order->public_id) }}">
+                        <form method="POST" action="{{ route('orders.destroy', $order->public_id) }}"
+                              onsubmit="return confirm('Убрать заказ из списка? У продавца он останется, но открыть его отсюда будет нельзя.')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="market-btn market-btn--secondary">Удалить из списка</button>

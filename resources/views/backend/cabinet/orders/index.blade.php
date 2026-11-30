@@ -53,16 +53,16 @@
                 <a href="{{ route('account.store.orders.show', $order) }}" class="order-list-card">
                     <div class="order-list-card__main">
                         <div class="order-list-card__top">
-                            <strong>{{ $order->number }}</strong>
+                            <strong>№ {{ $order->number }}</strong>
                             <span class="order-status-badge order-status-badge--{{ $statusTone($order->status) }}">
                                 {{ $order->status->label() }}
                             </span>
                         </div>
                         <h5>{{ $order->product_name }}</h5>
-                        <p>@if($order->isUnreadable('customer_name') && $order->isUnreadable('customer_phone'))Данные покупателя недоступны@else{{ $order->customer_name }} · {{ $order->customer_phone }}@endif</p>
+                        <p>@if($order->isUnreadable('customer_name') && $order->isUnreadable('customer_phone'))Данные покупателя недоступны@else{{ $order->customer_name }} · {{ \App\Support\Phone::format($order->customer_phone) }}@endif</p>
                     </div>
                     <div class="order-list-card__meta">
-                        <strong>{{ number_format((float) $order->unit_price * $order->quantity, 2, ',', ' ') }} руб.</strong>
+                        <strong>{{ \App\Support\Money::price((float) $order->unit_price * $order->quantity) }} руб.</strong>
                         <span>{{ $order->quantity }} шт.</span>
                         <small>{{ $order->created_at->format('d.m.Y H:i') }}</small>
                     </div>

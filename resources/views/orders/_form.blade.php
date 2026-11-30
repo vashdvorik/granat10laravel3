@@ -4,22 +4,25 @@
 @php
     $obUnitPrice = (float) ($currentPrice ?? $product->price);
     $obPhone = trim((string) $product->seller->phone);
-    $obPhoneHref = preg_replace('/[^\d+]/', '', $obPhone);
+    $obPhoneHref = \App\Support\Phone::href($obPhone);
     $obQuantity = max(1, min(99, (int) old('quantity', 1)));
     $obDelivery = old('fulfillment_method', 'pickup') === 'delivery' && $orderAvailability->deliveryAllowed;
-    $obFormat = static fn (float $value): string => number_format($value, 0, '.', ' ');
+    $obFormat = static fn (float $value): string => \App\Support\Money::price($value);
+    $obCurrency = \App\Support\Money::storefrontCurrency();
+    $obNegotiable = \App\Support\Money::isNegotiable($obUnitPrice); // цену уточняют у продавца: «Итого» не показываем
     $obTitle = $orderBoxTitle ?? 'Оформить заказ';
     $obLead = $orderBoxLead ?? 'Оставьте имя и телефон: продавец позвонит, подтвердит наличие и договорится с вами о получении.';
 @endphp
 
-<section class="order-box" id="order-form" aria-labelledby="order-box-title" data-unit-price="{{ $obUnitPrice }}">
+<section class="order-box" id="order-form" aria-labelledby="order-box-title" data-unit-price="{{ $obUnitPrice }}" data-currency="{{ $obCurrency }}">
     <header class="order-box__head">
         <h2 id="order-box-title">{{ $obTitle }}</h2>
         <p>{{ $obLead }}</p>
     </header>
 
-    @if($errors->has('order'))
-        <div class="order-alert" role="alert">{{ $errors->first('order') }}</div>
+    @if($errors->has('order') || $errors->has('session'))
+        {{-- session — страница была открыта слишком долго (App\Exceptions\Handler), введённое вернулось в поля --}}
+        <div class="order-alert" role="alert">{{ $errors->first('order') ?: $errors->first('session') }}</div>
     @elseif($errors->any())
         <div class="order-alert" role="alert">Проверьте, пожалуйста, подсвеченные поля ниже.</div>
     @endif
@@ -55,10 +58,12 @@
                 @error('quantity') <span class="order-error">{{ $message }}</span> @enderror
             </div>
 
-            <div class="order-total" aria-live="polite">
-                <span>Итого</span>
-                <strong data-order-total>{{ $obFormat($obUnitPrice * $obQuantity) }} ₽</strong>
-            </div>
+            @unless($obNegotiable)
+                <div class="order-total" aria-live="polite">
+                    <span>Итого</span>
+                    <strong data-order-total>{{ $obFormat($obUnitPrice * $obQuantity) }} {{ $obCurrency }}</strong>
+                </div>
+            @endunless
         </div>
 
         @if($orderAvailability->deliveryAllowed)
@@ -118,7 +123,7 @@
     </ol>
 
     @if($obPhone !== '')
-        <p class="order-call">Хотите сначала уточнить? <a href="tel:{{ $obPhoneHref }}"><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ $obPhone }}</a></p>
+        <p class="order-call">Хотите сначала уточнить? <a href="tel:{{ $obPhoneHref }}"><i class="fa-solid fa-phone" aria-hidden="true"></i> {{ \App\Support\Phone::format($obPhone) }}</a></p>
     @endif
 </section>
 
@@ -134,13 +139,13 @@
 .order-field input[type=text],.order-field input[type=tel],.order-field textarea,.order-comment textarea{width:100%;padding:12px 14px;border:1px solid var(--ob-line);border-radius:10px;background:#fff;font-size:15px;color:var(--ob-ink);transition:border-color .15s,box-shadow .15s}
 .order-field input:focus,.order-field textarea:focus,.order-comment textarea:focus,.order-qty input:focus{outline:0;border-color:var(--ob-focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--ob-focus) 18%,transparent)}
 .order-hint{font-size:12px;color:var(--ob-muted)}
-.order-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.order-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
 .order-qty{display:inline-flex;align-items:stretch;border:1px solid var(--ob-line);border-radius:10px;overflow:hidden;background:#fff}
 .order-qty button{width:42px;border:0;background:var(--ob-soft);color:var(--ob-accent);font-size:20px;line-height:1;cursor:pointer}
-.order-qty button:hover,.order-qty button:focus{background:color-mix(in srgb,var(--ob-accent) 14%,#fff);outline:0}
+.order-qty button:focus{background:color-mix(in srgb,var(--ob-accent) 14%,#fff);outline:0}@media (hover: hover) and (pointer: fine){.order-qty button:hover{background:color-mix(in srgb,var(--ob-accent) 14%,#fff);outline:0}}
 .order-qty input{width:56px;padding:11px 0;border:0;border-radius:0;text-align:center;font-size:16px;font-weight:600;-moz-appearance:textfield;appearance:textfield}
 .order-qty input::-webkit-outer-spin-button,.order-qty input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.order-total{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}
+.order-total{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin-left:auto;text-align:right}
 .order-total span{font-size:12px;color:var(--ob-muted)}
 .order-total strong{font-size:24px;line-height:1.1;font-weight:700;white-space:nowrap}
 .order-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;border:0}
@@ -163,7 +168,7 @@
 .order-consent{display:flex;align-items:flex-start;gap:10px;margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--ob-muted);cursor:pointer}
 .order-consent input{flex:0 0 auto;width:18px;height:18px;margin:1px 0 0;accent-color:var(--ob-accent)}
 .order-submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 24px;border:0;border-radius:12px;background:var(--ob-grad);color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:filter .15s,opacity .15s}
-.order-submit:hover{filter:brightness(1.05)}
+@media (hover: hover) and (pointer: fine){.order-submit:hover{filter:brightness(1.05)}}
 .order-submit:focus-visible{outline:2px solid var(--ob-focus);outline-offset:2px}
 .order-submit[disabled]{opacity:.65;cursor:progress;filter:none}
 .order-steps{display:grid;gap:10px;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--ob-line);list-style:none}
@@ -175,7 +180,7 @@
 .order-field input:invalid:not(:placeholder-shown):not(:focus){border-color:#e0a39d}
 @media(max-width:767px){.order-box{padding:18px 16px}.order-box__head h2{font-size:20px}.order-total strong{font-size:22px}}
 @media(max-width:380px){.order-methods{grid-template-columns:1fr}}
-</style>
+.order-qty input,[data-order-total]{font-variant-numeric:tabular-nums}</style>
 
 <script>
 (function () {
@@ -186,6 +191,16 @@
     var qty = box.querySelector('input[name="quantity"]');
     var total = box.querySelector('[data-order-total]');
     var unit = parseFloat(box.getAttribute('data-unit-price')) || 0;
+    var currency = box.getAttribute('data-currency') || 'руб.';
+
+    // Как App\Support\Money::price: «1 299,50», «1 300» — копейки только если они есть, без округления до рублей;
+    // между разрядами неразрывный пробел
+    function formatPrice(amount) {
+        var cents = Math.round(amount * 100);
+        var digits = cents % 100 === 0 ? 0 : 2;
+        return new Intl.NumberFormat('ru-RU', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+            .format(cents / 100).replace(/[\s\u202F]/g, '\u00A0');
+    }
 
     // Количество: кнопки «−» и «+», итоговая сумма пересчитывается сразу
     function clampQty() {
@@ -196,7 +211,7 @@
     }
     function updateTotal() {
         var value = clampQty();
-        total.textContent = new Intl.NumberFormat('ru-RU').format(Math.round(unit * value)).replace(/ /g, ' ') + ' ₽';
+        if (total) total.textContent = formatPrice(unit * value) + ' ' + currency;
     }
     box.querySelectorAll('[data-qty-step]').forEach(function (button) {
         button.addEventListener('click', function () {

@@ -104,6 +104,19 @@ class PublicOrderFlowTest extends TestCase
             ->assertSee('Удалить из списка');
     }
 
+    /** Убрать заказ из списка нельзя отменить, поэтому кнопки спрашивают подтверждение. */
+    public function test_removing_orders_from_the_list_asks_for_confirmation(): void
+    {
+        $product = $this->createOrderableProduct();
+
+        $this->post(route('orders.store', $product), $this->validPayload())->assertRedirect();
+
+        $this->get(route('orders.index'))
+            ->assertOk()
+            ->assertSee("onsubmit=\"return confirm('Убрать все заказы из списка", false)
+            ->assertSee("onsubmit=\"return confirm('Убрать заказ из списка?", false);
+    }
+
     public function test_customer_can_remove_order_from_saved_list(): void
     {
         $product = $this->createOrderableProduct();

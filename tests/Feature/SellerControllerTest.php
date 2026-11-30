@@ -133,6 +133,19 @@ class SellerControllerTest extends TestCase
         $response->assertStatus(200);
     }
 
+    /** Длинное описание магазина сворачивается до 4 строк кнопкой «Показать полностью»; в разметке текст целиком. */
+    public function test_seller_description_is_collapsible_and_complete(): void
+    {
+        $description = str_repeat('Детская одежда и обувь от 0 до 14 лет. ', 50).'Конец описания.';
+        $seller = Seller::factory()->create(['alias' => 'test-seller-long-description', 'description' => $description]);
+
+        $this->get(route('seller', $seller->alias))
+            ->assertOk()
+            ->assertSee('data-expandable', false)
+            ->assertSee('Показать полностью')
+            ->assertSee('Конец описания.');
+    }
+
     public function test_seller_page_returns_404_for_nonexistent_alias(): void
     {
         $response = $this->get(route('seller', 'this-seller-does-not-exist-xyz999'));

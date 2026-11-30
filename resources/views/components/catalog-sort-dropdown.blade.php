@@ -2,7 +2,7 @@
     $currentSort = request('sort', 'new');
     $sortOptions = [
         'new' => 'Сначала новые',
-        'price_asc' => 'Сначала дешевые',
+        'price_asc' => 'Сначала дешёвые',
         'sale' => 'Сначала акции',
     ];
     $currentLabel = $sortOptions[$currentSort] ?? $sortOptions['new'];
@@ -24,7 +24,7 @@
 <div class="filter-show">
     <div class="dropdown">
         <button class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false">
-            <span class="dropdown-prefix">Сортировать по</span>
+            <span class="dropdown-prefix">Сортировка:</span>
             <span class="dropdown-label">{{ $currentLabel }}</span>
         </button>
         <ul class="dropdown-menu">

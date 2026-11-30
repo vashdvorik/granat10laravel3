@@ -83,6 +83,8 @@ class CatalogCacheService
     {
         Cache::forget(self::ROOT_TREE_KEY);
         Cache::forget(self::ROOT_LIST_KEY);
+        // пути категорий для поиска в форме товара (кабинет продавца)
+        Cache::forget(CabinetCategorySearch::CACHE_KEY);
         $this->forgetMenuCategories();
     }
 

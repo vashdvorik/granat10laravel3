@@ -83,13 +83,15 @@
             margin-left: 10px;
             font-size: 1.2rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: color 0.3s ease;
         }
         
-        .cabinet-profile-edit:hover {
+        @media (hover: hover) and (pointer: fine) {
+.cabinet-profile-edit:hover {
             color: #54f0ff;
             text-decoration: underline;
         }
+}
         
         /* Обновленные стили кнопок - фиолетовые */
         .cabinet-profile-button {
@@ -101,17 +103,19 @@
             border-radius: 6px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
             text-decoration: none;
             font-size: 1.5rem;
             margin-top: 5px;
         }
         
-        .cabinet-profile-button:hover {
+        @media (hover: hover) and (pointer: fine) {
+.cabinet-profile-button:hover {
             background: #a84be0;
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(194, 106, 245, 0.4);
         }
+}
         
         .cabinet-profile-button.outline {
             background: transparent;
@@ -119,10 +123,12 @@
             color: #c26af5;
         }
         
-        .cabinet-profile-button.outline:hover {
+        @media (hover: hover) and (pointer: fine) {
+.cabinet-profile-button.outline:hover {
             background: #c26af5;
             color: white;
         }
+}
         
         .cabinet-profile-status {
             display: inline-block;
@@ -230,10 +236,14 @@
     }
 
     /* Hover states */
-    .cabname-modal .cabname-btn-primary:hover {
+    @media (hover: hover) and (pointer: fine) {
+.cabname-modal .cabname-btn-primary:hover {
         background-color: #3ad8e8;
     }
+}
 
-    .cabname-modal .cabname-btn-secondary:hover {
+    @media (hover: hover) and (pointer: fine) {
+.cabname-modal .cabname-btn-secondary:hover {
         background-color: #cbd5e0;
     }
+}

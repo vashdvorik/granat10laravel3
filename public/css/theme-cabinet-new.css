@@ -55,6 +55,7 @@ body.cabinet-new {
 
 .cabinet-shell {
     min-height: 100vh;
+    min-height: 100dvh;
 }
 
 .cabinet-topbar {
@@ -136,9 +137,11 @@ body.cabinet-new {
     box-shadow: 0 12px 26px rgba(145, 82, 199, .18);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-topbar__right a:hover {
     color: #fff;
     filter: brightness(1.02);
+}
 }
 
 .cabinet-user {
@@ -163,6 +166,7 @@ body.cabinet-new {
     display: grid;
     grid-template-columns: 250px minmax(0, 1fr);
     min-height: calc(100vh - 78px);
+    min-height: calc(100dvh - 78px);
 }
 
 .cabinet-sidebar {
@@ -197,10 +201,15 @@ body.cabinet-new {
     text-decoration: none;
 }
 
-.cabinet-sidebar a:hover,
 .cabinet-sidebar a.active {
     color: var(--cab-ink);
     background: var(--cab-primary-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+.cabinet-sidebar a:hover {
+    color: var(--cab-ink);
+    background: var(--cab-primary-soft);
+}
 }
 
 .cabinet-sidebar a i {
@@ -315,8 +324,10 @@ body.cabinet-new {
     vertical-align: middle;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new tr:hover td {
     background: #fcfcfb;
+}
 }
 
 .cabinet-new .form-control,
@@ -367,9 +378,11 @@ body.cabinet-new {
     cursor: pointer;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new .btn-primary:hover,
 .cabinet-new button[type=submit]:hover {
     background: #0f172a;
+}
 }
 
 .cabinet-new .btn-light,
@@ -666,8 +679,10 @@ body.cabinet-new {
     text-decoration: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-quick-actions a:hover {
     background: #f7f6f2;
+}
 }
 
 .cabinet-quick-actions i {
@@ -1036,12 +1051,19 @@ body.cabinet-new {
     transition: color .2s ease, background .2s ease, border-color .2s ease;
 }
 
-.cabinet-sidebar a:hover,
 .cabinet-sidebar a.active {
     border-color: var(--color-fog);
     color: var(--color-obsidian);
     background: #fff;
     box-shadow: var(--cab-shadow);
+}
+@media (hover: hover) and (pointer: fine) {
+.cabinet-sidebar a:hover {
+    border-color: var(--color-fog);
+    color: var(--color-obsidian);
+    background: #fff;
+    box-shadow: var(--cab-shadow);
+}
 }
 
 .cabinet-sidebar a i {
@@ -1099,9 +1121,11 @@ body.cabinet-new {
     box-shadow: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new .card:hover,
 .cabinet-new .store-feature-card:hover {
     box-shadow: 0 2px 10px rgb(0 0 0 / .05);
+}
 }
 
 .cabinet-new .card-header {
@@ -1127,8 +1151,10 @@ body.cabinet-new {
     color: var(--color-graphite);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new table tr:hover td {
     background: var(--color-bone);
+}
 }
 
 .cabinet-new .form-control,
@@ -1174,12 +1200,14 @@ body.cabinet-new {
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new .btn:hover,
 .cabinet-new button[type=submit]:hover,
 .cabinet-new .btn-primary:hover {
     color: #fff !important;
     background: var(--color-obsidian) !important;
     transform: translateY(-1px);
+}
 }
 
 .cabinet-new .btn-light,
@@ -1316,8 +1344,10 @@ body.cabinet-new {
     background: var(--color-iris);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-quick-actions a:hover {
     background: var(--color-bone);
+}
 }
 
 .cabinet-quick-actions i {
@@ -1656,8 +1686,10 @@ body.cabinet-new {
     box-shadow: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-topbar__right > a:hover {
     background: var(--temu-orange-dark);
+}
 }
 
 .cabinet-user__avatar {
@@ -1688,12 +1720,19 @@ body.cabinet-new {
     color: #555;
 }
 
-.cabinet-sidebar a:hover,
 .cabinet-sidebar a.active {
     border-color: #ffd8c7;
     color: var(--temu-orange-dark);
     background: var(--temu-orange-soft);
     box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+.cabinet-sidebar a:hover {
+    border-color: #ffd8c7;
+    color: var(--temu-orange-dark);
+    background: var(--temu-orange-soft);
+    box-shadow: none;
+}
 }
 
 .cabinet-sidebar a i {
@@ -1744,10 +1783,12 @@ body.cabinet-new {
     box-shadow: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new .card:hover,
 .cabinet-new .store-feature-card:hover {
     border-color: #ffd8c7;
     box-shadow: 0 3px 12px rgb(0 0 0 / .05);
+}
 }
 
 .cabinet-new .card-header {
@@ -1772,8 +1813,10 @@ body.cabinet-new {
     color: #4f4f4f;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new table tr:hover td {
     background: #fff8f3;
+}
 }
 
 .cabinet-new .form-control,
@@ -1810,12 +1853,14 @@ body.cabinet-new {
     font-weight: 700;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new .btn:hover,
 .cabinet-new button[type=submit]:hover,
 .cabinet-new .btn-primary:hover {
     color: #fff !important;
     background: var(--temu-orange-dark) !important;
     transform: none;
+}
 }
 
 .cabinet-new .btn-light,
@@ -1829,10 +1874,12 @@ body.cabinet-new {
     background: #fff !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-new .btn-outline-primary:hover,
 .cabinet-new .btn-outline-secondary:hover {
     border-color: var(--temu-orange) !important;
     color: var(--temu-orange-dark) !important;
+}
 }
 
 .cabinet-new .badge,
@@ -1922,8 +1969,10 @@ body.cabinet-new {
     background: var(--temu-orange);
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-quick-actions a:hover {
     background: var(--temu-orange-soft);
+}
 }
 
 .cabinet-quick-actions i {
@@ -2011,22 +2060,34 @@ body.cabinet-new .orders-status-filter a {
     color: var(--temu-ink);
 }
 
-body.cabinet-new .orders-status-filter a:hover,
 body.cabinet-new .orders-status-filter a.is-active {
     border-color: var(--temu-orange);
     background: var(--temu-orange);
     color: #fff;
 }
+@media (hover: hover) and (pointer: fine) {
+body.cabinet-new .orders-status-filter a:hover {
+    border-color: var(--temu-orange);
+    background: var(--temu-orange);
+    color: #fff;
+}
+}
 
-body.cabinet-new .orders-status-filter a.is-active span,
+body.cabinet-new .orders-status-filter a.is-active span {
+    color: inherit;
+}
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .orders-status-filter a:hover span {
     color: inherit;
 }
+}
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .order-list-card:hover {
     border-color: #ffb79a !important;
     color: var(--temu-ink);
     box-shadow: 0 10px 28px rgba(255, 90, 31, .08) !important;
+}
 }
 
 body.cabinet-new .order-status-badge,
@@ -2253,10 +2314,15 @@ body.cabinet-new .cabinet-quick-actions a {
     border-radius: 8px;
 }
 
-body.cabinet-new .cabinet-quick-actions a:hover,
 body.cabinet-new .cabinet-quick-actions a:focus-visible {
     border-color: #ffd8c7;
     background: var(--temu-orange-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+body.cabinet-new .cabinet-quick-actions a:hover {
+    border-color: #ffd8c7;
+    background: var(--temu-orange-soft);
+}
 }
 
 body.cabinet-new .cabinet-quick-actions span {
@@ -2368,6 +2434,7 @@ body.cabinet-new .store-overview-hero {
 .cabinet-layout {
     align-items: start;
     min-height: calc(100vh - 72px);
+    min-height: calc(100dvh - 72px);
     background: linear-gradient(90deg, #fff 0, #fff 239px, var(--temu-line) 239px, var(--temu-line) 240px, var(--temu-surface) 240px);
 }
 
@@ -2376,6 +2443,7 @@ body.cabinet-new .store-overview-hero {
     top: 72px;
     align-self: start;
     height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
     padding: 28px 16px;
     overflow-y: auto;
     border-right: 0;
@@ -2400,10 +2468,12 @@ body.cabinet-new .store-overview-hero {
     background: #fff;
 }
 
+@media (hover: hover) and (pointer: fine) {
 .cabinet-topbar__right > a.cabinet-logout:hover {
     border-color: var(--temu-orange);
     color: var(--temu-orange-dark);
     background: var(--temu-orange-soft);
+}
 }
 
 .cabinet-user {
@@ -2467,6 +2537,7 @@ body.cabinet-new .btn-info {
     transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .btn:hover,
 body.cabinet-new .btn-primary:hover,
 body.cabinet-new .btn-success:hover,
@@ -2475,6 +2546,7 @@ body.cabinet-new .btn-info:hover {
     color: #fff !important;
     background: var(--temu-orange-dark) !important;
     transform: none;
+}
 }
 
 body.cabinet-new .btn.btn-sm {
@@ -2494,6 +2566,7 @@ body.cabinet-new .btn.btn-outline-warning {
     background: #fff !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .btn.btn-light:hover,
 body.cabinet-new .btn.btn-secondary:hover,
 body.cabinet-new .btn.btn-outline-primary:hover,
@@ -2504,6 +2577,7 @@ body.cabinet-new .btn.btn-outline-warning:hover {
     color: var(--temu-orange-dark) !important;
     background: var(--temu-orange-soft) !important;
 }
+}
 
 body.cabinet-new .btn.btn-warning {
     border-color: #ffd0b5 !important;
@@ -2511,10 +2585,12 @@ body.cabinet-new .btn.btn-warning {
     background: #fff3ea !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .btn.btn-warning:hover {
     border-color: var(--temu-orange) !important;
     color: #fff !important;
     background: var(--temu-orange) !important;
+}
 }
 
 body.cabinet-new .btn.btn-danger,
@@ -2525,12 +2601,14 @@ body.cabinet-new .btn.delete-product-btn {
     background: #fff !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .btn.btn-danger:hover,
 body.cabinet-new .btn.btn-outline-danger:hover,
 body.cabinet-new .btn.delete-product-btn:hover {
     border-color: var(--temu-red) !important;
     color: #fff !important;
     background: var(--temu-red) !important;
+}
 }
 
 body.cabinet-new .btn.rounded-circle {
@@ -2888,10 +2966,12 @@ body.cabinet-new button.order-status-option {
     font-weight: 400;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new button.order-status-option:hover {
     border-color: var(--temu-orange) !important;
     color: var(--temu-ink) !important;
     background: #fff !important;
+}
 }
 
 body.cabinet-new button.order-status-option.is-active {
@@ -3055,8 +3135,10 @@ body.cabinet-new .field-icon {
     transform: translateY(-50%);
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .field-icon:hover {
     color: var(--temu-orange) !important;
+}
 }
 
 body.cabinet-new .position-relative > .form-control {
@@ -3368,8 +3450,10 @@ body.cabinet-new .cabinet-bell__toggle {
     cursor: pointer;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .cabinet-bell__toggle:hover {
     background: var(--cab-primary-soft, #f1f1ff);
+}
 }
 
 body.cabinet-new .cabinet-bell__badge {
@@ -3432,10 +3516,12 @@ body.cabinet-new .cabinet-topbar__right .cabinet-bell__menu a.cabinet-bell__item
     overflow-wrap: anywhere;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .cabinet-topbar__right .cabinet-bell__menu a.cabinet-bell__item:hover {
     background: var(--cab-primary-soft, #f1f1ff);
     filter: none;
     color: var(--cab-muted, #6b6b78);
+}
 }
 
 body.cabinet-new .cabinet-topbar__right .cabinet-bell__menu a.cabinet-bell__item--unread {
@@ -3480,8 +3566,10 @@ body.cabinet-new .cabinet-bell__footer button {
     cursor: pointer;
 }
 
+@media (hover: hover) and (pointer: fine) {
 body.cabinet-new .cabinet-bell__footer button:hover {
     background: var(--cab-primary-soft, #f1f1ff) !important;
+}
 }
 
 @media (max-width: 575.98px) {
@@ -3494,5 +3582,38 @@ body.cabinet-new .cabinet-bell__footer button:hover {
         max-width: none;
         transform: none !important;
         margin-top: 0;
+    }
+}
+
+/* viewport-fit=cover: страница заходит под вырез и полоску жестов iPhone, отступы от них задаём сами.
+   На экранах без выреза env() равен 0 и ничего не меняется. */
+body.cabinet-new {
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+}
+
+@media (max-width: 840px) {
+    .cabinet-new .cabinet-sidebar {
+        padding-right: calc(6px + env(safe-area-inset-right, 0px));
+        padding-left: calc(6px + env(safe-area-inset-left, 0px));
+    }
+
+    /* нижнее меню стало выше на полоску жестов — содержимое не должно уходить под него */
+    .cabinet-content {
+        padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+}
+
+/* Меньше движения (настройка системы «Уменьшить движение»): цвет и прозрачность по-прежнему меняются плавно,
+   а сдвиги, подъёмы карточек и выезд панелей происходят сразу, без анимации. Индикаторы загрузки не трогаем. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow !important;
     }
 }

@@ -29,13 +29,13 @@
 <div class="product-item__footer mb-3">
     <div class="d-flex align-items-center flex-wrap">
         @if($product->lowprice && $product->lowprice > 0)
-            <span class="product-desc-price">{{ number_format($product->lowprice, 0) }} руб.</span>
-            <span class="product-price">{{ number_format($product->price, 0) }} руб.</span>
+            <span class="product-desc-price">{{ \App\Support\Money::price($product->lowprice) }} руб.</span>
+            <span class="product-price">{{ \App\Support\Money::price($product->price) }} руб.</span>
             <span class="product-discount">
                 -{{ round((($product->price - $product->lowprice) / $product->price) * 100) }}%
             </span>
         @else
-            <span class="product-desc-price">{{ number_format($product->price, 0) }} руб.</span>
+            <span class="product-desc-price">{{ \App\Support\Money::price($product->price) }} руб.</span>
         @endif
     </div>
 </div>

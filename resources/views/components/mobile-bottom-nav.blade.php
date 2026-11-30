@@ -57,6 +57,8 @@
             border-top: 1px solid #e0e0e0;
             z-index: 1000;
             box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+            /* полоска жестов и вырез iPhone (работает вместе с viewport-fit=cover; без него env() равен 0) */
+            padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
         }
 
         .mobile-navbar-wrapper {
@@ -80,11 +82,17 @@
             transition: color 0.3s ease, background 0.3s ease;
         }
 
-        .mobile-nav-item:hover,
         .mobile-nav-item:active,
         .mobile-nav-item.active {
             color: #ff6b6b;
             background: #f5f5f5;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .mobile-nav-item:hover {
+                color: #ff6b6b;
+                background: #f5f5f5;
+            }
         }
 
         .mobile-nav-item i {
@@ -103,7 +111,7 @@
             }
 
             body {
-                padding-bottom: 60px;
+                padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
             }
         }
     </style>

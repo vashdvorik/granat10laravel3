@@ -84,12 +84,10 @@ class ProductImageService
 
         $image = Image::make($file)->orientate();
 
-        $image->resize(1200, null, function ($constraint) {
+        // Фото целиком, без обрезки в квадрат (раньше края товара срезались): не больше 1600 px по длинной стороне.
+        // Квадратную рамку карточки в каталоге делает CSS (object-fit), на странице товара фото видно полностью.
+        $image->resize(1600, 1600, function ($constraint) {
             $constraint->aspectRatio();
-            $constraint->upsize();
-        })->encode('webp', 85);
-
-        $image->fit(800, 800, function ($constraint) {
             $constraint->upsize();
         })->encode('webp', 85);
 

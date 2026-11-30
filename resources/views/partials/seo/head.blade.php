@@ -1,8 +1,8 @@
 {{-- SEO-теги <head> для всех тем оформления: canonical, robots, description, Open Graph, Twitter Card, JSON-LD.
      Значения готовит SeoService / StructuredDataService через composer макета (AppServiceProvider::composeSeo). --}}
 @php
-    $seoPageTitle = $seoTitle ?: (trim($__env->yieldContent('title')) ?: \App\Support\PageTitle::brand());
-    $seoImage = trim($__env->yieldContent('og_image')) ?: ($seoOgImage ?? null);
+    $seoPageTitle = $seoTitle ?: (\App\Support\PageTitle::fromSection($__env->yieldContent('title')) ?: \App\Support\PageTitle::brand());
+    $seoImage = \App\Support\PageTitle::fromSection($__env->yieldContent('og_image')) ?: ($seoOgImage ?? null);
 @endphp
 <link rel="canonical" href="{{ $canonicalUrl }}">
 <meta name="robots" content="{{ $robotsMeta }}">

@@ -47,14 +47,14 @@ class ProductForm
                         ->seconds(false)
                         ->visible(fn (Forms\Get $get): bool => (bool) $get('is_vip')),
                     Forms\Components\Textarea::make('desc')
-                        ->label('Описание')->rows(6)->maxLength(500)->columnSpanFull(),
+                        ->label('Описание')->rows(6)->maxLength(3000)->columnSpanFull(),
                 ])->columns(2),
             Forms\Components\Section::make('Характеристики')
                 ->schema([
-                    Forms\Components\TextInput::make('features1')->label('Характеристика 1')->maxLength(30),
-                    Forms\Components\TextInput::make('features2')->label('Характеристика 2')->maxLength(30),
-                    Forms\Components\TextInput::make('features3')->label('Характеристика 3')->maxLength(30),
-                    Forms\Components\TextInput::make('features4')->label('Характеристика 4')->maxLength(30),
+                    Forms\Components\TextInput::make('features1')->label('Характеристика 1')->maxLength(100),
+                    Forms\Components\TextInput::make('features2')->label('Характеристика 2')->maxLength(100),
+                    Forms\Components\TextInput::make('features3')->label('Характеристика 3')->maxLength(100),
+                    Forms\Components\TextInput::make('features4')->label('Характеристика 4')->maxLength(100),
                 ])->columns(2),
             Forms\Components\Section::make('Новые изображения')
                 ->description('Максимум пять изображений на товар. При редактировании файлы добавляются к существующим.')

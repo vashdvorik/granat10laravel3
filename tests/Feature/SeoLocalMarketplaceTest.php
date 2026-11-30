@@ -215,6 +215,42 @@ class SeoLocalMarketplaceTest extends TestCase
         $this->assertSame('Мышь </script><script>alert(1)</script>', $product['name']);
     }
 
+    /** Цена 0 — «Уточняйте цену»: в микроразметке без предложения (цена 0 для поисковика значит «бесплатно»). */
+    public function test_negotiable_price_is_not_marked_up_as_free(): void
+    {
+        Product::factory()->create([
+            'seller_id' => $this->techno->id, 'category_id' => $this->mice->id, 'is_active' => true,
+            'name' => 'Мышь на заказ', 'alias' => 'mysh-na-zakaz', 'price' => 0, 'lowprice' => null,
+        ]);
+
+        $html = $this->get(route('regional.product.show', ['location' => 'tiraspol', 'alias' => 'mysh-na-zakaz']))
+            ->assertOk()
+            ->assertSee('Уточняйте цену')
+            ->getContent();
+
+        $product = $this->ofType($this->jsonLd($html), 'Product');
+        $this->assertSame('Мышь на заказ', $product['name']);
+        $this->assertArrayNotHasKey('offers', $product);
+        $this->assertSame('Мышь на заказ — купить в Тирасполе — BIMM', $this->title($html));
+    }
+
+    /** «Цены от …» не считает товары без цены (0) и цену со скидкой 0 (это «скидки нет»). */
+    public function test_category_lowest_price_ignores_negotiable_prices(): void
+    {
+        Product::factory()->create([
+            'seller_id' => $this->techno->id, 'category_id' => $this->mice->id, 'is_active' => true,
+            'name' => 'Мышь на заказ', 'alias' => 'mysh-na-zakaz', 'price' => 0, 'lowprice' => null,
+        ]);
+        Product::factory()->create([
+            'seller_id' => $this->techno->id, 'category_id' => $this->mice->id, 'is_active' => true,
+            'name' => 'Мышь без скидки', 'alias' => 'mysh-bez-skidki', 'price' => 500, 'lowprice' => 0,
+        ]);
+
+        $html = $this->get(route('regional.catalog.show', ['location' => 'tiraspol', 'alias' => 'myshi']))->getContent();
+
+        $this->assertSame('Мыши — купить в Тирасполе, цены от 350 руб. — BIMM', $this->title($html));
+    }
+
     // ------------------------------------------------------------------ категория
 
     /** @dataProvider themes */

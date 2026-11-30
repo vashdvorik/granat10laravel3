@@ -166,7 +166,7 @@ class SeoPageContext
             }
 
             $row = (clone $products)
-                ->selectRaw('COUNT(*) as total, MIN(CASE WHEN lowprice IS NOT NULL AND lowprice < price THEN lowprice ELSE price END) as min_price, MAX(price) as max_price')
+                ->selectRaw('COUNT(*) as total, MIN(CASE WHEN lowprice IS NOT NULL AND lowprice > 0 AND lowprice < price THEN lowprice WHEN price > 0 THEN price END) as min_price, MAX(price) as max_price')
                 ->toBase()
                 ->first();
 

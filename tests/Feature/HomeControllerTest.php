@@ -38,7 +38,7 @@ class HomeControllerTest extends TestCase
             ->assertSee('Товары со скидкой')
             ->assertSee('Магазины Приднестровья')
             ->assertSee('Все магазины')
-            ->assertSee('Не ищи по чатам. Смотри:')
+            ->assertSee('Не ищите по чатам — смотрите:')
             ->assertSee('Всё, что продаётся рядом, должно быть видно')
             ->assertSee('Как BIMM помогает купить')
             ->assertSee($category->name)

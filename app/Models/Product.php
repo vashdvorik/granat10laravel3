@@ -116,6 +116,21 @@ class Product extends Model
         ];
     }
 
+    /**
+     * Скидка есть, только если цена со скидкой больше 0 и меньше обычной — так же считают сортировка по цене,
+     * распродажа и SEO. Цена со скидкой 0 значит «скидки нет», а не «бесплатно».
+     */
+    public function hasDiscount(): bool
+    {
+        return $this->lowprice !== null && (float) $this->lowprice > 0 && (float) $this->lowprice < (float) $this->price;
+    }
+
+    /** Цена, по которой товар продаётся сейчас. 0 — цену уточняют у продавца (см. App\Support\Money::priceLabel). */
+    public function currentPrice(): float
+    {
+        return $this->hasDiscount() ? (float) $this->lowprice : (float) $this->price;
+    }
+
     public function category()
     {
         return $this->belongsTo(\App\Models\Category::class);

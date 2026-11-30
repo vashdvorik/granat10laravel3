@@ -76,16 +76,21 @@ class BackendProductControllerProductsTest extends TestCase
             ->assertSee('seller-products-empty__actions', false);
     }
 
-    public function test_products_create_returns_root_categories(): void
+    public function test_products_create_renders_category_search_and_photo_uploader(): void
     {
         [$user] = $this->createUserWithSeller();
-        Category::factory()->create(['parent_id' => null, 'name' => 'RootCategory_UNIQ']);
 
         $response = $this->actingAs($user)->get(route('account.store.products.create'));
 
         $response->assertStatus(200);
-        $response->assertViewHas('categories');
-        $response->assertSee('RootCategory_UNIQ');
+        // категория ищется по всему дереву, уровни подгружаются по запросу
+        $response->assertSee('data-category-picker', false);
+        $response->assertSee(route('account.categories.search'), false);
+        $response->assertSee(route('account.categories.children'), false);
+        // фото загружаются сразу при выборе
+        $response->assertSee('data-photo-uploader', false);
+        $response->assertSee(route('account.store.products.uploads.store'), false);
+        $response->assertSee('js/cabinet-product-form.js', false);
     }
 
     public function test_create_form_has_no_vip_checkbox_and_explains_paid_vip(): void

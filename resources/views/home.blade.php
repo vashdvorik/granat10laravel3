@@ -33,7 +33,7 @@
 
                         @if($popularSearchCategories->isNotEmpty())
                             <div class="home-search-suggestions" aria-label="Часто ищут">
-                                <span>Не ищи по чатам. Смотри:</span>
+                                <span>Не ищите по чатам — смотрите:</span>
                                 @foreach($popularSearchCategories as $category)
                                     <a href="{{ $regionalUrl->route('catalog.show', ['alias' => $category->alias]) }}">
                                         {{ $category->name }}
@@ -59,8 +59,8 @@
             <div class="container container-240">
                 <div class="home-become-seller__panel">
                     <div class="home-become-seller__text">
-                        <h2 id="home-become-seller-title">Хочешь стать продавцом?</h2>
-                        <p>Размести свои товары на BIMM: покупатели увидят цену и контакты и свяжутся с тобой напрямую.</p>
+                        <h2 id="home-become-seller-title">Хотите стать продавцом?</h2>
+                        <p>Разместите товары на BIMM: покупатели увидят цену и контакты и свяжутся с вами напрямую.</p>
                     </div>
                     <div class="home-become-seller__actions">
                         @if($becomeSellerUser)

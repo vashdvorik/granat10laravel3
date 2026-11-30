@@ -34,7 +34,7 @@
         <div class="row g-3 mt-2">
             <div class="col-6 col-lg-4">
                 <small class="text-muted d-block">Баланс</small>
-                <strong>{{ number_format((float) $sellerCabinetState->balance, 2, ',', ' ') }} руб</strong>
+                <strong>{{ number_format((float) $sellerCabinetState->balance, 2, ',', ' ') }} руб.</strong>
             </div>
             <div class="col-6 col-lg-4">
                 <small class="text-muted d-block">В каталоге</small>

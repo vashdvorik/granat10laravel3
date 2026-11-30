@@ -108,6 +108,18 @@ class CatalogControllerTest extends TestCase
         $response->assertDontSee('SecretProduct_NotVisible_XYZ');
     }
 
+    public function test_catalog_counter_declines_the_word_product(): void
+    {
+        $this->createVisibleProductWithSeller(category: Category::factory()->create());
+        Cache::flush();
+
+        // «из 1 товара», а не «из 1 товаров»
+        $this->get(route('catalog.index'))
+            ->assertOk()
+            ->assertSee('из 1 товара')
+            ->assertDontSee('из 1 товаров');
+    }
+
     public function test_catalog_shows_visible_product_name(): void
     {
         $this->createVisibleProductWithSeller(
@@ -275,7 +287,7 @@ class CatalogControllerTest extends TestCase
 
         $names = $response->viewData('products')->pluck('name')->values();
         $this->assertSame('CheapSortedProduct', $names->first());
-        $response->assertSee('Сначала дешевые');
+        $response->assertSee('Сначала дешёвые');
     }
 
     public function test_catalog_sort_by_sale_first(): void
@@ -474,7 +486,7 @@ class CatalogControllerTest extends TestCase
         $response = $this->get(route('catalog.show', ['alias' => $category->alias, 'sort' => 'sale']));
 
         $response->assertOk();
-        $response->assertSee('<span class="dropdown-prefix">Сортировать по</span>', false);
+        $response->assertSee('<span class="dropdown-prefix">Сортировка:</span>', false);
         $response->assertSeeInOrder(['class="pd-sort"', 'class="filter-show"'], false);
         $response->assertSee('Сначала акции');
     }

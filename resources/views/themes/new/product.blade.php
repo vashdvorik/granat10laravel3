@@ -3,8 +3,8 @@
 @php
     $images = $product->images->sortBy(fn ($image) => sprintf('%d-%08d', $image->is_main ? 0 : 1, $image->order ?? 0))->values();
     $mainImage = $images->first();
-    $currentPrice = $product->lowprice && $product->lowprice < $product->price ? $product->lowprice : $product->price;
-    $hasDiscount = $currentPrice < $product->price;
+    $currentPrice = $product->currentPrice();
+    $hasDiscount = $product->hasDiscount();
     $discount = $hasDiscount && $product->price > 0 ? round(100 - ($currentPrice / $product->price * 100)) : null;
     $features = collect([$product->features1, $product->features2, $product->features3, $product->features4])->filter()->values();
     $phoneHref = preg_replace('/[^\d+]/', '', (string) $product->seller->phone);
@@ -26,7 +26,7 @@
     <div class="bimm-detail__summary">
         @if($product->category)<a class="bimm-detail__category" href="{{ $regionalUrl->route('catalog.show', ['alias' => $product->category->alias]) }}">{{ $product->category->name }}</a>@endif
         <h1>{{ $product->name }}</h1>
-        <div class="bimm-detail__price"><span>{{ number_format((float) $currentPrice, 0, '.', ' ') }} ₽</span>@if($hasDiscount)<del>{{ number_format((float) $product->price, 0, '.', ' ') }} ₽</del>@endif</div>
+        <div class="bimm-detail__price"><span>{{ \App\Support\Money::priceLabel($currentPrice) }}</span>@if($hasDiscount)<del>{{ \App\Support\Money::priceLabel($product->price) }}</del>@endif</div>
         <dl class="bimm-detail__meta">
             <div><dt>Продавец</dt><dd><a href="{{ $regionalUrl->route('seller', ['alias' => $product->seller->alias]) }}">{{ trim($product->seller->name, '" ') }}</a></dd></div>
             @if($product->seller->town)<div><dt>Город</dt><dd>{{ $product->seller->town }}</dd></div>@endif

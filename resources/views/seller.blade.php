@@ -17,7 +17,8 @@
 
     $viberLink = $seller->viber;
     if ($viberLink && !str_starts_with($viberLink, 'http://') && !str_starts_with($viberLink, 'https://') && !str_starts_with($viberLink, 'viber://')) {
-        $viberLink = 'viber://chat?number='.preg_replace('/[^0-9+]/', '', $viberLink);
+        // Viber ищет собеседника по международному номеру: «77990360» без +373 открывал чат с несуществующим контактом
+        $viberLink = 'viber://chat?number='.rawurlencode(\App\Support\Phone::href($viberLink));
     }
 @endphp
 
@@ -59,7 +60,7 @@
                     </div>
 
                     @if($seller->description)
-                        <p class="seller-profile__description">{{ $seller->description }}</p>
+                        @include('components.expandable-text', ['text' => $seller->description, 'class' => 'seller-profile__description'])
                     @endif
 
                     @if($seller->phone || $location || $seller->address)
@@ -67,7 +68,7 @@
                             @if($seller->phone)
                                 <li>
                                     <i class="fa fa-phone" aria-hidden="true"></i>
-                                    <span><a href="tel:{{ preg_replace('/[^0-9+]/', '', $seller->phone) }}">{{ $seller->phone }}</a></span>
+                                    <span><a href="tel:{{ \App\Support\Phone::href($seller->phone) }}">{{ \App\Support\Phone::format($seller->phone) }}</a></span>
                                 </li>
                             @endif
                             @if($location)
@@ -88,7 +89,7 @@
                     @if($seller->phone || $seller->link_map || $seller->link || $telegramLink || $instagramLink || $viberLink)
                         <div class="seller-actions">
                             @if($seller->phone)
-                                <a class="market-btn market-btn--primary" href="tel:{{ preg_replace('/[^0-9+]/', '', $seller->phone) }}">
+                                <a class="market-btn market-btn--primary" href="tel:{{ \App\Support\Phone::href($seller->phone) }}">
                                     <i class="fa fa-phone" aria-hidden="true"></i> Позвонить
                                 </a>
                             @endif

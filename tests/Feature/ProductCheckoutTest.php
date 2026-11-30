@@ -182,6 +182,85 @@ class ProductCheckoutTest extends TestCase
             ->assertSee('Проверьте, пожалуйста, подсвеченные поля ниже.');
     }
 
+    /**
+     * Цена с копейками не округляется: раньше товар за 1 299,50 стоил «1 299.5 руб.» на странице товара
+     * и «1 300 ₽» при оформлении заказа.
+     */
+    public function test_price_with_kopecks_is_the_same_on_the_product_page_and_at_checkout(): void
+    {
+        app(DesignManager::class)->setActive('legacy');
+        $product = $this->orderableProduct(['price' => 1299.5, 'lowprice' => null]);
+        $price = "1\u{00A0}299,50 руб.";
+
+        $this->get(route('product.show', ['alias' => $product->alias]))
+            ->assertOk()
+            ->assertSee($price)
+            ->assertDontSee('1 299.5');
+
+        $this->get(route('orders.create', ['alias' => $product->alias]))
+            ->assertOk()
+            ->assertSee('<strong data-order-total>'.$price.'</strong>', false)
+            ->assertSee('data-currency="руб."', false)
+            ->assertDontSee("1\u{00A0}300")
+            ->assertDontSee('1 300 ₽');
+    }
+
+    /** Кавычки и & в названии не превращаются во вкладке в «&quot;» и «&amp;»: заголовок экранируется один раз. */
+    public function test_checkout_title_is_escaped_once(): void
+    {
+        app(DesignManager::class)->setActive('legacy');
+        $product = $this->orderableProduct(['name' => 'Кроссовки "Nike" & носки']);
+
+        $this->get(route('orders.create', ['alias' => $product->alias]))
+            ->assertOk()
+            ->assertSee('<title>Оформление заказа: Кроссовки &quot;Nike&quot; &amp; носки — BIMM</title>', false)
+            ->assertSee('<meta property="og:title" content="Оформление заказа: Кроссовки &quot;Nike&quot; &amp; носки — BIMM">', false)
+            ->assertDontSee('&amp;quot;', false)
+            ->assertDontSee('&amp;amp;', false);
+    }
+
+    /** Цена 0 — «Уточняйте цену»: на странице товара и при оформлении, без строки «Итого». */
+    public function test_zero_price_is_shown_as_negotiable(): void
+    {
+        app(DesignManager::class)->setActive('legacy');
+        $product = $this->orderableProduct(['price' => 0, 'lowprice' => null]);
+
+        $this->get(route('product.show', ['alias' => $product->alias]))
+            ->assertOk()
+            ->assertSee('Уточняйте цену')
+            ->assertDontSee('0 руб.');
+
+        $this->get(route('orders.create', ['alias' => $product->alias]))
+            ->assertOk()
+            ->assertSee('Уточняйте цену')
+            ->assertDontSee('<strong data-order-total>', false)
+            ->assertDontSee('<span>Итого</span>', false);
+    }
+
+    /** Цена со скидкой 0 — это «скидки нет»: товар не становится бесплатным ни на витрине, ни в заказе. */
+    public function test_zero_discount_price_means_no_discount(): void
+    {
+        app(DesignManager::class)->setActive('legacy');
+        $product = $this->orderableProduct(['price' => 500, 'lowprice' => 0]);
+
+        $this->get(route('product.show', ['alias' => $product->alias]))
+            ->assertOk()
+            ->assertSee('500 руб.')
+            ->assertDontSee('Уточняйте цену')
+            ->assertDontSee('<del>', false);
+
+        $this->post(route('orders.store', $product), [
+            'customer_name' => 'Иван',
+            'customer_phone' => '+373 777 00 111',
+            'quantity' => 1,
+            'fulfillment_method' => 'pickup',
+            'consent' => '1',
+            'idempotency_key' => (string) Str::uuid(),
+        ])->assertRedirect();
+
+        $this->assertSame('500.00', (string) Order::query()->sole()->unit_price);
+    }
+
     // ------------------------------------------------------------------ после заказа
 
     /** @dataProvider themes */
@@ -201,11 +280,14 @@ class ProductCheckoutTest extends TestCase
         ])->assertRedirect();
 
         $order = Order::query()->sole();
+        // короткий номер, который удобно продиктовать по телефону, вместо ORD-01M8P6ZTKRM23EMSYK0GKJW7A6
+        $this->assertSame((string) (1000 + $order->id), $order->number);
 
         $this->get(route('orders.show', $order->public_id))
             ->assertOk()
             ->assertSee($order->number)
-            ->assertSee('3 000 ₽')
+            ->assertSee('+373 777 00 111') // номер покупателя по группам цифр, а не «+37377700111»
+            ->assertSee("3\u{00A0}000 ".($theme === 'legacy' ? 'руб.' : '₽'))
             ->assertSee('Доставка продавцом: Тирасполь, ул. Тестовая, 1')
             ->assertSee('Что будет дальше')
             ->assertSee('Продавец позвонит вам по номеру')

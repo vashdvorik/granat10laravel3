@@ -3,8 +3,8 @@
 @php
     $images = $product->images->sortBy(fn ($image) => sprintf('%d-%08d', $image->is_main ? 0 : 1, $image->order ?? 0))->values();
     $mainImage = $images->first();
-    $currentPrice = $product->lowprice && $product->lowprice < $product->price ? $product->lowprice : $product->price;
-    $hasDiscount = $currentPrice < $product->price;
+    $currentPrice = $product->currentPrice();
+    $hasDiscount = $product->hasDiscount();
     $discount = $hasDiscount && $product->price > 0 ? round(100 - ($currentPrice / $product->price * 100)) : null;
     $features = collect([$product->features1, $product->features2, $product->features3, $product->features4])->filter()->values();
     $phoneHref = preg_replace('/[^\d+]/', '', (string) $product->seller->phone);
@@ -29,7 +29,7 @@
         @if($product->category)<a class="joom-detail__category" href="{{ $regionalUrl->route('catalog.show', ['alias' => $product->category->alias]) }}">{{ $product->category->name }}</a>@endif
         <h1>{{ $product->name }}</h1>
         <div class="joom-detail__meta"><span><i class="fa-solid fa-location-dot"></i> {{ $product->seller->town ?? 'ПМР' }}</span><span>Местный продавец</span></div>
-        <div class="joom-detail__price"><strong>{{ number_format((float) $currentPrice, 0, '.', ' ') }} ₽</strong>@if($hasDiscount)<del>{{ number_format((float) $product->price, 0, '.', ' ') }} ₽</del><span>−{{ $discount }}%</span>@endif</div>
+        <div class="joom-detail__price"><strong>{{ \App\Support\Money::priceLabel($currentPrice) }}</strong>@if($hasDiscount)<del>{{ \App\Support\Money::priceLabel($product->price) }}</del><span>−{{ $discount }}%</span>@endif</div>
         <div class="joom-detail__seller"><span class="joom-detail__seller-logo">{{ mb_strtoupper(mb_substr(trim($product->seller->name, '" '), 0, 1)) }}</span><span><small>Продавец</small><a href="{{ $regionalUrl->route('seller', ['alias' => $product->seller->alias]) }}">{{ trim($product->seller->name, '" ') }}</a></span></div>
         <div class="joom-detail__actions">
             {{-- Заказ оформляется на отдельной странице --}}

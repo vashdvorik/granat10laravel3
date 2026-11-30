@@ -31,6 +31,11 @@ class Kernel extends ConsoleKernel
             ->onOneServer()
             ->appendOutputTo(storage_path('logs/orders-anonymization.log'));
 
+        // Фото, загруженные в форму товара, но так и не сохранённые (продавец закрыл вкладку)
+        $schedule->command('products:purge-uploads')
+            ->hourly()
+            ->withoutOverlapping();
+
         if (config('queue.default') !== 'sync') {
             $schedule->job(new RecordQueueWorkerHeartbeat)->everyMinute();
         }

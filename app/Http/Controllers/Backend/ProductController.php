@@ -15,13 +15,19 @@ use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Image as ProductImage;
 use App\Models\Product;
+use App\Models\Seller;
+use App\Models\User;
 use App\Services\BackendProductService;
+use App\Services\CabinetCategorySearch;
+use App\Services\ProductAiFillService;
+use App\Services\ProductUploadStore;
 use App\Services\ProductActionService;
 use App\Services\ProductVipService;
 use App\Services\ProductModerationIssuePresenter;
 use App\Services\ProductModerationService;
 use App\Services\SellerCabinetStateService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
@@ -63,28 +69,10 @@ class ProductController extends Controller
     /**
      * Форма создания товара
      */
-    public function create(BackendProductService $backendProductService)
-    {
-        $user = Auth::user();
-        $seller = $user->seller;
-
-        if (! $seller) {
-            return redirect()->route('account.store.create')
-                ->with('error', 'Сначала создайте магазин');
-        }
-
-        // Только корневые категории для первого уровня (из кеша)
-        $categories = $backendProductService->getRootCategories();
-
-        return view('backend.cabinet.products.create', compact('categories', 'seller'));
-    }
-
-    /**
-     * Сохранение нового товара
-     */
-    public function store(
-        StoreProductRequest $request,
-        CreateProduct $createProduct
+    public function create(
+        CabinetCategorySearch $categorySearch,
+        ProductUploadStore $uploads,
+        ProductAiFillService $aiFill
     ) {
         $user = Auth::user();
         $seller = $user->seller;
@@ -94,12 +82,38 @@ class ProductController extends Controller
                 ->with('error', 'Сначала создайте магазин');
         }
 
+        $aiFillState = $aiFill->state($seller, $user);
+
+        return view('backend.cabinet.products.create', array_merge(
+            compact('seller', 'aiFillState'),
+            $this->formContext($user, $seller, old('category_id') ? (int) old('category_id') : null, $categorySearch, $uploads)
+        ));
+    }
+
+    /**
+     * Сохранение нового товара
+     */
+    public function store(
+        StoreProductRequest $request,
+        CreateProduct $createProduct,
+        ProductUploadStore $uploads
+    ) {
+        $user = Auth::user();
+        $seller = $user->seller;
+
+        if (! $seller) {
+            return redirect()->route('account.store.create')
+                ->with('error', 'Сначала создайте магазин');
+        }
+
+        $tokens = $this->uploadTokens($request);
+
         try {
             $result = $createProduct->execute(
                 $seller,
                 $user,
-                $request->validated(),
-                $request->file('images', [])
+                Arr::except($request->validated(), ['uploaded_images']),
+                array_merge($request->file('images', []), $uploads->resolve($user, $tokens))
             );
         } catch (ProductModerationException $exception) {
             return redirect()->back()
@@ -107,6 +121,8 @@ class ProductController extends Controller
                 ->withErrors(['name' => $exception->getMessage()]);
         }
 
+        // фото перенесены в товар: временные файлы больше не нужны
+        $uploads->forget($user, $tokens);
         $request->session()->forget('selectedPath');
 
         return redirect()->route('account.store.products.index')
@@ -145,24 +161,20 @@ class ProductController extends Controller
      */
     public function edit(
         Product $product,
-        BackendProductService $backendProductService,
-        ProductModerationIssuePresenter $issuePresenter
+        ProductModerationIssuePresenter $issuePresenter,
+        CabinetCategorySearch $categorySearch,
+        ProductUploadStore $uploads
     ) {
         $this->authorize('update', $product);
 
-        // Только корневые категории для первого уровня (из кеша)
-        $categories = $backendProductService->getRootCategories();
-
-        // Получаем цепочку категорий товара (для предзаполнения)
-        $selectedPath = $backendProductService->getSelectedPath($product->category_id);
         $moderationIssues = $issuePresenter->forProduct($product);
 
-        return view('backend.cabinet.products.edit', compact(
+        $categoryId = old('category_id', $product->category_id);
+
+        return view('backend.cabinet.products.edit', array_merge(compact(
             'product',
-            'categories',
-            'selectedPath',
             'moderationIssues'
-        ));
+        ), $this->formContext(Auth::user(), $product->seller, $categoryId ? (int) $categoryId : null, $categorySearch, $uploads)));
     }
 
     /**
@@ -171,16 +183,19 @@ class ProductController extends Controller
     public function update(
         UpdateProductRequest $request,
         Product $product,
-        UpdateProduct $updateProduct
+        UpdateProduct $updateProduct,
+        ProductUploadStore $uploads
     ) {
         $this->authorize('update', $product);
+
+        $tokens = $this->uploadTokens($request);
 
         try {
             $result = $updateProduct->execute(
                 $product,
                 $request->user(),
-                $request->validated(),
-                $request->file('images', [])
+                Arr::except($request->validated(), ['uploaded_images']),
+                array_merge($request->file('images', []), $uploads->resolve($request->user(), $tokens))
             );
         } catch (ProductModerationException $exception) {
             return redirect()->back()
@@ -188,6 +203,7 @@ class ProductController extends Controller
                 ->withErrors(['name' => $exception->getMessage()]);
         }
 
+        $uploads->forget($request->user(), $tokens);
         $request->session()->forget('selectedPath');
 
         return redirect()->route('account.store.products.index')
@@ -374,6 +390,53 @@ class ProductController extends Controller
         return response()->json(
             $backendProductService->getChildCategories($request->integer('parent_id') ?: null)
         );
+    }
+
+    /**
+     * Поиск категории последнего уровня по названию: «кроссовки» → «Одежда и обувь › Обувь › Кроссовки».
+     */
+    public function searchCategories(Request $request, CabinetCategorySearch $categorySearch)
+    {
+        return response()->json(
+            $categorySearch->search(mb_substr(trim((string) $request->query('q', '')), 0, 80), 20)
+        );
+    }
+
+    /**
+     * Общие данные формы товара: выбранная категория с путём, недавние категории магазина
+     * и фото, загруженные до ошибки в форме (чтобы их не выбирать заново).
+     *
+     * @return array<string, mixed>
+     */
+    private function formContext(
+        User $user,
+        ?Seller $seller,
+        ?int $categoryId,
+        CabinetCategorySearch $categorySearch,
+        ProductUploadStore $uploads
+    ): array {
+        $uploadedImages = [];
+
+        foreach ((array) old('uploaded_images', []) as $token) {
+            if (is_string($token) && $uploads->exists($user, $token)) {
+                $uploadedImages[] = [
+                    'token' => $token,
+                    'url' => route('account.store.products.uploads.show', $token),
+                ];
+            }
+        }
+
+        return [
+            'selectedCategory' => $categorySearch->find($categoryId),
+            'recentCategories' => $seller ? $categorySearch->recentForSeller($seller) : [],
+            'uploadedImages' => $uploadedImages,
+        ];
+    }
+
+    /** @return array<int, string> */
+    private function uploadTokens(Request $request): array
+    {
+        return array_values(array_filter((array) $request->input('uploaded_images', []), 'is_string'));
     }
 
     public function refreshStatuses(Request $request)

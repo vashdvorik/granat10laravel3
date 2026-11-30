@@ -154,7 +154,7 @@ class OrderUnreadableDataTest extends TestCase
 
         $this->actingAs($this->owner)->get(route('account.store.orders.show', $healthy))
             ->assertOk()
-            ->assertSee('href="tel:37377711111"', false)
+            ->assertSee('href="tel:+37377711111"', false) // с «+»: без него номер с телефона не набирается
             ->assertDontSee('Данные покупателя не удалось прочитать');
     }
 
